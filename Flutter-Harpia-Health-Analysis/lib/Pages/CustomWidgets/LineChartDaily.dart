@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_harpia_health_analysis/Pages/CustomWidgets/linechart/data/BaseLineChartData.dart';
 import 'package:flutter_harpia_health_analysis/model/diesease/EnumBloodResultContent.dart';
 import 'package:flutter_harpia_health_analysis/util/ProductColor.dart';
 
@@ -11,14 +12,14 @@ import 'CheckBoxVisibleBloodResultContent.dart';
 import 'CustomLineChartDataDaily.dart';
 
 class LineChartDaily extends StatefulWidget {
-  late CustomLineChartDataDaily _customLineChartData;
+  late BaseLineChartData _baseLineChartData;
   late CheckBoxVisibleBloodResultContent _checkBoxVisibleBloodResultContent;
 
   LineChartDaily(
-      {required CustomLineChartDataDaily customLineChartData,
+      {required BaseLineChartData baseLineChartData,
       required CheckBoxVisibleBloodResultContent
           checkBoxVisibleBloodResultContent}) {
-    _customLineChartData = customLineChartData;
+    _baseLineChartData = baseLineChartData;
     _checkBoxVisibleBloodResultContent = checkBoxVisibleBloodResultContent;
   }
 
@@ -126,7 +127,10 @@ class _LineChartDailyState extends State<LineChartDaily> {
   LineChartBarData _getBloodSugarLineChartBarData() {
     List<FlSpot> spotsBloodSugar = [];
     for (FlSpot tmp in widget
-        ._customLineChartData.bloodListSubItems.bloodSugarResultListFlSpot) {
+        // ._customLineChartData.bloodListSubItems.bloodSugarResultListFlSpot) {
+        ._baseLineChartData
+        .bloodListSubItemsFlSpot
+        .bloodSugarList) {
       spotsBloodSugar.add(tmp);
     }
 
@@ -137,7 +141,10 @@ class _LineChartDailyState extends State<LineChartDaily> {
   LineChartBarData _getBloodPressureLineChartBarData() {
     List<FlSpot> spotsBloodPressure = [];
     for (FlSpot tmp in widget
-        ._customLineChartData.bloodListSubItems.bloodPressureResultListFlSpot) {
+        // ._customLineChartData.bloodListSubItems.bloodPressureResultListFlSpot) {
+        ._baseLineChartData
+        .bloodListSubItemsFlSpot
+        .bloodPressureList) {
       spotsBloodPressure.add(tmp);
     }
 
@@ -149,7 +156,10 @@ class _LineChartDailyState extends State<LineChartDaily> {
   LineChartBarData _getMagnesiumLineChartBarData() {
     List<FlSpot> spotsBloodPressure = [];
     for (FlSpot tmp in widget
-        ._customLineChartData.bloodListSubItems.magnesiumResultListFlSpot) {
+        // ._customLineChartData.bloodListSubItems.magnesiumResultListFlSpot) {
+        ._baseLineChartData
+        .bloodListSubItemsFlSpot
+        .magnesiumList) {
       spotsBloodPressure.add(tmp);
     }
 
@@ -161,7 +171,10 @@ class _LineChartDailyState extends State<LineChartDaily> {
   LineChartBarData _getCalciumLineChartBarData() {
     List<FlSpot> spotsBloodPressure = [];
     for (FlSpot tmp in widget
-        ._customLineChartData.bloodListSubItems.calciumResultListFlSpot) {
+        // ._customLineChartData.bloodListSubItems.calciumResultListFlSpot) {
+        ._baseLineChartData
+        .bloodListSubItemsFlSpot
+        .calciumList) {
       // print("gelen calcium degeri : $tmp}");
       spotsBloodPressure.add(tmp);
     }
@@ -183,9 +196,9 @@ class _LineChartDailyState extends State<LineChartDaily> {
 
   Widget bottomTiles(double value, TitleMeta meta) {
     String text = "";
-    for (int i = 0; i < widget._customLineChartData.bottomTitle.length; i++) {
-      if (value == widget._customLineChartData.bottomTitle[i].index) {
-        text = widget._customLineChartData.bottomTitle[i].text;
+    for (int i = 0; i < widget._baseLineChartData.bottomTitle.length; i++) {
+      if (value == widget._baseLineChartData.bottomTitle[i].index) {
+        text = widget._baseLineChartData.bottomTitle[i].text;
         break;
       }
     }
