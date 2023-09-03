@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_harpia_health_analysis/Pages/afterlogin/profile/doctor/DoctorProfile.dart';
 import 'package:flutter_harpia_health_analysis/httprequest/ResponseEntity.dart';
 import 'package:flutter_harpia_health_analysis/util/AppBarUtil.dart';
@@ -11,6 +12,7 @@ import '../../../../util/CustomAlertDialog.dart';
 import '../../../../util/CustomSnackBar.dart';
 import '../../../../util/ProductColor.dart';
 import '../../../../util/SharedPrefUtils.dart';
+import '../ProfilUpdatedCubit.dart';
 
 class DoctorUpdateProfilePage extends StatefulWidget {
   late Doctor doctor;
@@ -182,7 +184,7 @@ class _UpdateProfileButton extends StatelessWidget {
 
         Doctor doctor = Doctor(
           id: defaultDoctor.id,
-          roleId: EnumUserRole.DOCTOR.roleId,
+          roleId: defaultDoctor.roleId,
           name: name.isNotEmpty ? name : defaultDoctor.name,
           lastname: lastname.isNotEmpty ? lastname : defaultDoctor.lastname,
           username: username.isNotEmpty ? username : defaultDoctor.username,
@@ -200,13 +202,14 @@ class _UpdateProfileButton extends StatelessWidget {
 
         if (respEntity != null) {
           if (respEntity!.success) {
+            context.read<ProfilUpdatedCubit>().setTrue();
             await SharedPrefUtils.setLoginDataUser(doctor).then((value) {});
             Navigator.pop(
                 context,
                 MaterialPageRoute(
                     builder: (context) =>
                         DoctorProfile(doctorId: (defaultDoctor.id))));
-            String msg = "Profile is updated";
+            String msg = "Updated Successfuly";
             ScaffoldMessenger.of(context)
                 .showSnackBar(CustomSnackBar.getSnackBar(msg));
           } else {
@@ -220,31 +223,5 @@ class _UpdateProfileButton extends StatelessWidget {
             .showSnackBar(CustomSnackBar.getSnackBar(msg));
       }
     }
-  }
-
-  void showAlertDialogInvalidUsername(
-      {required BuildContext context, required String msg}) {
-    showDialog(
-        context: context,
-        builder: (builder) => CustomAlertDialog.getAlertDialogUserSignUp(
-            success: false,
-            context: context,
-            title: "Sign-Up",
-            subTitle: "Failed :",
-            msg: msg,
-            roleId: EnumUserRole.DOCTOR.roleId));
-  }
-
-  void showAlertDialogDoctorSignUpSuccessfully(
-      {required BuildContext context, required String msg}) {
-    showDialog(
-        context: context,
-        builder: (builder) => CustomAlertDialog.getAlertDialogUserSignUp(
-            success: true,
-            context: context,
-            title: "Sign-Up",
-            subTitle: "Successfull",
-            msg: msg,
-            roleId: EnumUserRole.DOCTOR.roleId));
   }
 }

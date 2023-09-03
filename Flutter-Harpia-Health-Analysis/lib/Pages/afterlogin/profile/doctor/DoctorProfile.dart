@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_harpia_health_analysis/core/ResponsiveDesign.dart';
 import 'package:flutter_harpia_health_analysis/httprequest/HttpRequestDoctor.dart';
 import 'package:flutter_harpia_health_analysis/util/PermissionUtils.dart';
 import '../../../../model/user/Doctor.dart';
 import '../../../../util/ProductColor.dart';
+import '../ProfilUpdatedCubit.dart';
 import 'DoctorUpdateProfilePage.dart';
 
 class DoctorProfile extends StatefulWidget {
@@ -18,11 +20,24 @@ class DoctorProfile extends StatefulWidget {
 class _DoctorProfileState extends State<DoctorProfile> {
   late Doctor doctor;
   bool isLoading = true;
-  final String unknowData = "Unknow Data";
+  final String unknowData = "Unknown Data";
+
+  renderPage() {
+    return BlocBuilder<ProfilUpdatedCubit, bool>(
+      builder: (builder, isUpdated) {
+        if (isUpdated) {
+          isLoading = isUpdated;
+          retrieveData();
+          context.read<ProfilUpdatedCubit>().setFalse();
+        }
+        return Container();
+      },
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
-    retrieveDoctorData();
+    retrieveData();
     return Scaffold(
       backgroundColor: ProductColor.bodyBackground,
       body: isLoading
@@ -35,6 +50,7 @@ class _DoctorProfileState extends State<DoctorProfile> {
               ),
               child: Column(
                 children: [
+                  renderPage(),
                   _ProfileItem(
                     labelName: "Name",
                     labelValue:
@@ -75,11 +91,13 @@ class _DoctorProfileState extends State<DoctorProfile> {
     );
   }
 
-  retrieveDoctorData() async {
-    doctor = await HttpRequestDoctor.findById(widget.doctorId);
-    setState(() {
-      isLoading = false;
-    });
+  retrieveData() async {
+    if (isLoading) {
+      doctor = await HttpRequestDoctor.findById(widget.doctorId);
+      setState(() {
+        isLoading = false;
+      });
+    }
   }
 }
 
