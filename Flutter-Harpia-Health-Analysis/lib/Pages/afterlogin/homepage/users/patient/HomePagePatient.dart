@@ -1,4 +1,6 @@
 import 'dart:convert';
+
+import 'package:auto_orientation/auto_orientation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_harpia_health_analysis/Pages/CustomWidgets/linechart/LineChartDaily.dart';
@@ -15,22 +17,26 @@ import 'package:flutter_harpia_health_analysis/model/specialitem/doctor/PatientT
 import 'package:flutter_harpia_health_analysis/model/specialitem/doctor/PatientTimerWidget.dart';
 import 'package:flutter_harpia_health_analysis/util/AppBarUtil.dart';
 import 'package:flutter_harpia_health_analysis/util/FcmTokenUtils.dart';
+import 'package:flutter_harpia_health_analysis/util/IndexColorUtil.dart';
 import 'package:flutter_harpia_health_analysis/util/PatientTimerUtils.dart';
-import '../../../../business/QRCodeScanner.dart';
-import '../../../../httprequest/HttpRequestBloodResult.dart';
-import '../../../../httprequest/ResponseEntity.dart';
-import '../../../../model/bloodresult/BloodResult.dart';
-import '../../../../model/bloodresult/CheckboxBloodResultSubItem.dart';
-import '../../../../model/enums/bloodresult/EnumBloodResultContent.dart';
-import '../../../../util/CustomAlertDialog.dart';
-import '../../../../util/CustomSnackBar.dart';
-import '../../../../util/PermissionUtils.dart';
-import '../../../../util/ProductColor.dart';
-import '../../../CustomWidgets/CheckBoxVisibleBloodResultContent.dart';
-import '../../../CustomWidgets/linechart/BaseLineChart.dart';
-import '../../../CustomWidgets/linechart/LineChart6Monthly.dart';
-import '../../../CustomWidgets/linechart/LineChartWeekly.dart';
-import '../../../CustomWidgets/linechart/predata/BaseLineChartPreData.dart';
+import 'package:logger/logger.dart';
+
+import '../../../../../business/QRCodeScanner.dart';
+import '../../../../../httprequest/HttpRequestBloodResult.dart';
+import '../../../../../httprequest/ResponseEntity.dart';
+import '../../../../../model/bloodresult/BloodResult.dart';
+import '../../../../../model/bloodresult/CheckboxBloodResultSubItem.dart';
+import '../../../../../model/enums/bloodresult/EnumBloodResultContent.dart';
+import '../../../../../util/CustomAlertDialog.dart';
+import '../../../../../util/CustomSnackBar.dart';
+import '../../../../../util/PermissionUtils.dart';
+import '../../../../../util/ProductColor.dart';
+import '../../../../CustomWidgets/CheckBoxVisibleBloodResultContent.dart';
+import '../../../../CustomWidgets/linechart/BaseLineChart.dart';
+import '../../../../CustomWidgets/linechart/LineChart6Monthly.dart';
+import '../../../../CustomWidgets/linechart/LineChartWeekly.dart';
+import '../../../../CustomWidgets/linechart/predata/BaseLineChartPreData.dart';
+import 'DetailLineChartCubit.dart';
 import 'DetailLineChartPage.dart';
 
 class HomePagePatient extends StatefulWidget {
@@ -47,12 +53,17 @@ class HomePagePatient extends StatefulWidget {
 }
 
 class _HomePagePatientState extends State<HomePagePatient> {
+  static var log = Logger(printer: PrettyPrinter(colors: false));
+  Color btnTextColor = ProductColor.black;
+  Color btnBackgroundColor = ProductColor.bodyBackground;
+
   String QRCodeData = "";
   late BaseLineChart activatedBaseLineChart;
 
   bool visibleAppBar =
       PermissionUtils.letRunForAdmin() || PermissionUtils.letRunForDoctor();
   bool visiblePatientTimer = PermissionUtils.letRunForDoctor();
+  bool visibleQrScanner = PermissionUtils.letRunForPatient();
   bool isLoading = true;
   List<BloodResult> dailyBloodResultList = [];
   List<BloodResult> weeklyBloodResultList = [];
@@ -106,6 +117,9 @@ class _HomePagePatientState extends State<HomePagePatient> {
         );
         break;
     }
+    context
+        .read<DetailLineChartCubit>()
+        .updateBaseLineChart(activatedBaseLineChart);
     setState(() {});
   }
 
@@ -127,15 +141,11 @@ class _HomePagePatientState extends State<HomePagePatient> {
   void retrievePatientTimerData() async {
     patientTimer =
         await HttpRequestPatient.retrievePatientTimer(widget.patientId);
-    print("retrievePatientTimerData > patientTimer  : $patientTimer ");
+    log.i("retrievePatientTimerData() > patientTimer  : $patientTimer ");
+    log.i("2222222222 : $patientTimer ");
   }
 
-  // static int counter = 0;
-
   void retrieveBloodResultData() async {
-    // counter++;
-    // print(
-    //     "counter : $counter; DATA RETRIEVED patient Id : ${widget.patientId}");
     dailyBloodResultList =
         await HttpRequestBloodResult.getDailyBloodResult(widget.patientId);
     weeklyBloodResultList =
@@ -163,12 +173,13 @@ class _HomePagePatientState extends State<HomePagePatient> {
   void deactivate() {
     // TODO: implement deactivate
     super.deactivate();
-    context.read<FcmNotificationCubit>().deactivateFcmNotifyPermission();
+    context.read<FcmNotificationCubit>().disableUpdatingPatientPage();
   }
 
   @override
   Widget build(BuildContext context) {
-    context.read<FcmNotificationCubit>().activateFcmNotifyPermission();
+    context.read<FcmNotificationCubit>().enableUpdatingPatientPage();
+    log.i("Homepage Patient build ");
     return Scaffold(
       appBar: visibleAppBar ? AppBarUtil.getAppBar() : null,
       backgroundColor:
@@ -179,7 +190,7 @@ class _HomePagePatientState extends State<HomePagePatient> {
               builder: (builder, refreshLineChart) {
               context
                   .read<FcmNotificationCubit>()
-                  .deactivateUpdatePatientLineChart();
+                  .disableUpdatePatientLineChart();
               if (refreshLineChart) {
                 retrieveBloodResultData();
                 refreshLineChart = false;
@@ -188,19 +199,20 @@ class _HomePagePatientState extends State<HomePagePatient> {
                 physics: const AlwaysScrollableScrollPhysics(),
                 child: Column(
                   children: [
-                    QRCodeData.isNotEmpty ?
-                    Padding(
-                      padding: EdgeInsets.only(
-                          top: ResponsiveDesign.getScreenHeight() / 50,
-                          bottom: ResponsiveDesign.getScreenHeight() / 50,
-                          left: ResponsiveDesign.getScreenHeight() / 50,
-                          right: ResponsiveDesign.getScreenHeight() / 50),
-                      child: CustomText(
-                        text1: "Activated QR",
-                        text2: "$QRCodeData",
-                        fontSize: ResponsiveDesign.getScreenWidth() / 22,
-                      ),
-                    ) : Container(),
+                    QRCodeData.isNotEmpty
+                        ? Padding(
+                            padding: EdgeInsets.only(
+                                top: ResponsiveDesign.getScreenHeight() / 50,
+                                bottom: ResponsiveDesign.getScreenHeight() / 50,
+                                left: ResponsiveDesign.getScreenHeight() / 50,
+                                right: ResponsiveDesign.getScreenHeight() / 50),
+                            child: CustomText(
+                              text1: "Activated QR",
+                              text2: "$QRCodeData",
+                              fontSize: ResponsiveDesign.getScreenWidth() / 22,
+                            ),
+                          )
+                        : Container(),
                     // Text("counter $counter"),
                     Container(
                       height: ResponsiveDesign.getScreenHeight() / 7,
@@ -212,7 +224,22 @@ class _HomePagePatientState extends State<HomePagePatient> {
                           child: Column(
                             children: [
                               // getActivatedQRText(QRCodeData),
-                              SensorTimerText(patientTimer: patientTimer),
+                              BlocBuilder<FcmNotificationCubit, bool>(
+                                builder: (builder, refreshSensorTimer) {
+                                  context
+                                      .read<FcmNotificationCubit>()
+                                      .disableUpdateSensorTimer();
+                                  if (refreshSensorTimer) {
+                                    retrievePatientTimerData();
+                                    refreshSensorTimer = false;
+                                    log.i("Sensor Timer Updatelendi");
+                                  }
+                                  // setState(() {});
+                                  return SensorTimerText(
+                                      patientTimer: patientTimer);
+                                },
+                              ),
+
                               SensorNextMeasurementText(
                                   dailyBloodResultList: dailyBloodResultList,
                                   patientTimer: patientTimer),
@@ -305,32 +332,13 @@ class _HomePagePatientState extends State<HomePagePatient> {
                             )),
                       ],
                     ),
-                    _getPatientTimerButton(),
+
                     Column(
                       children: [
-                        _PatientHomePageCustomButton(
-                          action: scanQRCode,
-                          text: 'Scan QR Code',
-                          color: ProductColor.white,
-                          backgroundColor: ProductColor.bodyBackground,
-                        ),
-                        isDataFound
-                            ? _PatientHomePageCustomButton(
-                                action: goToDetailedPage,
-                                text: 'Detail LineChart',
-                                color: ProductColor.white,
-                                backgroundColor: ProductColor.redAccent,
-                              )
-                            : Container(),
-                        Padding(
-                          padding: EdgeInsets.only(
-                            left: ResponsiveDesign.getScreenWidth() / 50,
-                            right: ResponsiveDesign.getScreenWidth() / 10,
-                          ),
-                          child: SizedBox(
-                              height: ResponsiveDesign.getScreenHeight() / 2.55,
-                              child: activatedBaseLineChart),
-                        ),
+                        _getPatientTimerButton(),
+                        _getQRScannerButton(),
+                        _getDetailedLineChartButton(),
+                        _getLineChart(),
                       ],
                     ),
                   ],
@@ -342,12 +350,13 @@ class _HomePagePatientState extends State<HomePagePatient> {
 
   void goToDetailedPage() {
     activatedBaseLineChart.aspectRadio = bigLineChartAspectRadio;
+    AutoOrientation.landscapeAutoMode();
     Navigator.push(
         context,
         MaterialPageRoute(
             builder: (context) => DetailLineChartPage(
                   baseLineChart: activatedBaseLineChart,
-                )));
+                ))).then((value) => AutoOrientation.portraitAutoMode());
   }
 
   void scanQRCode() async {
@@ -408,14 +417,50 @@ class _HomePagePatientState extends State<HomePagePatient> {
 
   Widget _getPatientTimerButton() {
     if (visiblePatientTimer) {
-      return ElevatedButton(
-          onPressed: () {
-            showAlertDialogSetUpPatientTimer();
-          },
-          child: Text("Set Patient Timer"));
+      return _CustomButton(
+          action: showAlertDialogSetUpPatientTimer,
+          text: "Set Patient Timer",
+          color: ProductColor.white,
+          backgroundColor: ProductColor.black);
     } else {
       return SizedBox.shrink();
     }
+  }
+
+  Widget _getQRScannerButton() {
+    if (visibleQrScanner) {
+      return _CustomButton(
+        action: scanQRCode,
+        text: 'Scan QR Code',
+        color: ProductColor.white,
+        backgroundColor: ProductColor.bodyBackground,
+      );
+    }
+    return Container();
+  }
+
+  Widget _getDetailedLineChartButton() {
+    if (isDataFound) {
+      return _CustomButton(
+        action: goToDetailedPage,
+        text: 'Detail LineChart',
+        color: ProductColor.white,
+        backgroundColor: ProductColor.pink,
+      );
+    }
+    return Container();
+  }
+
+  Widget _getLineChart() {
+    return Padding(
+      padding: EdgeInsets.only(
+        left: ResponsiveDesign.getScreenWidth() / 50,
+        right: ResponsiveDesign.getScreenWidth() / 10,
+      ),
+      child: SizedBox(
+          height: ResponsiveDesign.getScreenHeight() / 2.55,
+          child: activatedBaseLineChart),
+    );
   }
 
   void showAlertDialogSetUpPatientTimer() async {
@@ -455,17 +500,29 @@ class _HomePagePatientState extends State<HomePagePatient> {
   }
 }
 
-class _PatientHomePageCustomButton extends StatelessWidget {
+int customBtnCounter = 0;
+
+class _CustomButton extends StatelessWidget {
   late final Function() action;
   late final String text;
   late final Color color;
   late final Color backgroundColor;
 
-  _PatientHomePageCustomButton(
+  _CustomButton(
       {required this.action,
       required this.text,
-      required this.color,
-      required this.backgroundColor});
+      /* required this.*/ color,
+      /*required this.*/ backgroundColor}) {
+    if (color == null || backgroundColor == null) {
+      this.color = ButtonItemColor.getTextColor(index: customBtnCounter);
+      this.backgroundColor =
+          ButtonItemColor.getBackgroundColor(index: customBtnCounter);
+      customBtnCounter++;
+    } else {
+      this.color = color;
+      this.backgroundColor = backgroundColor;
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -478,7 +535,7 @@ class _PatientHomePageCustomButton extends StatelessWidget {
           child: Text(
             text,
             style: TextStyle(
-                fontSize: ResponsiveDesign.getScreenHeight() / 37,
+                fontSize: ResponsiveDesign.getScreenHeight() / 40,
                 color: color,
                 fontWeight: FontWeight.bold),
           )),
@@ -497,7 +554,7 @@ class SensorNextMeasurementText extends StatelessWidget {
   final PatientTimer patientTimer;
 
   String _getStringDataToShow() {
-    if (dailyBloodResultList.length > 0) {
+    if (dailyBloodResultList.isNotEmpty) {
       return "Next Time : ${PatientTimerUtils.calculateSensorNextMeasurementTime(lastCreatedAt: dailyBloodResultList[0].createdAt, patientTimer: patientTimer)}";
     }
     return "Not found record Blood Result";
