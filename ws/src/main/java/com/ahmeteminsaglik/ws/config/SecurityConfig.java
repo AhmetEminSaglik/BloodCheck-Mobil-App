@@ -62,7 +62,7 @@ public class SecurityConfig {
         http.authorizeHttpRequests(configurer ->
                         configurer
                                 .requestMatchers("/").permitAll()
-                                .requestMatchers("/db").permitAll()
+                                .requestMatchers("/db").hasRole(admin)
                                 .requestMatchers("/login").permitAll()
                                 .requestMatchers("/patients").hasRole(patient)
                                 .requestMatchers("/patients/**").hasRole(patient)
