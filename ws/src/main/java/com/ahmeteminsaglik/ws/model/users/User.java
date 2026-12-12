@@ -2,6 +2,7 @@ package com.ahmeteminsaglik.ws.model.users;
 
 import com.ahmeteminsaglik.ws.model.users.role.Authority;
 import com.ahmeteminsaglik.ws.utility.CustomUTCTime;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.NoArgsConstructor;
@@ -31,6 +32,7 @@ public abstract class User implements UserDetails {
     @Column
     private String username;
     @Column
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     private String password;
     @Transient
     private String token;
