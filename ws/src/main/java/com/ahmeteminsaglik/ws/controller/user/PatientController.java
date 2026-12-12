@@ -6,6 +6,7 @@ import com.ahmeteminsaglik.ws.business.abstracts.firebase.token.FcmTokenService;
 import com.ahmeteminsaglik.ws.business.abstracts.user.PatientService;
 import com.ahmeteminsaglik.ws.business.abstracts.user.UserService;
 import com.ahmeteminsaglik.ws.business.concretes.signup.SignupUser;
+import com.ahmeteminsaglik.ws.config.OwnershipGuard;
 import com.ahmeteminsaglik.ws.controller.timer.PatientTimerController;
 import com.ahmeteminsaglik.ws.model.JwtAuthResponse;
 import com.ahmeteminsaglik.ws.model.dto.ModelMapper;
@@ -46,10 +47,11 @@ public class PatientController {
     private final PatientTimerController timerController;
     private final JwtUtil jwtUtil;
     private final AuthorityService roleService;
+    private final OwnershipGuard ownershipGuard;
     private final PasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
 
     @Autowired
-    public PatientController(UserService userService, PatientService patientService, FcmService fcmService, FcmTokenService tokenService, PatientTimerController timerController, JwtUtil jwtUtil, AuthorityService roleService) {
+    public PatientController(UserService userService, PatientService patientService, FcmService fcmService, FcmTokenService tokenService, PatientTimerController timerController, JwtUtil jwtUtil, AuthorityService roleService, OwnershipGuard ownershipGuard) {
         this.userService = userService;
         this.patientService = patientService;
         this.fcmService = fcmService;
@@ -57,6 +59,7 @@ public class PatientController {
         this.timerController = timerController;
         this.jwtUtil = jwtUtil;
         this.roleService = roleService;
+        this.ownershipGuard = ownershipGuard;
     }
 
     @PostMapping()
@@ -143,6 +146,7 @@ public class PatientController {
 
     @PutMapping()
     public ResponseEntity<DataResult<JwtAuthResponse>> updatePatient(@RequestBody Patient newUser) {
+        ownershipGuard.requireSelfOrAdmin(newUser.getId());
         log.info("PUT > updatePatient ");
 
         Patient existedUser = (Patient) userService.findById(newUser.getId());

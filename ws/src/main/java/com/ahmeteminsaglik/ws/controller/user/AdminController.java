@@ -1,6 +1,7 @@
 package com.ahmeteminsaglik.ws.controller.user;
 
 import com.ahmeteminsaglik.ws.business.abstracts.user.UserService;
+import com.ahmeteminsaglik.ws.config.OwnershipGuard;
 import com.ahmeteminsaglik.ws.model.JwtAuthResponse;
 import com.ahmeteminsaglik.ws.model.dto.ModelMapper;
 import com.ahmeteminsaglik.ws.model.dto.UserDto;
@@ -24,12 +25,14 @@ public class AdminController {
     private static final Logger log = LoggerFactory.getLogger(AdminController.class);
     private final UserService userService;
     private final JwtUtil jwtUtil;
+    private final OwnershipGuard ownershipGuard;
     private final PasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
 
     @Autowired
-    public AdminController(UserService userService, JwtUtil jwtUtil) {
+    public AdminController(UserService userService, JwtUtil jwtUtil, OwnershipGuard ownershipGuard) {
         this.userService = userService;
         this.jwtUtil = jwtUtil;
+        this.ownershipGuard = ownershipGuard;
     }
 
     /*@PostMapping()
@@ -55,6 +58,7 @@ public class AdminController {
 
     @PutMapping()
     public ResponseEntity<DataResult<JwtAuthResponse>> updateAdmin(@RequestBody Admin newUser) {
+        ownershipGuard.requireSelfOrAdmin(newUser.getId());
         log.info("PUT > updateAdmin ");
         String msg = "Admin is updated";
 

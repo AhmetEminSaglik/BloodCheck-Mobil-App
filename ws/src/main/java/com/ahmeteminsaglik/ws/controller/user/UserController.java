@@ -1,6 +1,7 @@
 package com.ahmeteminsaglik.ws.controller.user;
 
 import com.ahmeteminsaglik.ws.business.abstracts.user.UserService;
+import com.ahmeteminsaglik.ws.config.OwnershipGuard;
 import com.ahmeteminsaglik.ws.model.JwtAuthResponse;
 import com.ahmeteminsaglik.ws.model.LoginCredentials;
 import com.ahmeteminsaglik.ws.model.dto.ModelMapper;
@@ -33,13 +34,15 @@ public class UserController {
     private final JwtUtil jwtUtil;
     private final AuthenticationManager authenticationManager;
     private final UserDetailsService userDetailsService;
+    private final OwnershipGuard ownershipGuard;
 
     @Autowired
-    public UserController(UserService userService, JwtUtil jwtUtil, AuthenticationManager authenticationManager, UserDetailsService userDetailsService) {
+    public UserController(UserService userService, JwtUtil jwtUtil, AuthenticationManager authenticationManager, UserDetailsService userDetailsService, OwnershipGuard ownershipGuard) {
         this.userService = userService;
         this.jwtUtil = jwtUtil;
         this.authenticationManager = authenticationManager;
         this.userDetailsService = userDetailsService;
+        this.ownershipGuard = ownershipGuard;
     }
 
     @GetMapping()
@@ -77,6 +80,7 @@ public class UserController {
 
     @PutMapping()
     public <T extends User> ResponseEntity<DataResult<JwtAuthResponse>> updateUser(@RequestBody T newUser) {
+        ownershipGuard.requireSelfOrAdmin(newUser.getId());
         log.info("PUT > updatePatient ");
         PasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
         T existedUser = (T) userService.findById(newUser.getId());
@@ -102,6 +106,7 @@ public class UserController {
 
     @DeleteMapping()
     public ResponseEntity<?> deleteUser(@RequestBody LoginCredentials creds) {
+        ownershipGuard.requireSelfOrAdmin(creds.getUsername());
 
         User user = userService.findByUsername(creds.getUsername());
 

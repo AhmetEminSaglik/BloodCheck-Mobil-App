@@ -5,6 +5,7 @@ import com.ahmeteminsaglik.ws.business.abstracts.user.DoctorService;
 import com.ahmeteminsaglik.ws.business.abstracts.user.PatientService;
 import com.ahmeteminsaglik.ws.business.abstracts.user.UserService;
 import com.ahmeteminsaglik.ws.business.concretes.signup.SignupUser;
+import com.ahmeteminsaglik.ws.config.OwnershipGuard;
 import com.ahmeteminsaglik.ws.model.JwtAuthResponse;
 import com.ahmeteminsaglik.ws.model.dto.ModelMapper;
 import com.ahmeteminsaglik.ws.model.dto.UserDto;
@@ -38,15 +39,17 @@ public class DoctorController {
     private final PatientService patientService;
     private final JwtUtil jwtUtil;
     private final AuthorityService roleService;
+    private final OwnershipGuard ownershipGuard;
     private final PasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
 
     @Autowired
-    public DoctorController(UserService userService, DoctorService doctorService, PatientService patientService, JwtUtil jwtUtil, AuthorityService roleService) {
+    public DoctorController(UserService userService, DoctorService doctorService, PatientService patientService, JwtUtil jwtUtil, AuthorityService roleService, OwnershipGuard ownershipGuard) {
         this.userService = userService;
         this.doctorService = doctorService;
         this.patientService = patientService;
         this.jwtUtil = jwtUtil;
         this.roleService = roleService;
+        this.ownershipGuard = ownershipGuard;
     }
 
     @PostMapping()
@@ -101,6 +104,7 @@ public class DoctorController {
 
     @PutMapping()
     public ResponseEntity<DataResult<JwtAuthResponse>> updateDoctor(@RequestBody Doctor newUser) {
+        ownershipGuard.requireSelfOrAdmin(newUser.getId());
         log.info("PUT > updateDoctor ");
         Doctor existedUser = (Doctor) userService.findById(newUser.getId());
         String msg = "Doctor is updated";
