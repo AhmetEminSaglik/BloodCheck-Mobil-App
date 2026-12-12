@@ -130,7 +130,6 @@ public abstract class User implements UserDetails {
                 ", name='" + name + '\'' +
                 ", lastname='" + lastname + '\'' +
                 ", username='" + username + '\'' +
-                ", password='" + password + '\'' +
                 ", createdTime='" + createdAt + '\'' +
                 '}';
     }

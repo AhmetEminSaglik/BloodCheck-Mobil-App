@@ -29,7 +29,6 @@ public class LoginCredentials {
     public String toString() {
         return "LoginCredentials{" +
                 "Username='" + Username + '\'' +
-                ", password='" + password + '\'' +
                 '}';
     }
 }

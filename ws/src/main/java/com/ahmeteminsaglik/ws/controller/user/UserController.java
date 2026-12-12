@@ -84,7 +84,6 @@ public class UserController {
         existedUser.setName(newUser.getName());
         existedUser.setLastname(newUser.getLastname());
         if (newUser.getPassword() != null && !newUser.getPassword().isEmpty()) {
-            log.info("Password : " + newUser.getPassword());
             existedUser.setPassword("{bcrypt}" + passwordEncoder.encode(newUser.getPassword()));
         }
         newUser = (T) userService.save(existedUser);
