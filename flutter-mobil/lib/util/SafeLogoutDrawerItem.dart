@@ -28,6 +28,6 @@ class _SafeLogoutDrawerItemState extends State<SafeLogoutDrawerItem> {
 class SafeLogOut {
   static void clearSharedPref() {
     SharedPrefUtils.deleteFcmToken();
-    SharedPrefUtils.sp.clear();
+    SharedPrefUtils.clearSession();
   }
 }

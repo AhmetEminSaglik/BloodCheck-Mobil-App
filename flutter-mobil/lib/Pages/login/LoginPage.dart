@@ -83,22 +83,29 @@ class _LoginPageState extends State<LoginPage> {
     });
   }
 
+  /// Daha once giris yapildiysa kayitli JWT token ile sifre sormadan devam eder.
+  /// Token gecersizse (401) oturum temizlenir ve login ekraninda kalinir.
   void autoLogin() async {
     await SharedPrefUtils.initiliazeSharedPref();
-    String username = SharedPrefUtils.getUsername();
-    String password = SharedPrefUtils.getPassword();
-    if (username.isNotEmpty && password.isNotEmpty) {
-      ResponseEntity? respEntity;
-      await login(username: username, password: password)
-          .then((value) => respEntity = value);
-      if (respEntity != null && respEntity!.success) {
-        // User user = UserFactory.createUserByLogin(respEntity!.data);
-        User user = UserFactory.createUser(respEntity!.data);
-        // saveUserData(context, user);
-        updateCubits(context);
-        navigateToHomePage(context: context, roleId: user.roleId);
-      }
+    if (!SharedPrefUtils.hasSession()) {
+      return;
     }
+    bool isValid;
+    try {
+      isValid = await HttpRequestLogin()
+          .isSessionValid(SharedPrefUtils.getUserId())
+          .timeout(const Duration(seconds: 5));
+    } catch (e) {
+      // Sunucuya ulasilamadi: oturumu silme, kullanici login ekraninda kalsin.
+      return;
+    }
+    if (!isValid) {
+      await SharedPrefUtils.clearSession();
+      return;
+    }
+    if (!mounted) return;
+    updateCubits(context);
+    navigateToHomePage(context: context, roleId: SharedPrefUtils.getRoleId());
   }
 
   @override

@@ -31,4 +31,12 @@ class HttpRequestLogin {
     }
     return resp;
   }
+
+  /// Kayitli token hala gecerli mi? Gecersiz/suresi dolmus token'da backend 401 doner.
+  Future<bool> isSessionValid(int userId) async {
+    Uri url = Uri.parse("$_baseUrl/users/$userId");
+    var resp = await http.get(url,
+        headers: HttpUtil.getHeaders(SharedPrefUtils.getToken()));
+    return resp.statusCode == 200;
+  }
 }
