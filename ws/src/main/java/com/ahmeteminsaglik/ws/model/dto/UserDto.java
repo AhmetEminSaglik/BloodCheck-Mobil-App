@@ -11,7 +11,7 @@ public class UserDto {
     private String name;
     private String lastname;
     private String username;
-//    private String token;
+    //    private String token;
     private int dia;
     private LocalDateTime createdAt = CustomUTCTime.getUTCTime();
 

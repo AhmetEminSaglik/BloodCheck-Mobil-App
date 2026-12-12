@@ -93,7 +93,7 @@ public class UserController {
 //        response.setAccessToken(jwtUtil.generateToken(newUser.getUsername()));
         UserDto userDto = ModelMapper.convertToUserDto(newUser);
         String token = jwtUtil.generateToken(newUser.getUsername());
-        JwtAuthResponse response = new JwtAuthResponse(userDto,token);
+        JwtAuthResponse response = new JwtAuthResponse(userDto, token);
 
         DataResult<JwtAuthResponse> dataResult = new SuccessDataResult<>(response, msg);
 

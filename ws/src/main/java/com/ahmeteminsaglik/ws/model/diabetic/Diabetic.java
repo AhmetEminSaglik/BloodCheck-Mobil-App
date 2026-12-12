@@ -18,7 +18,7 @@ public class Diabetic {
     @Column
     private long id;
 
-    public Diabetic(long id,String name) {
+    public Diabetic(long id, String name) {
         this.name = name;
         this.id = id;
     }

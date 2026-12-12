@@ -60,7 +60,7 @@ public class HomeController {
                             ul.show-points {
                                 list-style-type: disc;
                             }
-                                
+                
                             li { margin: 10px 0; }
                             a { text-decoration: none; color: #1565c0; font-weight: bold; }
                             .role { font-size: 0.9em; color: gray; }

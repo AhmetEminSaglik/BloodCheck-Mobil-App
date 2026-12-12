@@ -30,10 +30,10 @@ public class FcmTokenController {
         log.info("(Param) fcmToken : " + newFcmToken);
         FcmToken fcmToken = service.findByUserIdAndToken(newFcmToken.getUserId(), newFcmToken.getToken());
         DataResult<FcmToken> dataResult;
-        log.info("Found fcmToken : " );
+        log.info("Found fcmToken : ");
         if (fcmToken == null || !fcmToken.equals(newFcmToken)) {
             fcmToken = service.save(newFcmToken);
-            log.info("fcmToken is saved  : " );
+            log.info("fcmToken is saved  : ");
             String msg = "FcmToken is saved.";
             dataResult = new SuccessDataResult<>(fcmToken, msg);
         } else {

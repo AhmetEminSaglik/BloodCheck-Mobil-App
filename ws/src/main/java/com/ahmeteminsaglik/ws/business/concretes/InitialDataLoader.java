@@ -40,18 +40,12 @@ import java.util.Random;
 @Component
 public class InitialDataLoader implements CommandLineRunner {
 
-    @Value("${app.admin.password}")
-    private String adminPassword;
-
-    static String[] maleName = {"James", "Robert", "John", "Michael", "David", "William", "Richard", "Joseph", "Thomas", "Charles", "Christopher", "Daniel", "Matthew", "Anthony", "Mark", "Donald", "Steven", "Paul", "Andrew", "Joshua"};
-    static String[] femaleName = {"Mary", "Patricia", "Jennifer", "Linda", "Elizabeth", "Barbara", "Susan", "Jessica", "Sarah", "Karen", "Lisa", "Nancy", "Betty", "Margaret", "Sandra", "Ashley", "Kimberly", "Emily", "Donna", "Michelle", "Carol", "Amanda"};
-
-
-    static int doctorIdStartingIndex = 1;
-    static int totalDoctorNumber = 5;
     private static final CustomLog log = new CustomLog(InitialDataLoader.class);
     private static final Random random = new Random();
-
+    static String[] maleName = {"James", "Robert", "John", "Michael", "David", "William", "Richard", "Joseph", "Thomas", "Charles", "Christopher", "Daniel", "Matthew", "Anthony", "Mark", "Donald", "Steven", "Paul", "Andrew", "Joshua"};
+    static String[] femaleName = {"Mary", "Patricia", "Jennifer", "Linda", "Elizabeth", "Barbara", "Susan", "Jessica", "Sarah", "Karen", "Lisa", "Nancy", "Betty", "Margaret", "Sandra", "Ashley", "Kimberly", "Emily", "Donna", "Michelle", "Carol", "Amanda"};
+    static int doctorIdStartingIndex = 1;
+    static int totalDoctorNumber = 5;
     private final BloodResultService bloodResultService;
     private final PatientController patientController;
     private final UserService userService;
@@ -66,6 +60,8 @@ public class InitialDataLoader implements CommandLineRunner {
     private final FcmService fcmService;
     private final BloodResultController bloodResultController;
     private final PasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
+    @Value("${app.admin.password}")
+    private String adminPassword;
 
     @Autowired
     public InitialDataLoader(AdminService adminService, BloodResultService bloodResultService, PatientController patientController, UserService userService, PatientService patientService, DoctorService doctorService, AuthorityService roleService, DiabeticService diabeticService, PatientTimerController timerController, PatientTimerService timerService, FcmTokenService fcmTokenService, FcmService fcmService, BloodResultController bloodResultController) {
@@ -84,16 +80,14 @@ public class InitialDataLoader implements CommandLineRunner {
         this.bloodResultController = bloodResultController;
     }
 
+    private static String createName(int i) {
+        return i % 2 == 0 ? maleName[random.nextInt(maleName.length)] : femaleName[random.nextInt(femaleName.length)];
+    }
 
     @Override
     public void run(String... args) throws Exception {
         saveInitializedData();
     }
-
-    private static String createName(int i) {
-        return i % 2 == 0 ? maleName[random.nextInt(maleName.length)] : femaleName[random.nextInt(femaleName.length)];
-    }
-
 
     void saveBloodResultDataForPatient(PatientTimer patientTimer, int maxMinutes) {
         int sensorTestTime = getTotalMinuteOfPatientTimer(patientTimer);

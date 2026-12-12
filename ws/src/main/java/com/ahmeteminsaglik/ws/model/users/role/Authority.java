@@ -12,15 +12,13 @@ import java.util.Set;
 @Table(name = "authorities")
 public class Authority implements GrantedAuthority {
 
+    @ManyToMany(mappedBy = "authorities")
+    private final Set<User> users = new HashSet<>();
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
-
     @Column(name = "authority")
     private String authority;
-
-    @ManyToMany(mappedBy = "authorities")
-    private final Set<User> users = new HashSet<>();
 
     public Authority() {
     }

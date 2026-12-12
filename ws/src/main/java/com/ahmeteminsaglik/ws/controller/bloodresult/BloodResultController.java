@@ -82,6 +82,7 @@ public class BloodResultController {
         if (min > sixMonth) {
             throw new InvalidRequestedBloodResultDateException(min);
         }
+
         LocalDateTime time = CustomUTCTime.getUTCTime().minusMinutes(min);
         List<BloodResult> list = service.findAllByPatientIdAndCreatedAtAfter(patientId, time);
         String msg = "BloodResult List belongs to Patient ID " + patientId + " is retrieved. Size : " + list.size() + '.';

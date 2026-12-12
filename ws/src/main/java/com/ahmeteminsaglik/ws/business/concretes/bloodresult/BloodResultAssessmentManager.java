@@ -31,8 +31,8 @@ public class BloodResultAssessmentManager implements BloodResultAssessmentServic
     private final FcmService fcmService;
     private final FcmTokenService fcmTokenService;
     private final PatientService patientService;
-    private String patientFullName = "";
     private final BloodResultBound bloodResultBound = new BloodResultBound();
+    private String patientFullName = "";
 
     @Autowired
     public BloodResultAssessmentManager(FcmService fcmService, FcmTokenService fcmTokenService, PatientService patientService) {

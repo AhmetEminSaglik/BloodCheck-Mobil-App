@@ -46,7 +46,7 @@ public class LoginController {
 
         UserDto userDto = convertToUserDto(user);
         String token = jwtUtil.generateToken(userDto.getUsername());
-        JwtAuthResponse response = new JwtAuthResponse(userDto,token);
+        JwtAuthResponse response = new JwtAuthResponse(userDto, token);
 //        dto.setToken(response.getAccessToken());
         return ResponseEntity.ok(new SuccessDataResult<>(response, "Successfully logged in."));
     }

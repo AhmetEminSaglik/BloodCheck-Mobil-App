@@ -10,7 +10,7 @@ public class JwtAuthResponse {
 //    public JwtAuthResponse() {
 //    }
 
-    public JwtAuthResponse( UserDto userDto,String accessToken) {
+    public JwtAuthResponse(UserDto userDto, String accessToken) {
         this.accessToken = accessToken;
         this.userDto = userDto;
     }

@@ -18,9 +18,9 @@ import java.io.FileInputStream;
 
 @Service
 public class FcmNotificationManager implements FcmNotificationService {
-    static boolean isFirebaseInitialized = false;
     private static final CustomLog log = new CustomLog(FcmNotificationManager.class);
     private static final String path = "src/main/resources/service-key.json";
+    static boolean isFirebaseInitialized = false;
 
     public FcmNotificationManager() {
         init();
