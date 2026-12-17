@@ -11,8 +11,8 @@ const Login = () => {
   const [errorMessage, setErrorMessage] = useState('');
   const navigate = useNavigate();
   const location = useLocation();
-  // RequireAuth'un yonlendirdigi sayfa; yoksa hesap silme sayfasi
-  const redirectTo = (location.state && location.state.from) || '/delete-account';
+  // RequireAuth'un yonlendirdigi sayfa (orn. Play Store'daki /delete-account linki); yoksa menu
+  const redirectTo = (location.state && location.state.from) || '/home';
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -66,4 +66,4 @@ const Login = () => {
   );
 };
 
-export default Login;
+export default Login;

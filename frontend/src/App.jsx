@@ -3,6 +3,7 @@ import { BrowserRouter as Router, Route, Routes, Navigate, useLocation } from 'r
 import Login from './components/Login/Login';
 import DeleteAccount from './components/DeleteAccount/DeleteAccount';
 import AddBloodResult from './components/BloodResult/AddBloodResult';
+import Home from './components/Home/Home';
 import { isAuthenticated } from './auth/auth';
 
 // Token yoksa login'e yonlendirir; giristen sonra kullanici geldigi sayfaya geri doner.
@@ -19,6 +20,7 @@ function App() {
     <Router>
       <Routes>
         <Route path="/login" element={<Login />} />
+        <Route path="/home" element={<RequireAuth><Home /></RequireAuth>} />
         <Route path="/blood-results/add" element={<RequireAuth><AddBloodResult /></RequireAuth>} />
         <Route path="/delete-account" element={<RequireAuth><DeleteAccount /></RequireAuth>} />
         <Route path="*" element={<Navigate to="/login" replace />} />
