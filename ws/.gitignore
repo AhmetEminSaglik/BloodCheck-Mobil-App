@@ -22,3 +22,6 @@ todo.txt
 # Created by https://www.toptal.com/developers/gitignore/api/flutter
 # Edit at https://www.toptal.com/developers/gitignore?templates=flutter
 # End of https://www.toptal.com/developers/gitignore/api/flutter
+# Firebase admin key: modul kokunde tutulur, asla commit edilmez
+service-key.json
+*adminsdk*.json

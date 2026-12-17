@@ -27,7 +27,7 @@ public class FcmNotificationManager implements FcmNotificationService {
      * Firebase admin anahtari imaja gomulmez; dosya yolu {@code FIREBASE_CREDENTIALS_PATH} env ile verilir
      * (prod'da read-only volume). Lokal calismada varsayilan yol kullanilir.
      */
-    public FcmNotificationManager(@Value("${app.firebase.credentials-path:src/main/resources/service-key.json}") String credentialsPath) {
+    public FcmNotificationManager(@Value("${app.firebase.credentials-path:service-key.json}") String credentialsPath) {
         init(credentialsPath);
     }
 
