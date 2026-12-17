@@ -1,3 +1,4 @@
+import 'package:bloodcheck/util/ApiErrorHandler.dart';
 import 'dart:convert';
 
 import 'package:bloodcheck/util/SharedPrefUtils.dart';
@@ -19,6 +20,7 @@ class HttpRequestBloodResult {
   static Future<List<BloodResult>> _sendBloodResultRequestToUrl(Uri url) async {
     // log.i("URL : $url");
     var resp = await http.get(headers: HttpUtil.getHeaders(SharedPrefUtils.getToken()),url);
+    ApiErrorHandler.check(resp);
     Map<String, dynamic> jsonData = json.decode(resp.body);
     var respEntity = ResponseEntity.fromJson(jsonData);
     List<BloodResult> bloodResultList =
@@ -49,6 +51,7 @@ class HttpRequestBloodResult {
     Map<String, dynamic> requestData = user.toJson();
     var resp = await http.post(url,
         headers: HttpUtil.getHeaders(SharedPrefUtils.getToken()), body: jsonEncode(requestData));
+    ApiErrorHandler.check(resp);
     return resp;
   }
 }

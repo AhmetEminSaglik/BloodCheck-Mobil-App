@@ -1,3 +1,4 @@
+import 'package:bloodcheck/util/ApiErrorHandler.dart';
 import 'dart:convert';
 
 import 'package:bloodcheck/httprequest/BaseHttpRequest.dart';
@@ -22,6 +23,7 @@ class HttpRequestPatient {
     Uri url = Uri.parse(_baseUrl);
     // log.i("URL : $url");
     var resp = await http.get(headers: HttpUtil.getHeaders(SharedPrefUtils.getToken()),url);
+    ApiErrorHandler.check(resp);
     Map<String, dynamic> jsonData = json.decode(resp.body);
     var respEntity = ResponseEntity.fromJson(jsonData);
     List<Patient> patientList = UserFactory.createPatientList(respEntity.data);
@@ -35,6 +37,7 @@ class HttpRequestPatient {
     // log.i("to json  $requestData");
     var resp = await http.post(url,
         headers: HttpUtil.getHeaders(SharedPrefUtils.getToken()), body: jsonEncode(requestData));
+    ApiErrorHandler.check(resp);
     return resp;
   }
 
@@ -42,6 +45,7 @@ class HttpRequestPatient {
     Uri url = Uri.parse(
         "${BaseHttpRequestConfig.baseUrl}/timers$_classUrl/$patientId");
     var resp = await http.get(headers: HttpUtil.getHeaders(SharedPrefUtils.getToken()),url);
+    ApiErrorHandler.check(resp);
     Map<String, dynamic> jsonData = json.decode(resp.body);
     var respEntity = ResponseEntity.fromJson(jsonData);
     PatientTimer patientTimer = PatientTimer.fromJson(respEntity.data);
@@ -52,6 +56,7 @@ class HttpRequestPatient {
     Uri url = Uri.parse("$_baseUrl/$patientId/doctors");
     // log.i("URL : $url");
     var resp = await http.get(headers: HttpUtil.getHeaders(SharedPrefUtils.getToken()),url);
+    ApiErrorHandler.check(resp);
     Map<String, dynamic> jsonData = json.decode(resp.body);
     var respEntity = ResponseEntity.fromJson(jsonData);
     // log.i("respEntity.data : ${respEntity}");
@@ -62,6 +67,7 @@ class HttpRequestPatient {
     Uri url = Uri.parse("$_baseUrl/$patientId");
     // log.i("URL : $url");
     var resp = await http.get(headers: HttpUtil.getHeaders(SharedPrefUtils.getToken()),url);
+    ApiErrorHandler.check(resp);
     Map<String, dynamic> jsonData = json.decode(resp.body);
     var respEntity = ResponseEntity.fromJson(jsonData);
     return UserFactory.createPatient(respEntity.data);
@@ -73,6 +79,7 @@ class HttpRequestPatient {
     Map<String, dynamic> requestData = patient.toJson();
     var resp = await http.put(url,
         headers: HttpUtil.getHeaders(SharedPrefUtils.getToken()), body: jsonEncode(requestData));
+    ApiErrorHandler.check(resp);
 
     Map<String, dynamic> jsonData = json.decode(resp.body);
     ResponseEntity respEntity = ResponseEntity.fromJsonForLogin(jsonData);

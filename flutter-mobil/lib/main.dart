@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
+import 'package:bloodcheck/util/ApiErrorHandler.dart';
 import 'package:logger/logger.dart';
 import 'package:bloodcheck/Pages/afterlogin/homepage/appbar/AppBarCubit.dart';
 import 'package:bloodcheck/Pages/afterlogin/homepage/drawer/DrawerCubit.dart';
@@ -59,6 +60,8 @@ class MyApp extends StatelessWidget {
         BlocProvider(create: (context) => DetailLineChartCubit()),
       ],
       child: MaterialApp(
+        navigatorKey: ApiErrorHandler.navigatorKey,
+        scaffoldMessengerKey: ApiErrorHandler.messengerKey,
         title: 'Flutter Demo',
         debugShowCheckedModeBanner: false,
         theme: ThemeData(

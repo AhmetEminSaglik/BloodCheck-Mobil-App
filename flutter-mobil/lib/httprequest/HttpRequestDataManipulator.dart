@@ -1,3 +1,4 @@
+import 'package:bloodcheck/util/ApiErrorHandler.dart';
 import 'dart:convert';
 import 'package:bloodcheck/httprequest/BaseHttpRequest.dart';
 import 'package:bloodcheck/httprequest/ResponseEntity.dart';
@@ -14,6 +15,7 @@ class HttpRequestDataManipulator {
     Uri url = Uri.parse("$_baseUrl/db");
     log.i("Url: $url ");
     var resp = await http.get(headers: HttpUtil.getHeaders(SharedPrefUtils.getToken()),url);
+    ApiErrorHandler.check(resp);
     Map<String, dynamic> jsonData = json.decode(resp.body);
     ResponseEntity respEntity = ResponseEntity.fromJson(jsonData);
     return respEntity;

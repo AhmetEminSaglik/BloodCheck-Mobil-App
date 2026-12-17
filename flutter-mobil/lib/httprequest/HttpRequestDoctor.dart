@@ -1,3 +1,4 @@
+import 'package:bloodcheck/util/ApiErrorHandler.dart';
 import 'dart:convert';
 
 import 'package:bloodcheck/util/SharedPrefUtils.dart';
@@ -21,6 +22,7 @@ class HttpRequestDoctor {
     Uri url = Uri.parse("$_baseUrl/$id/patients");
     // log.i("URL : $url");
     var resp = await http.get(headers: HttpUtil.getHeaders(SharedPrefUtils.getToken()),url);
+    ApiErrorHandler.check(resp);
 
     Map<String, dynamic> jsonData = json.decode(resp.body);
     var respEntity = ResponseEntity.fromJson(jsonData);
@@ -32,6 +34,7 @@ class HttpRequestDoctor {
     Uri url = Uri.parse(_baseUrl);
     // log.i("URL : $url");
     var resp = await http.get(headers: HttpUtil.getHeaders(SharedPrefUtils.getToken()),url);
+    ApiErrorHandler.check(resp);
     Map<String, dynamic> jsonData = json.decode(resp.body);
     var respEntity = ResponseEntity.fromJson(jsonData);
     List<Doctor> doctorList = UserFactory.createDoctorList(respEntity.data);
@@ -44,6 +47,7 @@ class HttpRequestDoctor {
     Map<String, dynamic> requestData = user.toJson();
     var resp = await http.post(url,
         headers: HttpUtil.getHeaders(SharedPrefUtils.getToken()), body: jsonEncode(requestData));
+    ApiErrorHandler.check(resp);
     return resp;
   }
 
@@ -58,6 +62,7 @@ class HttpRequestDoctor {
     };
     var resp = await http.put(url,
         headers: HttpUtil.getHeaders(SharedPrefUtils.getToken()), body: jsonEncode(requestData));
+    ApiErrorHandler.check(resp);
     return resp;
   }
 
@@ -75,6 +80,8 @@ class HttpRequestDoctor {
     log.i("URL : $url");
 
     var resp = await http.get(headers: HttpUtil.getHeaders(SharedPrefUtils.getToken()),url);
+
+    ApiErrorHandler.check(resp);
     Map<String, dynamic> jsonData = json.decode(resp.body);
     var respEntity = ResponseEntity.fromJson(jsonData);
     return UserFactory.createDoctor(respEntity.data);
@@ -86,6 +93,7 @@ class HttpRequestDoctor {
     Map<String, dynamic> requestData = doctor.toJson();
     var resp = await http.put(url,
         headers: HttpUtil.getHeaders(SharedPrefUtils.getToken()), body: jsonEncode(requestData));
+    ApiErrorHandler.check(resp);
 
     Map<String, dynamic> jsonData = json.decode(resp.body);
     ResponseEntity respEntity = ResponseEntity.fromJson(jsonData);

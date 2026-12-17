@@ -1,3 +1,4 @@
+import 'package:bloodcheck/util/ApiErrorHandler.dart';
 import 'dart:convert';
 
 import 'package:bloodcheck/business/factory/UserFactory.dart';
@@ -20,6 +21,8 @@ class HttpRequestAdmin {
     // // log.i("URL : $url");
 
     var resp = await http.get(headers: HttpUtil.getHeaders(SharedPrefUtils.getToken()),url);
+
+    ApiErrorHandler.check(resp);
     Map<String, dynamic> jsonData = json.decode(resp.body);
     var respEntity = ResponseEntity.fromJson(jsonData);
     return UserFactory.createAdmin(respEntity.data);
@@ -31,6 +34,7 @@ class HttpRequestAdmin {
     Map<String, dynamic> requestData = admin.toJson();
     var resp = await http.put(url,
         headers: HttpUtil.getHeaders(SharedPrefUtils.getToken()), body: jsonEncode(requestData));
+    ApiErrorHandler.check(resp);
 
     Map<String, dynamic> jsonData = json.decode(resp.body);
     ResponseEntity respEntity = ResponseEntity.fromJson(jsonData);
