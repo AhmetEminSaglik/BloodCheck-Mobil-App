@@ -1,7 +1,7 @@
 FROM maven:3.9.8-eclipse-temurin-21 AS builder
 WORKDIR /app
 COPY target/ws-bloodcheck-1.0.jar /app/bloodcheck.jar
-COPY src/main/resources/service-key.json /app/src/main/resources/service-key.json
+# Firebase anahtari imaja KOPYALANMAZ (imaj public). Sunucuda volume ile verilir, bkz. docker-compose.yml
 EXPOSE 8080
 ENTRYPOINT ["java", "-jar", "bloodcheck.jar"]
 

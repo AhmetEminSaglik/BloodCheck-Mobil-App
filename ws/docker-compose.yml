@@ -43,6 +43,12 @@ services:
       - DB_PASSWORD=${DB_PASSWORD}
       - ADMIN_PASSWORD=${ADMIN_PASSWORD}
       - JWT_SECRET=${JWT_SECRET}
+      - CORS_ALLOWED_ORIGINS=${CORS_ALLOWED_ORIGINS:-https://bloodcheck.aesaglik.com}
+      - SENSOR_SIMULATOR_ENABLED=${SENSOR_SIMULATOR_ENABLED:-false}
+      - FIREBASE_CREDENTIALS_PATH=/run/secrets/firebase-service-key.json
+    volumes:
+      # Sunucudaki Firebase admin anahtari, sadece okunur olarak baglanir (imajda yok)
+      - ${FIREBASE_KEY_FILE:-./service-key.json}:/run/secrets/firebase-service-key.json:ro
     ports:
       - "${WS_BLOODCHECK_PORT}"
     networks:
