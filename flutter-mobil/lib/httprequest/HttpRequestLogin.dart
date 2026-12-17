@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:bloodcheck/exceptions/BadCredentialsException.dart';
+import 'package:bloodcheck/exceptions/TooManyLoginAttemptsException.dart';
 import 'package:bloodcheck/httprequest/BaseHttpRequest.dart';
 import 'package:bloodcheck/util/HttpUtil.dart';
 import 'package:bloodcheck/util/SharedPrefUtils.dart';
@@ -28,6 +29,9 @@ class HttpRequestLogin {
 
     if (resp.statusCode == 400) {
       throw BadCredentialsException();
+    }
+    if (resp.statusCode == 429) {
+      throw TooManyLoginAttemptsException();
     }
     return resp;
   }

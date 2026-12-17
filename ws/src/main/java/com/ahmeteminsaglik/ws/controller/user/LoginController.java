@@ -1,74 +1,27 @@
 package com.ahmeteminsaglik.ws.controller.user;
 
-import com.ahmeteminsaglik.ws.business.abstracts.user.UserService;
+import com.ahmeteminsaglik.ws.business.abstracts.auth.AuthService;
 import com.ahmeteminsaglik.ws.model.JwtAuthResponse;
 import com.ahmeteminsaglik.ws.model.LoginCredentials;
-import com.ahmeteminsaglik.ws.model.dto.ModelMapper;
-import com.ahmeteminsaglik.ws.model.dto.UserDto;
-import com.ahmeteminsaglik.ws.model.users.User;
-import com.ahmeteminsaglik.ws.utility.JwtUtil;
 import com.ahmeteminsaglik.ws.utility.result.DataResult;
 import com.ahmeteminsaglik.ws.utility.result.SuccessDataResult;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
+import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.authentication.AuthenticationManager;
-import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
-import org.springframework.security.core.userdetails.UserDetails;
-import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/login")
 @CrossOrigin
 public class LoginController {
-    private static final Logger log = LoggerFactory.getLogger(LoginController.class);
-    private final JwtUtil jwtUtil;
-    private final AuthenticationManager authenticationManager;
-    private final UserService userService;
-    private final UserDetailsService userDetailsService;
+    private final AuthService authService;
 
-    @Autowired
-    public LoginController(JwtUtil jwtUtil, AuthenticationManager authenticationManager, UserService userService, UserDetailsService userDetailsService) {
-        this.jwtUtil = jwtUtil;
-        this.authenticationManager = authenticationManager;
-        this.userService = userService;
-        this.userDetailsService = userDetailsService;
+    public LoginController(AuthService authService) {
+        this.authService = authService;
     }
 
     @PostMapping()
-    public ResponseEntity<DataResult<JwtAuthResponse>> login(@RequestBody LoginCredentials loginCreds) {
-        authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(loginCreds.getUsername(), loginCreds.getPassword()));
-        UserDetails userDetails = userDetailsService.loadUserByUsername(loginCreds.getUsername());
-
-        User user = userService.findByUsername(userDetails.getUsername());
-
-        UserDto userDto = convertToUserDto(user);
-        String token = jwtUtil.generateToken(userDto.getUsername());
-        JwtAuthResponse response = new JwtAuthResponse(userDto, token);
-//        dto.setToken(response.getAccessToken());
+    public ResponseEntity<DataResult<JwtAuthResponse>> login(@RequestBody LoginCredentials loginCreds, HttpServletRequest request) {
+        JwtAuthResponse response = authService.login(loginCreds, request.getRemoteAddr());
         return ResponseEntity.ok(new SuccessDataResult<>(response, "Successfully logged in."));
     }
-
-    private UserDto convertToUserDto(User user) {
-        UserDto userDto = null;
-        switch (user.getRoleId()) {
-            //Admin
-            case 1:
-                userDto = ModelMapper.convertToUserDto(user);
-                break;
-            //Doctor
-            case 2:
-                userDto = ModelMapper.convertToDoctorDto(user);
-                break;
-            //Patient
-            case 3:
-                userDto = ModelMapper.convertToPatientDto(user);
-                break;
-        }
-        return userDto;
-    }
-
 }
-

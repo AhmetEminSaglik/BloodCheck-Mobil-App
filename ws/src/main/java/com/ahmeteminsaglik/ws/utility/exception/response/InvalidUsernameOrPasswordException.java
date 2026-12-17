@@ -1,10 +1,12 @@
 package com.ahmeteminsaglik.ws.utility.exception.response;
 
-import org.springframework.http.HttpStatus;
-import org.springframework.web.bind.annotation.ResponseStatus;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
 
-@ResponseStatus(HttpStatus.NOT_FOUND)
-public class InvalidUsernameOrPasswordException extends RuntimeException {
+/**
+ * UsernameNotFoundException'dan turedigi icin Spring Security bunu "BadCredentials" olarak gizler;
+ * boylece disariya kullanicinin var olup olmadigi sizmaz.
+ */
+public class InvalidUsernameOrPasswordException extends UsernameNotFoundException {
     public InvalidUsernameOrPasswordException() {
         super("Username or password is invalid.");
     }
