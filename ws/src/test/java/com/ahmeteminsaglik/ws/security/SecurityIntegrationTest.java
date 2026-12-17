@@ -1,6 +1,6 @@
 package com.ahmeteminsaglik.ws.security;
 
-import com.ahmeteminsaglik.ws.business.abstracts.firebase.notification.FcmService;
+import com.ahmeteminsaglik.ws.business.concretes.firebase.notification.FcmNotificationManager;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.BeforeAll;
@@ -38,8 +38,9 @@ class SecurityIntegrationTest {
     private MockMvc mockMvc;
     @Autowired
     private ObjectMapper objectMapper;
+    // Sadece Firebase'e giden gonderim taklit edilir; mesaj olusturma gercek kodla calisir.
     @MockBean
-    private FcmService fcmService;
+    private FcmNotificationManager fcmNotificationManager;
 
     private String adminToken;
     private String doctor1Token;
