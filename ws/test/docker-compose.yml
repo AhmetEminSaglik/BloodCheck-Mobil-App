@@ -1,0 +1,23 @@
+# Sadece LOKAL gelistirme icin MySQL (demo degerler, prod'da KULLANMA). Kullanim: docker-compose-local.md
+services:
+  mysql-local:
+    image: mysql:8.4
+    container_name: bloodcheck-mysql-local
+    environment:
+      MYSQL_ROOT_PASSWORD: root_local
+      MYSQL_DATABASE: bloodcheck
+      MYSQL_USER: bloodcheck
+      MYSQL_PASSWORD: bloodcheck_local
+    ports:
+      - "${LOCAL_MYSQL_PORT:-3306}:3306"
+    volumes:
+      - bloodcheck-mysql-local-data:/var/lib/mysql
+    healthcheck:
+      test: [ "CMD", "mysqladmin", "ping", "-h", "localhost", "-ubloodcheck", "-pbloodcheck_local" ]
+      interval: 10s
+      retries: 5
+      timeout: 5s
+      start_period: 20s
+
+volumes:
+  bloodcheck-mysql-local-data:
