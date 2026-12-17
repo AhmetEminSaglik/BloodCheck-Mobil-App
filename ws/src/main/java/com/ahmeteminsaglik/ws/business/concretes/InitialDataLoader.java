@@ -21,7 +21,8 @@ import com.ahmeteminsaglik.ws.model.users.Doctor;
 import com.ahmeteminsaglik.ws.model.users.Patient;
 import com.ahmeteminsaglik.ws.model.users.User;
 import com.ahmeteminsaglik.ws.model.users.role.Authority;
-import com.ahmeteminsaglik.ws.utility.CustomLog;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import com.ahmeteminsaglik.ws.utility.CustomUTCTime;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
@@ -37,7 +38,7 @@ import java.util.Random;
 @Component
 public class InitialDataLoader implements CommandLineRunner {
 
-    private static final CustomLog log = new CustomLog(InitialDataLoader.class);
+    private static final Logger log = LoggerFactory.getLogger(InitialDataLoader.class);
     private static final Random random = new Random();
     static String[] maleName = {"James", "Robert", "John", "Michael", "David", "William", "Richard", "Joseph", "Thomas", "Charles", "Christopher", "Daniel", "Matthew", "Anthony", "Mark", "Donald", "Steven", "Paul", "Andrew", "Joshua"};
     static String[] femaleName = {"Mary", "Patricia", "Jennifer", "Linda", "Elizabeth", "Barbara", "Susan", "Jessica", "Sarah", "Karen", "Lisa", "Nancy", "Betty", "Margaret", "Sandra", "Ashley", "Kimberly", "Emily", "Donna", "Michelle", "Carol", "Amanda"};
@@ -108,31 +109,33 @@ public class InitialDataLoader implements CommandLineRunner {
     }
 
     public void saveInitializedData() {
-        if (!isDataSavedBefore()) {
-            saveDiabeticTypeData();
-            saveAuthorityData();
-            saveUserData(getAdminList());
-            saveUserData(getDoctorList());
-            savePatient(getPatientList());
-//            saveUserData(getPatientList());
-            addAuthoritiesToUsers();
-            savePatientTimer();
-
-            List<Patient> patientList = patientService.findAll();
-            for (int i = 0; i < patientList.size(); i++) {
-                Patient patient = patientList.get(i);
-                PatientTimer patientTimer = timerService.findByPatientId(patient.getId());
-                int totalMinute = getTotalMinuteOfPatientTimer(patientTimer);
-                if (totalMinute <= 70) {
-                    saveBloodResultDataForPatient(patientTimer, 60 * (25)); // 25 hours
-                } else if (totalMinute <= 240) {
-                    saveBloodResultDataForPatient(patientTimer, (60 * 24) * 8); // 8 days
-                } else {
-                    saveBloodResultDataForPatient(patientTimer, (60 * 24) * 33); // 33 days
-                }
-            }
-
+        if (isDataSavedBefore()) {
+            log.info("Demo data already exists, initial data load skipped.");
+            return;
         }
+        log.info("Loading demo data (admin, doctors, patients, blood results)...");
+        saveDiabeticTypeData();
+        saveAuthorityData();
+        saveUserData(getAdminList());
+        saveUserData(getDoctorList());
+        savePatient(getPatientList());
+        addAuthoritiesToUsers();
+        savePatientTimer();
+
+        List<Patient> patientList = patientService.findAll();
+        for (int i = 0; i < patientList.size(); i++) {
+            Patient patient = patientList.get(i);
+            PatientTimer patientTimer = timerService.findByPatientId(patient.getId());
+            int totalMinute = getTotalMinuteOfPatientTimer(patientTimer);
+            if (totalMinute <= 70) {
+                saveBloodResultDataForPatient(patientTimer, 60 * (25)); // 25 hours
+            } else if (totalMinute <= 240) {
+                saveBloodResultDataForPatient(patientTimer, (60 * 24) * 8); // 8 days
+            } else {
+                saveBloodResultDataForPatient(patientTimer, (60 * 24) * 33); // 33 days
+            }
+        }
+        log.info("Demo data loaded: {} patients.", patientList.size());
     }
 
     private int getTotalMinuteOfPatientTimer(PatientTimer patientTimer) {
@@ -200,10 +203,10 @@ public class InitialDataLoader implements CommandLineRunner {
         for (int i = 0; i < list.size(); i++) {
             String username = list.get(i).getUsername();
             if (isUserRegistered(username)) {
-                log.info(username + " data is already registered.");
+                log.debug("Demo user '{}' already exists, skipped.", username);
             } else {
                 User user = userService.save(list.get(i));
-                System.out.println(user);
+                log.debug("Demo user created: id={}, username={}", user.getId(), user.getUsername());
             }
         }
     }
@@ -212,12 +215,12 @@ public class InitialDataLoader implements CommandLineRunner {
         for (int i = 0; i < list.size(); i++) {
             String username = list.get(i).getUsername();
             if (isUserRegistered(username)) {
-                log.info(username + " data is already registered.");
+                log.debug("Demo user '{}' already exists, skipped.", username);
             } else {
 //                Patient patient = (Patient) registrationService.registerPatient(list.get(i)).getData();
                 Patient patient = (Patient) registrationService.registerPatient(list.get(i)).getData();
                 // userService.save(list.get(i));
-                log.info("Created Patient : " + patient);
+                log.debug("Demo patient created: id={}, username={}", patient.getId(), patient.getUsername());
             }
         }
     }

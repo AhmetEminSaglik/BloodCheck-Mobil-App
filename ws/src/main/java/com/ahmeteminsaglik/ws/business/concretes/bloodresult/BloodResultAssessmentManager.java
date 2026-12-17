@@ -60,8 +60,6 @@ public class BloodResultAssessmentManager implements BloodResultAssessmentServic
             } else {
                 fcmMessage.setTo("");
             }
-            log.info("Token: " + fcmMessage.getTo());
-            log.info("fcmMessage.getTo().isBlank() : " + fcmMessage.getTo().isBlank());
             if (!fcmMessage.getTo().isBlank()) {
                 sendMsgToPatient(fcmMessage);
             }
@@ -69,7 +67,7 @@ public class BloodResultAssessmentManager implements BloodResultAssessmentServic
             String patientFullName = " " + patient.getName() + " " + patient.getLastname();
             sendMsgToDoctorOfPatient(patient.getDoctorId(), fcmMessage, patientFullName);
         } catch (Exception e) {
-            log.error("ERROR OCCURRED : " + e.getMessage());
+            log.error("Blood result assessment failed for patient {}", bloodResult.getPatientId(), e);
         }
     }
 
@@ -80,7 +78,7 @@ public class BloodResultAssessmentManager implements BloodResultAssessmentServic
     private void sendMsgToDoctorOfPatient(long doctorId, FcmMessage fcmMessage, String patientFullName) {
         List<FcmToken> list = fcmTokenService.findAllByUserId(doctorId);
         if (list.isEmpty()) {
-            log.info("Doctor has not been login before. Could not send Notification to Doctor");
+            log.info("Doctor {} has no FCM token, notification to doctor skipped.", doctorId);
             return;
         }
         String token = list.get(list.size() - 1).getToken();
@@ -141,9 +139,9 @@ public class BloodResultAssessmentManager implements BloodResultAssessmentServic
         String token;
         if (list.isEmpty()) {
             token = "";
-            log.info("Token is not found.");
+            log.debug("Patient {} has no FCM token.", patientId);
         } else {
-            log.info("Token List (must be>0) :" + list.size());
+            
             token = list.get(list.size() - 1).getToken();
         }
         FcmNotification notification = new FcmNotification();

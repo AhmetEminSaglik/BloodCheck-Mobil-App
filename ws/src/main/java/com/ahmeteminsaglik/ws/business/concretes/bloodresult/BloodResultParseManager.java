@@ -2,7 +2,8 @@ package com.ahmeteminsaglik.ws.business.concretes.bloodresult;
 
 import com.ahmeteminsaglik.ws.business.abstracts.bloodresult.BloodResultParseService;
 import com.ahmeteminsaglik.ws.model.bloodresult.BloodResult;
-import com.ahmeteminsaglik.ws.utility.CustomLog;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import com.ahmeteminsaglik.ws.utility.CustomUTCTime;
 import org.springframework.stereotype.Service;
 
@@ -13,7 +14,7 @@ import java.util.List;
 @Service
 public class BloodResultParseManager implements BloodResultParseService {
 
-    private static final CustomLog log = new CustomLog(BloodResultParseManager.class);
+    private static final Logger log = LoggerFactory.getLogger(BloodResultParseManager.class);
 
     @Override
     public List<BloodResult> parseToDaily(List<BloodResult> list) {

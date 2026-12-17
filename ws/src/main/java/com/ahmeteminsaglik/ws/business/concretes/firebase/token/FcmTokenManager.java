@@ -3,7 +3,8 @@ package com.ahmeteminsaglik.ws.business.concretes.firebase.token;
 import com.ahmeteminsaglik.ws.business.abstracts.firebase.token.FcmTokenService;
 import com.ahmeteminsaglik.ws.dataaccess.firebase.TokenRepository;
 import com.ahmeteminsaglik.ws.model.firebase.FcmToken;
-import com.ahmeteminsaglik.ws.utility.CustomLog;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -11,7 +12,7 @@ import java.util.List;
 
 @Service
 public class FcmTokenManager implements FcmTokenService {
-    private static final CustomLog log = new CustomLog(FcmTokenManager.class);
+    private static final Logger log = LoggerFactory.getLogger(FcmTokenManager.class);
 
     private final TokenRepository repository;
 

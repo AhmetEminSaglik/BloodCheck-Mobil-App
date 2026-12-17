@@ -5,14 +5,15 @@ import com.ahmeteminsaglik.ws.business.abstracts.singup.SignupValidationService;
 import com.ahmeteminsaglik.ws.business.abstracts.user.UserService;
 import com.ahmeteminsaglik.ws.model.enums.EnumInputName;
 import com.ahmeteminsaglik.ws.model.users.User;
-import com.ahmeteminsaglik.ws.utility.CustomLog;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import com.ahmeteminsaglik.ws.utility.result.ErrorDataResult;
 import com.ahmeteminsaglik.ws.utility.result.Result;
 import com.ahmeteminsaglik.ws.utility.result.SuccessDataResult;
 import com.ahmeteminsaglik.ws.utility.validator.LengthValidator;
 
 public class SignupCredentialsValidation implements SignupValidationService, SignupCredentialsValidationService {
-    private static final CustomLog log = new CustomLog(SignupCredentialsValidation.class);
+    private static final Logger log = LoggerFactory.getLogger(SignupCredentialsValidation.class);
     private final UserService userService;
     private final int usernameMinLength = 3;
     private final int usernameMaxLength = 10;
@@ -37,11 +38,11 @@ public class SignupCredentialsValidation implements SignupValidationService, Sig
         String msg;
         if (user != null) {
             msg = "Username is already exist.";
-            log.info(msg);
+            log.debug(msg);
             return new ErrorDataResult<>(null, msg);
         }
         msg = "Username is valid to signup";
-        log.info(msg);
+        log.debug(msg);
         return new SuccessDataResult<>(user, msg);
     }
 

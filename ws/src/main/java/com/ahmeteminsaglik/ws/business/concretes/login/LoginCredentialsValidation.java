@@ -5,7 +5,8 @@ import com.ahmeteminsaglik.ws.business.abstracts.login.LoginValidationService;
 import com.ahmeteminsaglik.ws.business.abstracts.user.UserService;
 import com.ahmeteminsaglik.ws.model.enums.EnumInputName;
 import com.ahmeteminsaglik.ws.model.users.User;
-import com.ahmeteminsaglik.ws.utility.CustomLog;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import com.ahmeteminsaglik.ws.utility.result.DataResult;
 import com.ahmeteminsaglik.ws.utility.result.ErrorDataResult;
 import com.ahmeteminsaglik.ws.utility.result.Result;
@@ -13,7 +14,7 @@ import com.ahmeteminsaglik.ws.utility.result.SuccessDataResult;
 import com.ahmeteminsaglik.ws.utility.validator.LengthValidator;
 
 public class LoginCredentialsValidation implements LoginValidationService, LoginCredentialsValidationService {
-    private static final CustomLog log = new CustomLog(LoginCredentialsValidation.class);
+    private static final Logger log = LoggerFactory.getLogger(LoginCredentialsValidation.class);
     private final UserService userService;
     private final int usernameMinLength = 3;
     private final int usernameMaxLength = 10;
@@ -54,10 +55,10 @@ public class LoginCredentialsValidation implements LoginValidationService, Login
         User user = userService.findByUsernameAndPassword(username, password);
         if (user == null) {
             String error = "Username or Password is Invalid.";
-            log.info(error);
+            log.debug(error);
             return new ErrorDataResult<>(null, error);
         }
-        log.info("User Object is retrieved by username and password from Database : " + user);
+        log.debug("User '{}' found by username and password.", username);
         return new SuccessDataResult<>(user, "Login Successfull.");
     }
 }
