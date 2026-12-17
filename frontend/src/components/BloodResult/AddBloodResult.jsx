@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import axios from 'axios';
+import { useNavigate } from 'react-router-dom';
 import './AddBloodResult.css';
-import ApiUrl from '../ApiURL/ApiURL';
+import apiClient from '../../api/apiClient';
+import { getUser, ROLE_ADMIN, ROLE_PATIENT } from '../../auth/auth';
 
 const AddBloodResult = () => {
     const [patients, setPatients] = useState([]); // Hasta listesini tutacak
@@ -12,17 +13,38 @@ const AddBloodResult = () => {
     const [magnesium, setMagnesium] = useState(0);
     const [errors, setErrors] = useState({});
     const [responseData, setResponseData] = useState('');
+    const navigate = useNavigate();
 
-    // Hastaları çekmek için bir API çağrısı
+    // Token gecersizse (401) login sayfasina geri don
+    const handleRequestError = (error) => {
+        if (error.response && error.response.status === 401) {
+            navigate('/login', { replace: true, state: { from: '/blood-results/add' } });
+            return;
+        }
+        const message = error.response && error.response.data && error.response.data.message;
+        setResponseData({ success: false, message: message || 'Request failed.' });
+    };
+
+    // Admin tum hastalari gorur; hasta sadece kendisi icin sonuc ekleyebilir.
     useEffect(() => {
+        const user = getUser();
+        if (user && user.roleId === ROLE_PATIENT) {
+            setPatients([user]);
+            setSelectedPatientId(user.id);
+            return;
+        }
+        if (!user || user.roleId !== ROLE_ADMIN) {
+            setResponseData({ success: false, message: 'Only patients and admins can add blood results.' });
+            return;
+        }
         const fetchPatients = async () => {
             try {
-                const response = await axios.get(ApiUrl.getPatientsUrl());
+                const response = await apiClient.get('patients');
                 if (response.data.success) {
-                    setPatients(response.data.data); // Hastaları kaydet
+                    setPatients(response.data.data);
                 }
             } catch (error) {
-                console.error('Fetch patients error:', error);
+                handleRequestError(error);
             }
         };
 
@@ -56,19 +78,16 @@ const AddBloodResult = () => {
 
         if (Object.keys(newErrors).length === 0) {
             try {
-                var url = ApiUrl.getBloodResultsUrl();
-                const response = await axios.post(url, {
-                    patientId: selectedPatientId,
-                    bloodSugar: bloodSugar,
-                    bloodPressure: bloodPressure,
-                    calcium: calcium,
-                    magnesium: magnesium,
+                const response = await apiClient.post('bloodresults', {
+                    patientId: Number(selectedPatientId),
+                    bloodSugar: Number(bloodSugar),
+                    bloodPressure: Number(bloodPressure),
+                    calcium: Number(calcium),
+                    magnesium: Number(magnesium),
                 });
-
-                const data = response.data;
-                setResponseData(data);
+                setResponseData(response.data);
             } catch (error) {
-                console.error('Axios POST error:', error);
+                handleRequestError(error);
             }
         }
       

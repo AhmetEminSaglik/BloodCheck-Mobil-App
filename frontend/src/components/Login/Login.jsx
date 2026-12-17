@@ -1,14 +1,18 @@
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import './Login.css';
 import ApiUrl from '../ApiURL/ApiURL';
+import { saveSession } from '../../auth/auth';
 
-const Login = ({ setIsAuthenticated }) => {
+const Login = () => {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [errorMessage, setErrorMessage] = useState('');
   const navigate = useNavigate();
+  const location = useLocation();
+  // RequireAuth'un yonlendirdigi sayfa; yoksa hesap silme sayfasi
+  const redirectTo = (location.state && location.state.from) || '/delete-account';
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -23,18 +27,15 @@ const Login = ({ setIsAuthenticated }) => {
       if (response.status === 200) {
         const data = response.data.data;
 
-        localStorage.setItem("token", data.accessToken);
-        localStorage.setItem("user", JSON.stringify(data.userDto));
-
-        setIsAuthenticated(true);
-
-        navigate('/delete-account', {
-          state: { username, password }
-        });
+        saveSession(data.accessToken, data.userDto);
+        navigate(redirectTo, { replace: true });
       }
     } catch (error) {
-      console.error('Login error:', error);
-      setErrorMessage('Invalid Username or password.');
+      if (error.response && error.response.status === 429) {
+        setErrorMessage('Too many failed login attempts. Please try again later.');
+      } else {
+        setErrorMessage('Invalid username or password.');
+      }
     }
   };
 
