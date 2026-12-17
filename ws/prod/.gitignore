@@ -1,0 +1,5 @@
+# Gercek secret'lar bu klasorde durabilir ama ASLA repoya girmez
+.env
+*.json
+*.pem
+*.key

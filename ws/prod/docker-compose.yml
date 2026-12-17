@@ -1,0 +1,61 @@
+# PROD kurulumu. Sunucuya bu dosya + .env + service-key.json birlikte kopyalanir.
+# Kullanim: docker compose up -d   (bkz. README.md)
+services:
+  mysql-db:
+    image: ${IMAGE_MYSQL}
+    container_name: mysql-db
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD}
+    ports:
+      - "${MYSQL_PORT}"
+    networks:
+      - my-network
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "-h", "127.0.0.1", "-u", "${DB_USERNAME}", "-p${DB_PASSWORD}", "ping", "--silent"]
+      interval: 30s
+      retries: 3
+      timeout: 10s
+      start_period: 10s
+    restart: always
+
+  ws-bloodcheck:
+    image: ${IMAGE_BLOODCHECK_WS}
+    container_name: ws-bloodcheck
+    environment:
+      - DB_USERNAME=${DB_USERNAME}
+      - DB_PASSWORD=${DB_PASSWORD}
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD}
+      - JWT_SECRET=${JWT_SECRET}
+      - JWT_EXPIRATION_DAYS=${JWT_EXPIRATION_DAYS:-30}
+      - CORS_ALLOWED_ORIGINS=${CORS_ALLOWED_ORIGINS:-https://bloodcheck.aesaglik.com}
+      - SENSOR_SIMULATOR_ENABLED=${SENSOR_SIMULATOR_ENABLED:-false}
+      - FIREBASE_CREDENTIALS_PATH=/run/secrets/firebase-service-key.json
+    volumes:
+      # Firebase admin anahtari imajda yok; sunucudaki dosya sadece okunur baglanir
+      - ${FIREBASE_KEY_FILE:-./service-key.json}:/run/secrets/firebase-service-key.json:ro
+    ports:
+      - "${WS_BLOODCHECK_PORT}"
+    networks:
+      - my-network
+    depends_on:
+      mysql-db:
+        condition: service_healthy
+    restart: always
+
+  react-app:
+    image: ${IMAGE_BLOODCHECK_REACT}
+    container_name: react-bloodcheck
+    ports:
+      - "${REACT_BLOODCHECK_PORT}"
+    networks:
+      - my-network
+    restart: always
+
+networks:
+  my-network:
+    driver: bridge
+
+volumes:
+  mysql-data:
