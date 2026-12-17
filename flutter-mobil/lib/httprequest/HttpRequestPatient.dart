@@ -22,7 +22,6 @@ class HttpRequestPatient {
     Uri url = Uri.parse(_baseUrl);
     // log.i("URL : $url");
     var resp = await http.get(headers: HttpUtil.getHeaders(SharedPrefUtils.getToken()),url);
-    log.i(resp.body);
     Map<String, dynamic> jsonData = json.decode(resp.body);
     var respEntity = ResponseEntity.fromJson(jsonData);
     List<Patient> patientList = UserFactory.createPatientList(respEntity.data);
@@ -43,7 +42,6 @@ class HttpRequestPatient {
     Uri url = Uri.parse(
         "${BaseHttpRequestConfig.baseUrl}/timers$_classUrl/$patientId");
     var resp = await http.get(headers: HttpUtil.getHeaders(SharedPrefUtils.getToken()),url);
-    log.i(resp.body);
     Map<String, dynamic> jsonData = json.decode(resp.body);
     var respEntity = ResponseEntity.fromJson(jsonData);
     PatientTimer patientTimer = PatientTimer.fromJson(respEntity.data);
@@ -54,7 +52,6 @@ class HttpRequestPatient {
     Uri url = Uri.parse("$_baseUrl/$patientId/doctors");
     // log.i("URL : $url");
     var resp = await http.get(headers: HttpUtil.getHeaders(SharedPrefUtils.getToken()),url);
-    log.i(resp.body);
     Map<String, dynamic> jsonData = json.decode(resp.body);
     var respEntity = ResponseEntity.fromJson(jsonData);
     // log.i("respEntity.data : ${respEntity}");
@@ -65,7 +62,6 @@ class HttpRequestPatient {
     Uri url = Uri.parse("$_baseUrl/$patientId");
     // log.i("URL : $url");
     var resp = await http.get(headers: HttpUtil.getHeaders(SharedPrefUtils.getToken()),url);
-    log.i(resp.body);
     Map<String, dynamic> jsonData = json.decode(resp.body);
     var respEntity = ResponseEntity.fromJson(jsonData);
     return UserFactory.createPatient(respEntity.data);

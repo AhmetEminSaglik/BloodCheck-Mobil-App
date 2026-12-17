@@ -1,4 +1,6 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
+import 'package:logger/logger.dart';
 import 'package:bloodcheck/Pages/afterlogin/homepage/appbar/AppBarCubit.dart';
 import 'package:bloodcheck/Pages/afterlogin/homepage/drawer/DrawerCubit.dart';
 import 'package:bloodcheck/Pages/afterlogin/profile/ProfilUpdatedCubit.dart';
@@ -16,6 +18,10 @@ import 'core/ResponsiveDesign.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  // Release build'de hicbir log yazilmaz (hasta verisi cihaz loglarina dusmesin).
+  if (kReleaseMode) {
+    Logger.level = Level.off;
+  }
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   await FcmTokenUtils.createToken();
   await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp, DeviceOrientation.portraitDown]);

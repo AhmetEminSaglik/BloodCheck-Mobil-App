@@ -16,7 +16,6 @@ class HttpRequestDataManipulator {
     var resp = await http.get(headers: HttpUtil.getHeaders(SharedPrefUtils.getToken()),url);
     Map<String, dynamic> jsonData = json.decode(resp.body);
     ResponseEntity respEntity = ResponseEntity.fromJson(jsonData);
-    log.i("response: $respEntity");
     return respEntity;
   }
 }
