@@ -49,4 +49,23 @@ public class FcmTokenManager implements FcmTokenService {
     public void delete(FcmToken fcmToken) {
         repository.delete(fcmToken);
     }
+
+    @Override
+    public FcmToken saveOrUpdate(FcmToken newFcmToken) {
+        FcmToken existing = findByUserIdAndToken(newFcmToken.getUserId(), newFcmToken.getToken());
+        if (existing == null) {
+            return repository.save(newFcmToken);
+        }
+        existing.setToken(newFcmToken.getToken());
+        return repository.save(existing);
+    }
+
+    @Override
+    public FcmToken deleteAndFindRemaining(FcmToken fcmToken) {
+        FcmToken existing = findByUserIdAndToken(fcmToken.getUserId(), fcmToken.getToken());
+        if (existing != null) {
+            repository.delete(existing);
+        }
+        return findByUserId(fcmToken.getUserId());
+    }
 }

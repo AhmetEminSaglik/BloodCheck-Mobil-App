@@ -8,15 +8,29 @@ import java.util.List;
 
 public interface BloodResultService extends DeleteService {
 
-    BloodResult save(BloodResult BloodResult);
+    BloodResult save(BloodResult bloodResult);
+
+    /** Sonucu kaydeder, degerleri degerlendirir ve gerekirse hasta + doktora bildirim gonderir. */
+    BloodResult saveAndAssess(BloodResult bloodResult);
 
     List<BloodResult> saveList(List<BloodResult> list);
 
     List<BloodResult> findAll();
 
-    List<BloodResult> findAllByPatientIdAndCreatedAtAfter(int patientId, LocalDateTime time);
+    List<BloodResult> findAllByPatientIdAndCreatedAtAfter(long patientId, LocalDateTime time);
 
-    List<BloodResult> findAllBloodResultByPatientId(int patientId);
+    /** Son {@code minutes} dakikadaki sonuclar; en fazla 6 aylik veri istenebilir. */
+    List<BloodResult> findAllByPatientIdInLastMinutes(long patientId, int minutes);
+
+    List<BloodResult> findDailyResults(long patientId);
+
+    List<BloodResult> findWeeklyResults(long patientId);
+
+    List<BloodResult> findMonthlyResults(long patientId);
+
+    List<BloodResult> findSixMonthResults(long patientId);
+
+    List<BloodResult> findAllBloodResultByPatientId(long patientId);
 
     List<BloodResult> findAllPatientByOrderByIdDesc();
 }

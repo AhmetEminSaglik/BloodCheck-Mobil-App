@@ -11,7 +11,11 @@ public interface UserService extends DeleteService, AdminDataFilter {
 
     List<User> saveAll(List<User> list);
 
+    /** Kullaniciyi getirir (admin bilgisi maskelenir); bulunamazsa 404 firlatir. */
     User findById(long id);
+
+    /** Guncelleme icin: maskeleme yapmadan getirir; bulunamazsa 404 firlatir. */
+    User findByIdWithoutMasking(long id);
 
     User findByUsernameAndPassword(String username, String password);
 

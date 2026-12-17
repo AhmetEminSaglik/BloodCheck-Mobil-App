@@ -1,34 +1,43 @@
 package com.ahmeteminsaglik.ws.config;
 
 import com.ahmeteminsaglik.ws.model.enums.EnumAuthority;
-import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpMethod;
+import org.springframework.http.HttpStatus;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
+import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
 import org.springframework.security.config.annotation.web.configurers.LogoutConfigurer;
 import org.springframework.security.web.SecurityFilterChain;
-import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 import org.springframework.security.web.authentication.HttpStatusEntryPoint;
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
 import java.util.List;
 
+/**
+ * URL seviyesinde rol kontrolu burada; kaydin sahibine gore kontrol
+ * (hasta sadece kendi verisi, doktor sadece kendi hastalari) controller'lardaki
+ * {@code @PreAuthorize("@ownership...")} ifadeleriyle yapilir.
+ */
 @EnableWebSecurity
+@EnableMethodSecurity
 @Configuration
 public class SecurityConfig {
     private final JwtFilter jwtFilter;
+    private final List<String> allowedOrigins;
 
-    @Autowired
-    public SecurityConfig(JwtFilter jwtFilter) {
+    public SecurityConfig(JwtFilter jwtFilter,
+                          @Value("${app.cors.allowed-origins:https://bloodcheck.aesaglik.com,http://localhost:3000}") List<String> allowedOrigins) {
         this.jwtFilter = jwtFilter;
+        this.allowedOrigins = allowedOrigins;
     }
 
     @Bean
@@ -39,13 +48,9 @@ public class SecurityConfig {
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration config = new CorsConfiguration();
-        config.setAllowedOrigins(List.of(
-                "http://185.216.203.103:3000",
-                "http://localhost:3000",
-                "https://bloodcheck.aesaglik.com"
-        ));
+        config.setAllowedOrigins(allowedOrigins);
         config.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
-        config.setAllowedHeaders(List.of("*"));
+        config.setAllowedHeaders(List.of("Authorization", "Content-Type"));
         config.setAllowCredentials(false);
 
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
@@ -61,35 +66,29 @@ public class SecurityConfig {
 
         http.cors(cors -> cors.configurationSource(corsConfigurationSource()));
 
-        http.authorizeHttpRequests(configurer ->
-                                configurer
-                                        .requestMatchers("/").permitAll()
-                                        .requestMatchers("/db").hasRole(admin)
-                                        .requestMatchers("/login").permitAll()
-                                        .requestMatchers("/patients").hasRole(patient)
-                                        .requestMatchers("/patients/**").hasRole(patient)
-                                        .requestMatchers("/patients/*/doctors").hasRole(patient)
-                                        .requestMatchers("/users/time/minutes/*").hasRole(patient)
-                                        .requestMatchers("/bloodresults").hasRole(patient)
-                                        .requestMatchers("/bloodresults/**").hasRole(patient)
-                                        .requestMatchers("/timers").hasRole(patient)
-                                        .requestMatchers("/timers/**").hasRole(patient)
-                                        .requestMatchers("/firebase/**").hasRole(patient)
-                                        .requestMatchers("/doctors/*").hasRole(patient)
-                                        .requestMatchers("/doctors").hasRole(doctor)
-                                        .requestMatchers("/doctors/").hasRole(doctor)
-                                        .requestMatchers("/doctors/**").hasRole(doctor)
-                                        .requestMatchers("/admins").hasRole(admin)
-                                        .requestMatchers("/admins/**").hasRole(admin)
-//                                .requestMatchers("/**").hasRole(admin)
-                                        .requestMatchers("/users/**").hasAnyRole(patient, admin)
-                                        .requestMatchers(HttpMethod.DELETE, "/users/**").hasAnyRole(patient, admin)
-//                                .requestMatchers(HttpMethod.DELETE, "/users/**").permitAll()
+        http.authorizeHttpRequests(configurer -> configurer
+                        .requestMatchers("/", "/error").permitAll()
+                        .requestMatchers("/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs/**").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/login").permitAll()
+                        .requestMatchers("/db").hasRole(admin)
+                        // Tum listeyi donen endpoint'ler sadece admin'e acik
+                        .requestMatchers(HttpMethod.GET, "/patients", "/users", "/users/time/minutes/*", "/timers", "/bloodresults").hasRole(admin)
+                        .requestMatchers("/patients", "/patients/**").hasRole(patient)
+                        .requestMatchers("/bloodresults", "/bloodresults/**").hasRole(patient)
+                        .requestMatchers("/timers", "/timers/**").hasRole(patient)
+                        .requestMatchers("/firebase/**").hasRole(patient)
+                        .requestMatchers(HttpMethod.GET, "/doctors/*").hasRole(patient)
+                        .requestMatchers("/doctors", "/doctors/**").hasRole(doctor)
+                        .requestMatchers("/admins", "/admins/**").hasRole(admin)
+                        .requestMatchers("/users/**").hasAnyRole(patient, admin)
+                        .anyRequest().authenticated()
                 )
                 .logout(LogoutConfigurer::permitAll)
                 .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class);
 
-        http.exceptionHandling(e -> e.authenticationEntryPoint(new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)));
+        http.exceptionHandling(e -> e
+                .authenticationEntryPoint(new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED))
+                .accessDeniedHandler((request, response, ex) -> response.sendError(HttpStatus.FORBIDDEN.value())));
 
         http.csrf(AbstractHttpConfigurer::disable);
 

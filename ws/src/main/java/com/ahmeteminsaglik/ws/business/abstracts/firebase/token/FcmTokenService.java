@@ -17,4 +17,10 @@ public interface FcmTokenService {
     FcmToken findByUserIdAndToken(long patientId, String token);
 
     void delete(FcmToken fcmToken);
+
+    /** Ayni kullanici + token yoksa kaydeder, varsa gunceller. */
+    FcmToken saveOrUpdate(FcmToken fcmToken);
+
+    /** Verilen token'i (varsa) siler ve kullanicinin kalan token'ini dondurur. */
+    FcmToken deleteAndFindRemaining(FcmToken fcmToken);
 }

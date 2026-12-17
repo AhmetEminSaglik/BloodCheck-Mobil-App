@@ -13,9 +13,9 @@ public interface BloodResultRepository extends JpaRepository<BloodResult, Long> 
     List<BloodResult> findAllPatientByOrderByIdDesc();
 
     List<BloodResult> findAllByPatientIdAndCreatedAtAfterOrderByIdDesc(
-            int patientId, LocalDateTime time);
+            long patientId, LocalDateTime time);
 
-    List<BloodResult> findAllBloodResultByPatientIdOrderByIdDesc(int patientId);
+    List<BloodResult> findAllBloodResultByPatientIdOrderByIdDesc(long patientId);
 
     @Modifying
     @Query(value = "ALTER TABLE blood_results AUTO_INCREMENT = 1", nativeQuery = true)

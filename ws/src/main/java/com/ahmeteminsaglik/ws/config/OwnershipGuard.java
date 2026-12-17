@@ -1,11 +1,10 @@
 package com.ahmeteminsaglik.ws.config;
 
+import com.ahmeteminsaglik.ws.business.abstracts.user.PatientService;
 import com.ahmeteminsaglik.ws.business.abstracts.user.UserService;
 import com.ahmeteminsaglik.ws.model.enums.EnumAuthority;
+import com.ahmeteminsaglik.ws.model.users.Patient;
 import com.ahmeteminsaglik.ws.model.users.User;
-import com.ahmeteminsaglik.ws.utility.exception.ApiRequestException;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
 import org.springframework.security.authentication.AnonymousAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.GrantedAuthority;
@@ -15,52 +14,98 @@ import org.springframework.stereotype.Component;
 import java.util.Objects;
 
 /**
- * Ensures that a user account can only be modified by its owner or by an ADMIN.
+ * Sahiplik (ownership) kurallari. Controller metotlarinda
+ * {@code @PreAuthorize("@ownership.canAccessPatient(#id)")} seklinde kullanilir.
+ * Kural saglanmazsa Spring Security 403 doner.
  */
-@Component
+@Component("ownership")
 public class OwnershipGuard {
     private static final String ADMIN_AUTHORITY = "ROLE_" + EnumAuthority.ROLE_ADMIN.getName();
-    private static final String FORBIDDEN_MSG = "You can only modify your own account.";
+    private static final String DOCTOR_AUTHORITY = "ROLE_" + EnumAuthority.ROLE_DOCTOR.getName();
 
     private final UserService userService;
+    private final PatientService patientService;
 
-    @Autowired
-    public OwnershipGuard(UserService userService) {
+    public OwnershipGuard(UserService userService, PatientService patientService) {
         this.userService = userService;
+        this.patientService = patientService;
     }
 
-    public void requireSelfOrAdmin(Long targetUserId) {
-        Authentication auth = getAuthentication();
-        if (isAdmin(auth)) {
-            return;
+    /** Hedef hesap kullanicinin kendisi mi, ya da kullanici ADMIN mi? */
+    public boolean isSelfOrAdmin(Long targetUserId) {
+        Authentication auth = currentAuthentication();
+        if (auth == null) {
+            return false;
+        }
+        if (hasAuthority(auth, ADMIN_AUTHORITY)) {
+            return true;
         }
         User currentUser = userService.findByUsername(auth.getName());
-        if (currentUser == null || targetUserId == null || !Objects.equals(currentUser.getId(), targetUserId)) {
-            throw new ApiRequestException(HttpStatus.FORBIDDEN, FORBIDDEN_MSG);
-        }
+        return currentUser != null && targetUserId != null && Objects.equals(currentUser.getId(), targetUserId);
     }
 
-    public void requireSelfOrAdmin(String targetUsername) {
-        Authentication auth = getAuthentication();
-        if (isAdmin(auth)) {
-            return;
+    public boolean isSelfOrAdminByUsername(String targetUsername) {
+        Authentication auth = currentAuthentication();
+        if (auth == null) {
+            return false;
         }
-        if (targetUsername == null || !targetUsername.equals(auth.getName())) {
-            throw new ApiRequestException(HttpStatus.FORBIDDEN, FORBIDDEN_MSG);
-        }
+        return hasAuthority(auth, ADMIN_AUTHORITY) || (targetUsername != null && targetUsername.equals(auth.getName()));
     }
 
-    private Authentication getAuthentication() {
+    /** Hasta verisine: hastanin kendisi, hastadan sorumlu doktor veya ADMIN erisebilir. */
+    public boolean canAccessPatient(Long patientId) {
+        Authentication auth = currentAuthentication();
+        if (auth == null || patientId == null) {
+            return false;
+        }
+        if (hasAuthority(auth, ADMIN_AUTHORITY)) {
+            return true;
+        }
+        User currentUser = userService.findByUsername(auth.getName());
+        if (currentUser == null) {
+            return false;
+        }
+        if (Objects.equals(currentUser.getId(), patientId)) {
+            return true;
+        }
+        if (!hasAuthority(auth, DOCTOR_AUTHORITY)) {
+            return false;
+        }
+        Patient patient = patientService.findById(patientId);
+        return patient != null && patient.getDoctorId() == currentUser.getId();
+    }
+
+    /** Doktor bilgisine: doktorun kendisi, o doktora bagli hasta veya ADMIN erisebilir. */
+    public boolean canAccessDoctor(Long doctorId) {
+        Authentication auth = currentAuthentication();
+        if (auth == null || doctorId == null) {
+            return false;
+        }
+        if (hasAuthority(auth, ADMIN_AUTHORITY)) {
+            return true;
+        }
+        User currentUser = userService.findByUsername(auth.getName());
+        if (currentUser == null) {
+            return false;
+        }
+        if (Objects.equals(currentUser.getId(), doctorId)) {
+            return true;
+        }
+        Patient patient = patientService.findById(currentUser.getId());
+        return patient != null && patient.getDoctorId() == doctorId;
+    }
+
+    private Authentication currentAuthentication() {
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
         if (auth == null || !auth.isAuthenticated() || auth instanceof AnonymousAuthenticationToken) {
-            throw new ApiRequestException(HttpStatus.UNAUTHORIZED, "Authentication required.");
+            return null;
         }
         return auth;
     }
 
-    private boolean isAdmin(Authentication auth) {
-        for (GrantedAuthority authority : auth.getAuthorities()) {
-            if (ADMIN_AUTHORITY.equals(authority.getAuthority())) {
+    private boolean hasAuthority(Authentication auth, String authority) {
+        for (GrantedAuthority granted : auth.getAuthorities()) {
+            if (authority.equals(granted.getAuthority())) {
                 return true;
             }
         }

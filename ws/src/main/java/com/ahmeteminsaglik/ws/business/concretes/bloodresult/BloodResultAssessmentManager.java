@@ -32,7 +32,6 @@ public class BloodResultAssessmentManager implements BloodResultAssessmentServic
     private final FcmTokenService fcmTokenService;
     private final PatientService patientService;
     private final BloodResultBound bloodResultBound = new BloodResultBound();
-    private String patientFullName = "";
 
     @Autowired
     public BloodResultAssessmentManager(FcmService fcmService, FcmTokenService fcmTokenService, PatientService patientService) {
@@ -66,8 +65,9 @@ public class BloodResultAssessmentManager implements BloodResultAssessmentServic
             if (!fcmMessage.getTo().isBlank()) {
                 sendMsgToPatient(fcmMessage);
             }
-            patientFullName = " " + patient.getName() + " " + patient.getLastname();
-            sendMsgToDoctorOfPatient(bloodResult.getPatientId(), fcmMessage);
+            // Bean singleton oldugu icin hasta adi alan (field) yerine yerel degiskende tutulur (thread-safe).
+            String patientFullName = " " + patient.getName() + " " + patient.getLastname();
+            sendMsgToDoctorOfPatient(patient.getDoctorId(), fcmMessage, patientFullName);
         } catch (Exception e) {
             log.error("ERROR OCCURRED : " + e.getMessage());
         }
@@ -77,8 +77,7 @@ public class BloodResultAssessmentManager implements BloodResultAssessmentServic
         fcmService.sendNotification(fcmMessage);
     }
 
-    private void sendMsgToDoctorOfPatient(long patientId, FcmMessage fcmMessage) {
-        long doctorId = patientService.findById(patientId).getDoctorId();
+    private void sendMsgToDoctorOfPatient(long doctorId, FcmMessage fcmMessage, String patientFullName) {
         List<FcmToken> list = fcmTokenService.findAllByUserId(doctorId);
         if (list.isEmpty()) {
             log.info("Doctor has not been login before. Could not send Notification to Doctor");

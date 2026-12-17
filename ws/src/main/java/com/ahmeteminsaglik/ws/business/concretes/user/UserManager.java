@@ -3,8 +3,10 @@ package com.ahmeteminsaglik.ws.business.concretes.user;
 import com.ahmeteminsaglik.ws.business.abstracts.user.UserService;
 import com.ahmeteminsaglik.ws.dataaccess.user.UserRepository;
 import com.ahmeteminsaglik.ws.model.users.User;
+import com.ahmeteminsaglik.ws.utility.exception.ApiRequestException;
 import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
@@ -65,9 +67,15 @@ public class UserManager implements UserService {
 
     @Override
     public User findById(long id) {
-        User user = userRepository.findById(id).get();
+        User user = findByIdWithoutMasking(id);
         hideAdminData(user);
         return user;
+    }
+
+    @Override
+    public User findByIdWithoutMasking(long id) {
+        return userRepository.findById(id)
+                .orElseThrow(() -> new ApiRequestException(HttpStatus.NOT_FOUND, "User is not found."));
     }
 
     @Override

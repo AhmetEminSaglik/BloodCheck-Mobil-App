@@ -9,10 +9,8 @@ import com.ahmeteminsaglik.ws.business.abstracts.timer.PatientTimerService;
 import com.ahmeteminsaglik.ws.business.abstracts.user.AdminService;
 import com.ahmeteminsaglik.ws.business.abstracts.user.DoctorService;
 import com.ahmeteminsaglik.ws.business.abstracts.user.PatientService;
+import com.ahmeteminsaglik.ws.business.abstracts.user.RegistrationService;
 import com.ahmeteminsaglik.ws.business.abstracts.user.UserService;
-import com.ahmeteminsaglik.ws.controller.bloodresult.BloodResultController;
-import com.ahmeteminsaglik.ws.controller.timer.PatientTimerController;
-import com.ahmeteminsaglik.ws.controller.user.PatientController;
 import com.ahmeteminsaglik.ws.model.bloodresult.BloodResult;
 import com.ahmeteminsaglik.ws.model.diabetic.Diabetic;
 import com.ahmeteminsaglik.ws.model.enums.EnumAuthority;
@@ -28,7 +26,6 @@ import com.ahmeteminsaglik.ws.utility.CustomUTCTime;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.CommandLineRunner;
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 
@@ -47,37 +44,34 @@ public class InitialDataLoader implements CommandLineRunner {
     static int doctorIdStartingIndex = 1;
     static int totalDoctorNumber = 5;
     private final BloodResultService bloodResultService;
-    private final PatientController patientController;
+    private final RegistrationService registrationService;
     private final UserService userService;
     private final AdminService adminService;
     private final PatientService patientService;
     private final DoctorService doctorService;
     private final AuthorityService roleService;
     private final DiabeticService diabeticService;
-    private final PatientTimerController timerController;
     private final PatientTimerService timerService;
     private final FcmTokenService fcmTokenService;
     private final FcmService fcmService;
-    private final BloodResultController bloodResultController;
-    private final PasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
+    private final PasswordEncoder passwordEncoder;
     @Value("${app.admin.password}")
     private String adminPassword;
 
     @Autowired
-    public InitialDataLoader(AdminService adminService, BloodResultService bloodResultService, PatientController patientController, UserService userService, PatientService patientService, DoctorService doctorService, AuthorityService roleService, DiabeticService diabeticService, PatientTimerController timerController, PatientTimerService timerService, FcmTokenService fcmTokenService, FcmService fcmService, BloodResultController bloodResultController) {
+    public InitialDataLoader(AdminService adminService, BloodResultService bloodResultService, RegistrationService registrationService, UserService userService, PatientService patientService, DoctorService doctorService, AuthorityService roleService, DiabeticService diabeticService, PatientTimerService timerService, FcmTokenService fcmTokenService, FcmService fcmService, PasswordEncoder passwordEncoder) {
         this.adminService = adminService;
         this.bloodResultService = bloodResultService;
-        this.patientController = patientController;
+        this.registrationService = registrationService;
         this.userService = userService;
         this.patientService = patientService;
         this.doctorService = doctorService;
         this.roleService = roleService;
         this.diabeticService = diabeticService;
-        this.timerController = timerController;
         this.timerService = timerService;
         this.fcmTokenService = fcmTokenService;
         this.fcmService = fcmService;
-        this.bloodResultController = bloodResultController;
+        this.passwordEncoder = passwordEncoder;
     }
 
     private static String createName(int i) {
@@ -124,7 +118,7 @@ public class InitialDataLoader implements CommandLineRunner {
             addAuthoritiesToUsers();
             savePatientTimer();
 
-            List<Patient> patientList = patientController.getPatientList().getBody().getData();
+            List<Patient> patientList = patientService.findAll();
             for (int i = 0; i < patientList.size(); i++) {
                 Patient patient = patientList.get(i);
                 PatientTimer patientTimer = timerService.findByPatientId(patient.getId());
@@ -151,7 +145,7 @@ public class InitialDataLoader implements CommandLineRunner {
     }
 
     private void savePatientTimer() {
-        List<Patient> patientList = patientController.getPatientList().getBody().getData();
+        List<Patient> patientList = patientService.findAll();
         List<PatientTimer> patientTimerList = new ArrayList<>();
 
         /*
@@ -220,8 +214,8 @@ public class InitialDataLoader implements CommandLineRunner {
             if (isUserRegistered(username)) {
                 log.info(username + " data is already registered.");
             } else {
-//                Patient patient = (Patient) patientController.savePatient(list.get(i)).getBody().getData();// userService.save(list.get(i));
-                Patient patient = (Patient) patientController.savePatient(list.get(i)).getBody().getData();// userService.save(list.get(i));
+//                Patient patient = (Patient) registrationService.registerPatient(list.get(i)).getData();
+                Patient patient = (Patient) registrationService.registerPatient(list.get(i)).getData();
                 // userService.save(list.get(i));
                 log.info("Created Patient : " + patient);
             }
@@ -330,10 +324,10 @@ public class InitialDataLoader implements CommandLineRunner {
     }
 
     private String getEncodedPassword() {
-        return "{bcrypt}" + passwordEncoder.encode("pass");
+        return passwordEncoder.encode("pass");
     }
 
     private String getEncodedPassword(String password) {
-        return "{bcrypt}" + passwordEncoder.encode(password);
+        return passwordEncoder.encode(password);
     }
 }

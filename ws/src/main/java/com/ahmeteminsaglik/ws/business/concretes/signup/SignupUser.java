@@ -10,32 +10,30 @@ import com.ahmeteminsaglik.ws.utility.result.Result;
 import com.ahmeteminsaglik.ws.utility.result.SuccessDataResult;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Service;
 
+@Service
 public class SignupUser {
     private static final Logger log = LoggerFactory.getLogger(SignupUser.class);
     private final UserService service;
-    private final PasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
+    private final PasswordEncoder passwordEncoder;
+    private final SignupValidationService signupValidationService;
 
-    @Autowired
-    public SignupUser(UserService service) {
+    public SignupUser(UserService service, PasswordEncoder passwordEncoder) {
         this.service = service;
+        this.passwordEncoder = passwordEncoder;
+        this.signupValidationService = new SignupCredentialsValidation(service);
     }
 
     public DataResult<User> signup(User user) {
-        log.info("signup user process is started.");
-        SignupValidationService signupService = new SignupCredentialsValidation(service);
-        Result result = signupService.validateSingupCredentials(user.getUsername());
-        log.info("Signup Validation Result : " + result.getMessage());
+        Result result = signupValidationService.validateSingupCredentials(user.getUsername());
         if (!result.isSuccess()) {
-            log.info(result.getMessage());
-            log.info("ApiRequestException will be thrown.");
+            log.info("Signup rejected: {}", result.getMessage());
             throw new ApiRequestException(HttpStatus.CONFLICT, result.getMessage());
         }
-        user.setPassword("{bcrypt}" + passwordEncoder.encode(user.getPassword()));
+        user.setPassword(passwordEncoder.encode(user.getPassword()));
         user = service.save(user);
         DataResult<User> dataResult = new SuccessDataResult<>(user, user.getClass().getSimpleName() + " is created successfully.");
         log.info(dataResult.getMessage());

@@ -1,8 +1,6 @@
 package com.ahmeteminsaglik.ws.business.abstracts.user;
 
 import com.ahmeteminsaglik.ws.model.users.User;
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
-import org.springframework.security.crypto.password.PasswordEncoder;
 
 import java.util.List;
 import java.util.stream.Collectors;
@@ -19,16 +17,15 @@ public interface AdminDataFilter {
         users.addAll(filteredUsers);
     }
 
+    /**
+     * Sadece gosterim icin admin'in gercek kullanici adini gizler. Sifre JSON'a hic yazilmadigi
+     * icin (WRITE_ONLY) burada degistirilmez. Guncelleme yapilacaksa maskelenmemis kayit
+     * kullanilmalidir: {@link UserService#findByIdWithoutMasking(long)}.
+     */
     default void hideAdminData(User user) {
-        PasswordEncoder encoder = new BCryptPasswordEncoder();
-
-        if (user != null) {
-            if (user.getUsername().equalsIgnoreCase("aes")) {
-//                user = new Admin();
-                user.setUsername("Admin");
-                user.setName("Admin");
-                user.setPassword(encoder.encode("Admin"));
-            }
+        if (user != null && user.getUsername().equalsIgnoreCase("aes")) {
+            user.setUsername("Admin");
+            user.setName("Admin");
         }
     }
 }

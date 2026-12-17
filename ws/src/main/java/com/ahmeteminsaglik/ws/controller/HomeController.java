@@ -24,7 +24,7 @@ public class HomeController {
         endpoints.put(baseUrl + "/", List.of("Anyone"));
         endpoints.put(baseUrl + "/login", List.of("Anyone(Post Request)"));
 
-        endpoints.put(baseUrl + "/patients", List.of("Patient"));
+        endpoints.put(baseUrl + "/patients", List.of("Admin"));
         endpoints.put(baseUrl + "/patients/{patientId}", List.of("Patient"));
         endpoints.put(baseUrl + "/patients/{patientId}/doctors", List.of("Patient"));
 
@@ -32,10 +32,10 @@ public class HomeController {
         endpoints.put(baseUrl + "/doctors/{doctorId}", List.of("Doctor"));
         endpoints.put(baseUrl + "/doctors/{doctorId}/patients", List.of("Doctor"));
 
-        endpoints.put(baseUrl + "/timers", List.of("Patient"));
+        endpoints.put(baseUrl + "/timers", List.of("Admin"));
         endpoints.put(baseUrl + "/timers/patients/{id}", List.of("Patient"));
 
-        endpoints.put(baseUrl + "/bloodresults", List.of("Patient"));
+        endpoints.put(baseUrl + "/bloodresults", List.of("Admin"));
         endpoints.put(baseUrl + "/bloodresults/patient/{patientId}", List.of("Patient"));
         endpoints.put(baseUrl + "/bloodresults/patient/{patientId}/minutes/{min}", List.of("Patient"));
         endpoints.put(baseUrl + "/bloodresults/patient/{patientId}/daily", List.of("Patient"));
@@ -95,7 +95,7 @@ public class HomeController {
                                         { "username":"patient15","password":"pass" }</li>
                                      </ul> 
                                 </li>
-                                <li> Patients can only access endpoints with Patient role permissions.</li>
+                                <li> Patients can only access their own data. Doctors can access their own patients' data.</li>
                                 <li> Doctors can request endpoints with both Patient and Doctor role permissions.</li>
                                 <li> Admins can access all endpoints.</li>
                                 </ul>
