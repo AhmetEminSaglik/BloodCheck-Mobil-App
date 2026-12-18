@@ -23,10 +23,10 @@ docker push ahmeteminsaglik/react-bloodcheck:3.0
 backend parent:
 
 ```bash
-docker rmi ahmeteminsaglik/ws-bloodcheck:3.0
+docker rmi ahmeteminsaglik/ws-bloodcheck:1.0
 mvn clean install -DskipTests
-docker build -t ahmeteminsaglik/ws-bloodcheck:3.0 .
-docker push ahmeteminsaglik/ws-bloodcheck:3.0 
+docker build -t ahmeteminsaglik/ws-bloodcheck:1.0 .
+docker push ahmeteminsaglik/ws-bloodcheck:1.0 
  
  ```
 
@@ -57,8 +57,8 @@ scp .env config.yaml root@178.18.241.162:/root/portfolio/
 portfolio-parent:\
 
 ```bash
-docker build -t ahmeteminsaglik/ws-bloodcheck:1.1 .
-docker push ahmeteminsaglik/ws-bloodcheck:1.1
+docker build -t ahmeteminsaglik/ws-bloodcheck:1.0 .
+docker push ahmeteminsaglik/ws-bloodcheck:1.0
 ```
 
 frontend:
@@ -84,8 +84,8 @@ docker exec -it 3 bash    --> attach to container linux shell
 
 ```bash
  mvn clean install -DskipTests
- docker build -t ahmeteminsaglik/ws-bloodcheck:1.1 .
- docker push ahmeteminsaglik/ws-bloodcheck:1.1 
+ docker build -t ahmeteminsaglik/ws-bloodcheck:1.0 .
+ docker push ahmeteminsaglik/ws-bloodcheck:1.0 
  
  ```
 
