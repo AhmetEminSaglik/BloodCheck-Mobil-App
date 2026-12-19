@@ -23,6 +23,9 @@ public class HomeController {
         // Gerçek endpointler ve roller
         endpoints.put(baseUrl + "/", List.of("Anyone"));
         endpoints.put(baseUrl + "/login", List.of("Anyone(Post Request)"));
+        endpoints.put(baseUrl + "/public/summary", List.of("Anyone"));
+        endpoints.put(baseUrl + "/public/account/delete", List.of("Anyone(Post Request, username + password)"));
+        endpoints.put(baseUrl + "/db", List.of("Admin (resets demo data)"));
 
         endpoints.put(baseUrl + "/patients", List.of("Admin"));
         endpoints.put(baseUrl + "/patients/{patientId}", List.of("Patient"));

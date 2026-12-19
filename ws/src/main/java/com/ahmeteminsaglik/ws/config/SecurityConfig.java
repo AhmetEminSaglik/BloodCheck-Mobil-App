@@ -70,7 +70,10 @@ public class SecurityConfig {
                         .requestMatchers("/", "/error").permitAll()
                         .requestMatchers("/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs/**").permitAll()
                         .requestMatchers(HttpMethod.POST, "/login").permitAll()
-                        .requestMatchers("/db").hasRole(admin)
+                        // Web ana sayfasi ozeti ve giris yapmadan hesap silme
+                        .requestMatchers(HttpMethod.GET, "/public/summary").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/public/account/delete").permitAll()
+                        .requestMatchers("/db", "/db/**").hasRole(admin)
                         // Tum listeyi donen endpoint'ler sadece admin'e acik
                         .requestMatchers(HttpMethod.GET, "/patients", "/users", "/users/time/minutes/*", "/timers", "/bloodresults").hasRole(admin)
                         .requestMatchers("/patients", "/patients/**").hasRole(patient)
