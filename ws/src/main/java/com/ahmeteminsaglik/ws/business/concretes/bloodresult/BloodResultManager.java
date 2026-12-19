@@ -11,7 +11,9 @@ import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 @Service
 public class BloodResultManager implements BloodResultService {
@@ -101,5 +103,37 @@ public class BloodResultManager implements BloodResultService {
     public void deleteAll() {
         repository.deleteAll();
         repository.resetAutoIncrement();
+    }
+
+    @Override
+    public long count() {
+        return repository.count();
+    }
+
+    @Override
+    public Map<Long, PatientMeasurementInfo> measurementInfoByPatient() {
+        Map<Long, PatientMeasurementInfo> infos = new HashMap<>();
+        for (Object[] row : repository.countAndLastGroupByPatientId()) {
+            infos.put(((Number) row[0]).longValue(),
+                    new PatientMeasurementInfo(((Number) row[1]).longValue(), (LocalDateTime) row[2]));
+        }
+        return infos;
+    }
+
+    @Override
+    public long countCreatedAfter(LocalDateTime time) {
+        return repository.countByCreatedAtAfter(time);
+    }
+
+    @Override
+    @Transactional
+    public int deleteAllCreatedBefore(LocalDateTime time) {
+        return repository.deleteAllCreatedBefore(time);
+    }
+
+    @Override
+    @Transactional
+    public void deleteAllByPatientId(long patientId) {
+        repository.deleteAllByPatientId(patientId);
     }
 }
