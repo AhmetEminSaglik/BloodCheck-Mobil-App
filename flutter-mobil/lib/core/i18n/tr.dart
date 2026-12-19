@@ -1,5 +1,8 @@
 import 'dart:ui';
 
+import 'package:flutter/foundation.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
 /// Basit dil destegi: telefonun dili Turkce ise Turkce, degilse Ingilizce metin gosterilir.
 /// Anahtar Ingilizce metnin kendisidir; Turkcesi yoksa Ingilizce kalir.
 /// Degisken iceren metinlerde {0}, {1} ... kullanilir: tr("Please enter {0}", [hint]).
@@ -14,12 +17,33 @@ String tr(String text, [List<Object?> args = const []]) {
 /// Testlerde dili sabitlemek icin; null ise telefonun dili kullanilir.
 String? debugLanguageOverride;
 
+/// Kullanicinin uygulama icinden sectigi dil ('tr' / 'en'); null ise telefonun dili kullanilir.
+final ValueNotifier<String?> appLanguage = ValueNotifier<String?>(null);
+
+const String _languagePrefKey = 'app_language';
+
 bool isTurkish() {
-  final String lang = debugLanguageOverride ?? PlatformDispatcher.instance.locale.languageCode;
+  final String lang = debugLanguageOverride ??
+      appLanguage.value ??
+      PlatformDispatcher.instance.locale.languageCode;
   return lang == 'tr';
 }
 
+/// Uygulama acilirken kayitli dil secimini yukler.
+Future<void> loadAppLanguage() async {
+  final SharedPreferences sp = await SharedPreferences.getInstance();
+  appLanguage.value = sp.getString(_languagePrefKey);
+}
+
+/// Dili degistirir ve secimi kaydeder; ekranlar yeni dille yeniden cizilir.
+Future<void> setAppLanguage(String languageCode) async {
+  final SharedPreferences sp = await SharedPreferences.getInstance();
+  await sp.setString(_languagePrefKey, languageCode);
+  appLanguage.value = languageCode;
+}
+
 const Map<String, String> _turkish = {
+  'Language: English': 'Dil: Türkçe',
   // Login
   'Login': 'Giriş',
   'Username': 'Kullanıcı adı',

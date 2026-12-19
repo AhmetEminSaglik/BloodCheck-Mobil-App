@@ -1,3 +1,4 @@
+import 'package:bloodcheck/core/i18n/language_switch.dart';
 import 'package:bloodcheck/core/i18n/tr.dart';
 import 'dart:async';
 import 'dart:convert';
@@ -58,7 +59,12 @@ class _LoginPageState extends State<LoginPage> {
     func();
   }
 
+  /// Dil degisince LoginPage yeniden olusur; bildirim dinleyicisi bir kez kurulsun.
+  static bool _notificationListenerReady = false;
+
   void func() async {
+    if (_notificationListenerReady) return;
+    _notificationListenerReady = true;
     await CustomNotificationUtil.initialize();
     // FirebaseMessaging.instance;
     await FirebaseMessaging.instance.getToken();
@@ -141,6 +147,7 @@ class _LoginPageState extends State<LoginPage> {
                       label: Text(tr('Contact the developer')),
                       onPressed: () => showContactDialog(context),
                     ),
+                    const LanguageSwitchButton(),
                   ],
                 ),
               )

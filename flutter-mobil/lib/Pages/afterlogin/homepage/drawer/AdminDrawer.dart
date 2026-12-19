@@ -1,3 +1,4 @@
+import 'package:bloodcheck/core/i18n/language_switch.dart';
 import 'package:bloodcheck/core/i18n/tr.dart';
 import 'package:bloodcheck/Pages/afterlogin/datamanipulator/DataManipulatorPage.dart';
 import 'package:bloodcheck/Pages/afterlogin/homepage/appbar/AppBarCubit.dart';
@@ -50,6 +51,7 @@ class _AdminDrawerState extends State<AdminDrawer> {
               context: context, title: tr("Sign Up Patient"), selectedIndex: 3),
           _buildDrawerListTile(
               context: context, title: tr("Data Manipulator"), selectedIndex: 4),
+          const LanguageDrawerItem(),
           SafeLogoutDrawerItem(),
         ],
       ),

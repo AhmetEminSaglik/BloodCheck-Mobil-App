@@ -1,3 +1,4 @@
+import 'package:bloodcheck/core/i18n/tr.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:bloodcheck/util/ApiErrorHandler.dart';
@@ -24,8 +25,10 @@ void main() async {
     Logger.level = Level.off;
   }
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  await loadAppLanguage();
   await FcmTokenUtils.createToken();
-  await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp, DeviceOrientation.portraitDown]);
+  await SystemChrome.setPreferredOrientations(
+      [DeviceOrientation.portraitUp, DeviceOrientation.portraitDown]);
   await FirebaseMessaging.instance.getInitialMessage();
   await FirebaseMessaging.instance.requestPermission();
   runApp(const MyApp());
@@ -59,17 +62,22 @@ class MyApp extends StatelessWidget {
         BlocProvider(create: (context) => ProfilUpdatedCubit()),
         BlocProvider(create: (context) => DetailLineChartCubit()),
       ],
-      child: MaterialApp(
-        navigatorKey: ApiErrorHandler.navigatorKey,
-        scaffoldMessengerKey: ApiErrorHandler.messengerKey,
-        title: 'Flutter Demo',
-        debugShowCheckedModeBanner: false,
-        theme: ThemeData(
-          colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
-          useMaterial3: true,
+      // Dil degisince uygulama bastan cizilir; acik oturum otomatik giris ile devam eder.
+      child: ValueListenableBuilder<String?>(
+        valueListenable: appLanguage,
+        builder: (context, language, _) => MaterialApp(
+          key: ValueKey(language),
+          navigatorKey: ApiErrorHandler.navigatorKey,
+          scaffoldMessengerKey: ApiErrorHandler.messengerKey,
+          title: 'Flutter Demo',
+          debugShowCheckedModeBanner: false,
+          theme: ThemeData(
+            colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
+            useMaterial3: true,
+          ),
+          // home:  HomePage(),
+          home: LoginPage(title: "Login"),
         ),
-        // home:  HomePage(),
-        home: LoginPage(title: "Login"),
       ),
     );
   }

@@ -1,3 +1,4 @@
+import 'package:bloodcheck/core/i18n/language_switch.dart';
 import 'package:bloodcheck/core/i18n/tr.dart';
 import 'package:bloodcheck/Pages/afterlogin/homepage/appbar/AppBarCubit.dart';
 import 'package:bloodcheck/Pages/afterlogin/homepage/drawer/DrawerCubit.dart';
@@ -40,6 +41,7 @@ class _DoctorDrawerState extends State<DoctorDrawer> {
               context: context, title: tr("HomePage"), selectedIndex: 0),
           _buildDrawerListTile(
               context: context, title: tr("Profile"), selectedIndex: 1),
+          const LanguageDrawerItem(),
           SafeLogoutDrawerItem(),
         ],
       ),
