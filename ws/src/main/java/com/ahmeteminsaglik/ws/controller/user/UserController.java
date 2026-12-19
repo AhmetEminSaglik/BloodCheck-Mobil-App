@@ -1,5 +1,6 @@
 package com.ahmeteminsaglik.ws.controller.user;
 
+import com.ahmeteminsaglik.ws.business.abstracts.account.AccountDeletionService;
 import com.ahmeteminsaglik.ws.business.abstracts.user.UserProfileService;
 import com.ahmeteminsaglik.ws.business.abstracts.user.UserService;
 import com.ahmeteminsaglik.ws.model.JwtAuthResponse;
@@ -22,10 +23,12 @@ import java.util.List;
 public class UserController {
     private final UserService userService;
     private final UserProfileService userProfileService;
+    private final AccountDeletionService accountDeletionService;
 
-    public UserController(UserService userService, UserProfileService userProfileService) {
+    public UserController(UserService userService, UserProfileService userProfileService, AccountDeletionService accountDeletionService) {
         this.userService = userService;
         this.userProfileService = userProfileService;
+        this.accountDeletionService = accountDeletionService;
     }
 
     /** Tum kullanicilar: sadece ADMIN (SecurityConfig). */
@@ -63,7 +66,7 @@ public class UserController {
         if (user == null) {
             return ResponseEntity.notFound().build();
         }
-        userService.delete(user);
+        accountDeletionService.deleteAccount(user);
         return ResponseEntity.ok().build();
     }
 }

@@ -86,6 +86,14 @@ public class PatientTimerManager implements PatientTimerService {
     }
 
     @Override
+    public void deleteByPatientId(long patientId) {
+        PatientTimer existing = findByPatientId(patientId);
+        if (existing != null) {
+            repository.delete(existing);
+        }
+    }
+
+    @Override
     @Transactional
     public void deleteAll() {
         repository.deleteAll();

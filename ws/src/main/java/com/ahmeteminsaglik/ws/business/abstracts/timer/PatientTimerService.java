@@ -22,4 +22,6 @@ public interface PatientTimerService extends DeleteService {
 
     /** Zamanlayiciyi gunceller ve hastanin cihazina bildirim gonderir. */
     PatientTimer updateAndNotify(PatientTimer patientTimer);
+
+    void deleteByPatientId(long patientId);
 }
