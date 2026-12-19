@@ -14,8 +14,8 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
@@ -40,7 +40,8 @@ public class DatabaseController {
         this.authorityService = authorityService;
     }
 
-    @GetMapping()
+    /** GET eski kullanim (tarayici/Postman) icin duruyor; web admin paneli POST kullanir. Sadece ADMIN. */
+    @RequestMapping(method = {RequestMethod.GET, RequestMethod.POST})
     public ResponseEntity<Result> resetAllData() {
         new Thread(new Runnable() {
             @Override
