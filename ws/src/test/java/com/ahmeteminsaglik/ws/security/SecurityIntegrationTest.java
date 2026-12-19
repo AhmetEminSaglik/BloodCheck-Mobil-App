@@ -230,6 +230,58 @@ class SecurityIntegrationTest {
         mockMvc.perform(withToken(get("/doctors/" + doctor2Id + "/patients"), adminToken)).andExpect(status().isOk());
     }
 
+    // ---------- Herkese acik uclar: ozet ve hesap silme ----------
+
+    @Test
+    void publicSummaryIsOpenWithoutToken() throws Exception {
+        mockMvc.perform(get("/public/summary"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.doctorCount").value(5))
+                .andExpect(jsonPath("$.data.retentionMonths").value(3));
+    }
+
+    @Test
+    void publicAccountDeleteWithWrongPasswordIsRejected() throws Exception {
+        mockMvc.perform(post("/public/account/delete").contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"username\":\"patient19\",\"password\":\"wrong\"}"))
+                .andExpect(status().isBadRequest());
+        login("patient19", DEMO_PASSWORD);
+    }
+
+    @Test
+    void publicAccountDeleteRemovesAccount() throws Exception {
+        mockMvc.perform(post("/public/account/delete").contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"username\":\"patient20\",\"password\":\"" + DEMO_PASSWORD + "\"}"))
+                .andExpect(status().isOk());
+        mockMvc.perform(loginRequest("patient20", DEMO_PASSWORD)).andExpect(status().isBadRequest());
+    }
+
+    @Test
+    void adminAccountCanNotBeDeleted() throws Exception {
+        mockMvc.perform(post("/public/account/delete").contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"username\":\"AES\",\"password\":\"" + ADMIN_PASSWORD + "\"}"))
+                .andExpect(status().isForbidden());
+    }
+
+    @Test
+    void patientStatsAreLimitedByRole() throws Exception {
+        mockMvc.perform(withToken(get("/patients/stats"), patient1Token))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.length()").value(1))
+                .andExpect(jsonPath("$.data[0].patientId").value(patient1Id))
+                .andExpect(jsonPath("$.data[0].nextMeasurementAt").exists());
+        mockMvc.perform(withToken(get("/patients/stats"), doctor1Token))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.length()").value(4));
+        mockMvc.perform(withToken(get("/patients/stats"), adminToken)).andExpect(status().isOk());
+        mockMvc.perform(get("/patients/stats")).andExpect(status().isUnauthorized());
+    }
+
+    @Test
+    void dbResetPostIsForbiddenForPatient() throws Exception {
+        mockMvc.perform(withToken(post("/db"), patient1Token)).andExpect(status().isForbidden());
+    }
+
     // ---------- yardimcilar ----------
 
     private JsonNode login(String username, String password) throws Exception {
