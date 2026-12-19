@@ -1,3 +1,4 @@
+import 'package:bloodcheck/core/i18n/tr.dart';
 import 'package:bloodcheck/Pages/afterlogin/homepage/users/doctor/HomePageDoctor.dart';
 import 'package:bloodcheck/core/ResponsiveDesign.dart';
 import 'package:bloodcheck/httprequest/HttpRequestDoctor.dart';
@@ -61,7 +62,7 @@ Widget getBodyDoctorListview(List<Doctor> doctorList) {
           top: ResponsiveDesign.getScreenWidth() / 15,
           left: ResponsiveDesign.getScreenWidth() / 25),
       child: Text(
-        "No doctor found. Pull down to refresh.",
+        tr("No doctor found. Pull down to refresh."),
         style: TextStyle(
           fontSize: ResponsiveDesign.getScreenWidth() / 20,
         ),

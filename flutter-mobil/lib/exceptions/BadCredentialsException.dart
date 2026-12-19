@@ -1,5 +1,7 @@
 import 'dart:core';
 
+import 'package:bloodcheck/core/i18n/tr.dart';
+
 class BadCredentialsException implements Exception {
-  static final String msg="Username or password is incorrect";
+  static String get msg => tr("Username or password is incorrect");
 }

@@ -1,3 +1,4 @@
+import 'package:bloodcheck/core/i18n/tr.dart';
 import 'dart:convert';
 
 import 'package:bloodcheck/Product/CustomButton.dart';
@@ -79,25 +80,25 @@ class _PatientSignUpPageState extends State<PatientSignUpPage> {
                     diabeticTypeDropDownMenu,
                     doctorDropDownMenu,
                     FormInputTextField(
-                      hintText: "Username",
+                      hintText: tr("Username"),
                       controller: tfUsername,
                       obscure: false,
                       compulsoryArea: false,
                     ),
                     FormInputTextField(
-                      hintText: "Password",
+                      hintText: tr("Password"),
                       controller: tfPassword,
                       obscure: true,
                       compulsoryArea: false,
                     ),
                     FormInputTextField(
-                      hintText: "Name",
+                      hintText: tr("Name"),
                       controller: tfName,
                       obscure: false,
                       compulsoryArea: false,
                     ),
                     FormInputTextField(
-                      hintText: "Lastname",
+                      hintText: tr("Lastname"),
                       controller: tfLastname,
                       obscure: false,
                       compulsoryArea: false,
@@ -127,7 +128,7 @@ class _DoctorDropdownMenuButton extends StatefulWidget {
   int selectedDoctorId = 0;
   List<Doctor> doctorList = [];
   List<DoctorPicklistItem> items = [
-    DoctorPicklistItem(index: 0, id: 0, name: "Select Doctor")
+    DoctorPicklistItem(index: 0, id: 0, name: tr("Select Doctor"))
   ];
 
   @override
@@ -200,7 +201,7 @@ class _DoctorDropdownMenuButtonState extends State<_DoctorDropdownMenuButton> {
                   },
                   validator: (data) {
                     if (data == null || data == 0) {
-                      return "Select Doctor";
+                      return tr("Select Doctor");
                     }
 
                     return null;
@@ -220,8 +221,8 @@ class _DoctorDropdownMenuButtonState extends State<_DoctorDropdownMenuButton> {
         context: context,
         builder: (builder) => CustomAlertDialog.getAlertDialogValidateProcess(
             context: context,
-            title: "Doctor Validation",
-            msg: "Are you sure you want to select",
+            title: tr("Doctor Validation"),
+            msg: tr("Are you sure you want to select"),
             selectedItemName: widget.items[selectedItemIndex].name,
             roleId: EnumUserRole.DOCTOR.roleId));
     if (result == null || !result) {
@@ -256,7 +257,7 @@ class _DiabeticTypeDropdownMenuButtonState
   DropdownMenuItem<int> buildMenuItem(int id) => DropdownMenuItem(
       value: id,
       child: Text(
-        id > 0 ? EnumDiabeticType.getTypeName(id) : "Select Diabetic Type",
+        id > 0 ? EnumDiabeticType.getTypeName(id) : tr("Select Diabetic Type"),
         style: TextStyle(fontSize: ResponsiveDesign.getScreenWidth() / 23),
       ));
 
@@ -295,7 +296,7 @@ class _DiabeticTypeDropdownMenuButtonState
                   },
                   validator: (data) {
                     if (data == null || data == 0) {
-                      return "Select Diabetic Type";
+                      return tr("Select Diabetic Type");
                     }
 
                     return null;
@@ -316,8 +317,8 @@ class _DiabeticTypeDropdownMenuButtonState
         context: context,
         builder: (builder) => CustomAlertDialog.getAlertDialogValidateProcess(
             context: context,
-            title: "Diabetic Type Validation",
-            msg: "Are you sure you want to select",
+            title: tr("Diabetic Type Validation"),
+            msg: tr("Are you sure you want to select"),
             selectedItemName: EnumDiabeticType.getTypeName(selectedItemIndex),
             roleId: EnumUserRole.PATIENT.roleId));
     if (result == null || !result) {
@@ -358,7 +359,7 @@ class _SignUpButton extends StatelessWidget {
           action: () {
             _signUpProcess(context, selectedDiabeticType, selectedDoctorId);
           },
-          text: "Sign Up",
+          text: tr("Sign Up"),
           textColor: ProductColor.white,
           backgroundColor: ProductColor.pink),
     );
@@ -427,8 +428,8 @@ class _SignUpButton extends StatelessWidget {
         builder: (builder) => CustomAlertDialog.getAlertDialogUserSignUp(
             success: false,
             context: context,
-            title: "Sign-Up",
-            subTitle: "Failed :",
+            title: tr("Sign-Up"),
+            subTitle: tr("Failed :"),
             msg: msg,
             roleId: EnumUserRole.PATIENT.roleId));
   }
@@ -440,8 +441,8 @@ class _SignUpButton extends StatelessWidget {
         builder: (builder) => CustomAlertDialog.getAlertDialogUserSignUp(
             success: true,
             context: context,
-            title: "Sign-Up",
-            subTitle: "Successfull",
+            title: tr("Sign-Up"),
+            subTitle: tr("Successfull"),
             msg: msg,
             roleId: EnumUserRole.PATIENT.roleId));
   }

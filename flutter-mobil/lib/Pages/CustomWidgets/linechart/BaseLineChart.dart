@@ -1,3 +1,4 @@
+import 'package:bloodcheck/core/i18n/tr.dart';
 import 'package:bloodcheck/Pages/CustomWidgets/CheckBoxVisibleBloodResultContent.dart';
 import 'package:bloodcheck/Pages/CustomWidgets/linechart/predata/BaseLineChartPreData.dart';
 import 'package:bloodcheck/core/ResponsiveDesign.dart';
@@ -49,7 +50,7 @@ abstract class BaseLineChart extends StatelessWidget {
               ResponsiveDesign.getScreenWidth() / 3.5,
           child: Center(
             child: Text(
-              "Data Is Not Found",
+              tr("Data Is Not Found"),
               style: TextStyle(
                 fontSize: ResponsiveDesign.getScreenWidth() / 17,
                 fontWeight: FontWeight.bold,

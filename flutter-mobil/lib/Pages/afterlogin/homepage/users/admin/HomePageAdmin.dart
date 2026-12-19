@@ -1,3 +1,4 @@
+import 'package:bloodcheck/core/i18n/tr.dart';
 import 'package:bloodcheck/Pages/afterlogin/homepage/listview/doctor/ListviewBuilderDoctor.dart';
 import 'package:bloodcheck/Pages/afterlogin/homepage/listview/patient/ListviewBuilderPatient.dart';
 import 'package:flutter/material.dart';
@@ -23,11 +24,11 @@ class _HomePageAdminState extends State<HomePageAdmin> {
         children: pageList,
       ),
       bottomNavigationBar: BottomNavigationBar(
-        items: const [
+        items: [
           BottomNavigationBarItem(
-              icon: FaIcon(FontAwesomeIcons.userDoctor), label: "Doctor"),
+              icon: const FaIcon(FontAwesomeIcons.userDoctor), label: tr("Doctor")),
           BottomNavigationBarItem(
-              icon: FaIcon(FontAwesomeIcons.bed), label: "Patient"),
+              icon: const FaIcon(FontAwesomeIcons.bed), label: tr("Patient")),
         ],
         currentIndex: selectedIndex,
         onTap: (index) {

@@ -1,3 +1,4 @@
+import 'package:bloodcheck/core/i18n/tr.dart';
 import 'package:bloodcheck/core/ResponsiveDesign.dart';
 import 'package:bloodcheck/model/specialitem/doctor/PatientTimer.dart';
 import 'package:bloodcheck/model/specialitem/doctor/PatientTimerAlertBoxRespond.dart';
@@ -107,7 +108,7 @@ class CustomAlertDialog {
       required BuildContext context}) {
     return AlertDialog(
       backgroundColor: ProductColor.alertBoxBackgroundColor,
-      title: Text("Setup Patient Timer",
+      title: Text(tr("Setup Patient Timer"),
           style: TextStyle(color: ProductColor.white)),
       content: SizedBox(
         height: ResponsiveDesign.getScreenHeight() / 6,
@@ -122,7 +123,7 @@ class CustomAlertDialog {
                       result: false, patientTimer: PatientTimer()));
                 },
                 child: Text(
-                  "Cancel",
+                  tr("Cancel"),
                   style: TextStyle(
                       fontSize: ResponsiveDesign.getScreenWidth() / 20,
                       color: ProductColor.white),

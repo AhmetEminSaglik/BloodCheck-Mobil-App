@@ -1,3 +1,4 @@
+import 'package:bloodcheck/core/i18n/tr.dart';
 import 'package:bloodcheck/Product/CustomButton.dart';
 import 'package:bloodcheck/httprequest/BaseHttpRequest.dart';
 import 'package:bloodcheck/httprequest/HttpRequestDataManipulator.dart';
@@ -36,9 +37,9 @@ class _DataManipulatorState extends State<DataManipulatorPage> {
           action: () async {
             ResponseEntity response = await HttpRequestDataManipulator.resetAllData();
             CustomNotificationUtil.showNotification(
-                "Reset All Data : ${response.success}", response.message);
+                tr("Reset All Data : {0}", [response.success]), response.message);
           },
-          text: "Reset All Data"),
+          text: tr("Reset All Data")),
     );
   }
   _getBtnGoWebUrlAddData() {
@@ -46,7 +47,7 @@ class _DataManipulatorState extends State<DataManipulatorPage> {
       padding:const EdgeInsets.all(15.0),
       child: new CustomButton(
           action: _launchURL,
-          text: "Go To Web Url"),
+          text: tr("Go To Web Url")),
     );
   }
 
@@ -63,7 +64,7 @@ class _DataManipulatorState extends State<DataManipulatorPage> {
       padding:const EdgeInsets.all(15.0),
       child: new CustomButton(
           action: _launchDeleteAccountPage,
-          text: "Go To Delete Account Page"),
+          text: tr("Go To Delete Account Page")),
     );
   }
 

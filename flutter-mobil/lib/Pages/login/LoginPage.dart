@@ -1,3 +1,4 @@
+import 'package:bloodcheck/core/i18n/tr.dart';
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
@@ -137,7 +138,7 @@ class _LoginPageState extends State<LoginPage> {
                     const SizedBox(height: 10),
                     TextButton.icon(
                       icon: const Icon(Icons.mail_outline),
-                      label: const Text('Contact the developer'),
+                      label: Text(tr('Contact the developer')),
                       onPressed: () => showContactDialog(context),
                     ),
                   ],
@@ -183,7 +184,7 @@ class _DemoAppNote extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.only(top: 8),
       child: Text(
-        "Demo app: data is sample data and is reset regularly.",
+        tr("Demo app: data is sample data and is reset regularly."),
         textAlign: TextAlign.center,
         style: TextStyle(
             fontSize: ResponsiveDesign.getScreenWidth() / 30,
@@ -219,7 +220,7 @@ class _UsernameInputTextField extends StatelessWidget {
   Widget build(BuildContext context) {
     return _InputTextFieldPadding(
       widget: _InputTextFormField(
-        hint: "Username",
+        hint: tr("Username"),
         textEditController: controller,
         obscureText: false,
       ),
@@ -237,7 +238,7 @@ class _PasswordInputTextField extends StatelessWidget {
   Widget build(BuildContext context) {
     return _InputTextFieldPadding(
         widget: _InputTextFormField(
-      hint: "Password",
+      hint: tr("Password"),
       textEditController: controller,
       obscureText: true,
     ));
@@ -262,13 +263,13 @@ class _InputTextFormField extends StatelessWidget {
       obscureText: obscureText,
       validator: (data) {
         if (data!.isEmpty) {
-          return "Please enter $hint";
+          return tr("Please enter {0}", [hint]);
         }
         if (data.length < _TextFieldInputLength.min) {
-          return "Please enter ${_TextFieldInputLength.min} or more  character";
+          return tr("Please enter {0} or more character", [_TextFieldInputLength.min]);
         }
         if (data.length > _TextFieldInputLength.max) {
-          return "Please enter ${_TextFieldInputLength.max} or less  character";
+          return tr("Please enter {0} or less character", [_TextFieldInputLength.max]);
         }
       },
       decoration: InputDecoration(
@@ -302,7 +303,7 @@ class _HelpButton extends StatelessWidget {
       height: ResponsiveDesign.getScreenHeight() / 15,
       child: CustomButton(
         action: () {
-          String msg = "username: doctor1"
+          String msg = tr("username: doctor1"
               "\npassword: pass"
               "\nor"
               "\nusername: patient1"
@@ -312,15 +313,15 @@ class _HelpButton extends StatelessWidget {
               "\n\nYou can switch number"
               "\nfor doctor 1-5,"
               "\nfor patient 1-20."
-              "\n\nHopes you having fun.";
+              "\n\nHopes you having fun.");
           showDialog(
               context: context,
               builder: (builder) => CustomAlertDialog.getAlertDialogHowToLogin(
-                  context: context, title: "How to Login?", msg: msg));
+                  context: context, title: tr("How to Login?"), msg: msg));
         },
         textColor: ProductColor.white,
         backgroundColor: ProductColor.bodyBackground,
-        text: "How to Login?",
+        text: tr("How to Login?"),
       ),
     );
     // TODO: implement build
@@ -347,7 +348,7 @@ class _LoginButton extends StatelessWidget {
         },
         textColor: ProductColor.white,
         backgroundColor: ProductColor.pink,
-        text: "Login",
+        text: tr("Login"),
       ),
     );
   }
@@ -378,11 +379,11 @@ class _LoginButton extends StatelessWidget {
         ScaffoldMessenger.of(context).showSnackBar(
             CustomSnackBar.getSnackBar(BadCredentialsException.msg));
       } on SocketException {
-        String msg = "Could not connect to server. Server could be down.";
+        String msg = tr("Could not connect to server. Server could be down.");
         ScaffoldMessenger.of(context)
             .showSnackBar(CustomSnackBar.getSnackBar(msg));
       } on TimeoutException {
-        String msg = "Timeout: Unable to reach the server.";
+        String msg = tr("Timeout: Unable to reach the server.");
         ScaffoldMessenger.of(context)
             .showSnackBar(CustomSnackBar.getSnackBar(msg));
       } catch (e) {

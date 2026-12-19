@@ -1,3 +1,4 @@
+import 'package:bloodcheck/core/i18n/tr.dart';
 import 'package:bloodcheck/core/ResponsiveDesign.dart';
 import 'package:bloodcheck/model/specialitem/doctor/PatientTimer.dart';
 import 'package:bloodcheck/util/CustomSnackBar.dart';
@@ -105,7 +106,7 @@ class _PatientTimerWidgetState extends State<PatientTimerWidget> {
 
   bool jumpToMinute({required int minute}) {
     if (minuteCont.selectedItem == 0 && hourCont.selectedItem == 0) {
-      String msg = "Timer can be setup minimum 1 minute.";
+      String msg = tr("Timer can be setup minimum 1 minute.");
       ScaffoldMessenger.of(context)
           .showSnackBar(CustomSnackBar.getSnackBar(msg));
       // minuteCont.jumpToItem(1);

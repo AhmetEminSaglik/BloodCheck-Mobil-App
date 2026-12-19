@@ -1,3 +1,4 @@
+import 'package:bloodcheck/core/i18n/tr.dart';
 import 'package:bloodcheck/Pages/afterlogin/profile/ProfilUpdatedCubit.dart';
 import 'package:bloodcheck/Product/CustomButton.dart';
 import 'package:bloodcheck/Product/CustomText.dart';
@@ -23,7 +24,7 @@ class DoctorProfile extends StatefulWidget {
 class _DoctorProfileState extends State<DoctorProfile> {
   late Doctor doctor;
   bool isLoading = true;
-  final String unknowData = "Unknown Data";
+  final String unknowData = tr("Unknown Data");
   final double spaceHeight = ResponsiveDesign.getScreenHeight() / 40;
 
   renderPage() {
@@ -66,7 +67,7 @@ class _DoctorProfileState extends State<DoctorProfile> {
                     renderPage(),
                     PermissionUtils.letRunForDoctor()
                         ? Text(
-                            "My Profile",
+                            tr("My Profile"),
                             style: TextStyle(
                               fontSize: ResponsiveDesign.getScreenHeight() / 30,
                               color: ProductColor.black,
@@ -78,7 +79,7 @@ class _DoctorProfileState extends State<DoctorProfile> {
                     PermissionUtils.letRunForDoctor()
                         ? CustomTextWithSizeBox(
                             space: spaceHeight,
-                            text1: "Username",
+                            text1: tr("Username"),
                             text2: doctor.username.isNotEmpty
                                 ? doctor.username
                                 : unknowData,
@@ -86,22 +87,22 @@ class _DoctorProfileState extends State<DoctorProfile> {
                         : Container(),
                     CustomTextWithSizeBox(
                         space: spaceHeight,
-                        text1: "Name",
+                        text1: tr("Name"),
                         text2: doctor.name.isNotEmpty ? doctor.name : unknowData),
                     CustomTextWithSizeBox(
                       space: spaceHeight,
-                      text1: "Lastname",
+                      text1: tr("Lastname"),
                       text2: doctor.lastname.isNotEmpty
                           ? doctor.lastname
                           : unknowData,
                     ),
                     CustomTextWithSizeBox(
                         space: spaceHeight,
-                        text1: "Specialization",
+                        text1: tr("Specialization"),
                         text2: doctor.specialization),
                     CustomTextWithSizeBox(
                         space: spaceHeight,
-                        text1: "Graduate",
+                        text1: tr("Graduate"),
                         text2: doctor.graduate),
                     _getUpdateProfileButtonForDoctor(),
                   ],
@@ -114,7 +115,7 @@ class _DoctorProfileState extends State<DoctorProfile> {
   Widget _getProfileTitleForDoctor() {
     if (PermissionUtils.letRunForPatient()) {
       return Text(
-        "My Doctor Profile",
+        tr("My Doctor Profile"),
         style: TextStyle(
           fontSize: ResponsiveDesign.getScreenHeight() / 30,
           color: ProductColor.black,
@@ -130,7 +131,7 @@ class _DoctorProfileState extends State<DoctorProfile> {
         action: () {
           updateProfile();
         },
-        text: "Update Profile",
+        text: tr("Update Profile"),
       );
     }
     return Container();

@@ -1,3 +1,5 @@
+import 'package:bloodcheck/core/i18n/tr.dart';
+
 enum EnumUserRole {
   ADMIN(roleId: 1, roleName: "Admin"),
   DOCTOR(roleId: 2, roleName: "Doctor"),
@@ -11,11 +13,11 @@ enum EnumUserRole {
   static String getRoleName(int roleId) {
     switch (roleId) {
       case 1:
-        return EnumUserRole.ADMIN.roleName;
+        return tr(EnumUserRole.ADMIN.roleName);
       case 2:
-        return EnumUserRole.DOCTOR.roleName;
+        return tr(EnumUserRole.DOCTOR.roleName);
       case 3:
-        return EnumUserRole.PATIENT.roleName;
+        return tr(EnumUserRole.PATIENT.roleName);
       default:
         throw ArgumentError("Invalid roleId");
     }

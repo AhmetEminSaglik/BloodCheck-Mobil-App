@@ -1,3 +1,4 @@
+import 'package:bloodcheck/core/i18n/tr.dart';
 import 'package:bloodcheck/Pages/afterlogin/profile/ProfilUpdatedCubit.dart';
 import 'package:bloodcheck/Product/CustomButton.dart';
 import 'package:bloodcheck/Product/FormCustomInput.dart';
@@ -49,25 +50,25 @@ class _AdminUpdateProfilePageState extends State<AdminUpdateProfilePage> {
                 child: Column(
                   children: [
                     FormInputTextField(
-                      hintText: "Username",
+                      hintText: tr("Username"),
                       controller: tfUsername,
                       obscure: false,
                       compulsoryArea: false,
                     ),
                     FormInputTextField(
-                      hintText: "Password",
+                      hintText: tr("Password"),
                       controller: tfPassword,
                       obscure: true,
                       compulsoryArea: false,
                     ),
                     FormInputTextField(
-                      hintText: "Name",
+                      hintText: tr("Name"),
                       controller: tfName,
                       obscure: false,
                       compulsoryArea: false,
                     ),
                     FormInputTextField(
-                      hintText: "Lastname",
+                      hintText: tr("Lastname"),
                       controller: tfLastname,
                       obscure: false,
                       compulsoryArea: false,
@@ -117,7 +118,7 @@ class _UpdateProfileButton extends StatelessWidget {
         _updateProfileProcess(context);
       },
       textColor: ProductColor.white,
-      text: "Update",
+      text: tr("Update"),
       backgroundColor: ProductColor.pink,
       fontSize: ResponsiveDesign.getScreenHeight() / 40,
     );
@@ -168,7 +169,7 @@ class _UpdateProfileButton extends StatelessWidget {
                 MaterialPageRoute(
                     builder: (context) =>
                         AdminProfile(adminId: (defaultAdmin.id))));
-            String msg = "Updated Successfuly";
+            String msg = tr("Updated Successfuly");
             ScaffoldMessenger.of(context)
                 .showSnackBar(CustomSnackBar.getSnackBar(msg));
           } else {
@@ -177,7 +178,7 @@ class _UpdateProfileButton extends StatelessWidget {
           }
         }
       } else {
-        String msg = "Must be filled at least one area to update profile";
+        String msg = tr("Must be filled at least one area to update profile");
         ScaffoldMessenger.of(context)
             .showSnackBar(CustomSnackBar.getSnackBar(msg));
       }

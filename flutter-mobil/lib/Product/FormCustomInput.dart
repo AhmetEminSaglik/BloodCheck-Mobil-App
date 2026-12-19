@@ -1,3 +1,4 @@
+import 'package:bloodcheck/core/i18n/tr.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:logger/logger.dart';
@@ -59,16 +60,16 @@ class _InputTextFormField extends StatelessWidget {
         if (data!.isEmpty && compulsoryArea) {
           // log.i("data!.isEmpty : ${data!.isEmpty}");
           // log.i("compulsoryArea : $compulsoryArea");
-          return "Please enter $hint";
+          return tr("Please enter {0}", [hint]);
         }
         if (data.isNotEmpty) {
           compulsoryArea = true;
         }
         if (data.length < _TextFieldInputLength.min && compulsoryArea) {
-          return "Please enter ${_TextFieldInputLength.min} or more  character";
+          return tr("Please enter {0} or more character", [_TextFieldInputLength.min]);
         }
         if (data.length > _TextFieldInputLength.max) {
-          return "Please enter ${_TextFieldInputLength.max} or less  character";
+          return tr("Please enter {0} or less character", [_TextFieldInputLength.max]);
         }
         // return null;
       },

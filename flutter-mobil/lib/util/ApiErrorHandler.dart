@@ -1,3 +1,4 @@
+import 'package:bloodcheck/core/i18n/tr.dart';
 import 'package:bloodcheck/util/CustomSnackBar.dart';
 import 'package:bloodcheck/util/SharedPrefUtils.dart';
 import 'package:flutter/material.dart';
@@ -10,10 +11,10 @@ class ApiErrorHandler {
   static final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
   static final GlobalKey<ScaffoldMessengerState> messengerKey = GlobalKey<ScaffoldMessengerState>();
 
-  static const String sessionExpiredMessage = "Your session has expired. Please log in again.";
-  static const String forbiddenMessage = "You are not allowed to do this.";
-  static const String tooManyRequestsMessage = "Too many requests. Please try again later.";
-  static const String serverErrorMessage = "Server error. Please try again later.";
+  static String get sessionExpiredMessage => tr("Your session has expired. Please log in again.");
+  static String get forbiddenMessage => tr("You are not allowed to do this.");
+  static String get tooManyRequestsMessage => tr("Too many requests. Please try again later.");
+  static String get serverErrorMessage => tr("Server error. Please try again later.");
 
   static void check(http.Response resp) {
     final int code = resp.statusCode;

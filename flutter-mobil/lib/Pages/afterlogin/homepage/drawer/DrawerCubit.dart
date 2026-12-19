@@ -1,3 +1,4 @@
+import 'package:bloodcheck/core/i18n/tr.dart';
 import 'package:bloodcheck/Pages/afterlogin/homepage/users/admin/HomePageAdmin.dart';
 import 'package:bloodcheck/Pages/afterlogin/homepage/users/doctor/HomePageDoctor.dart';
 import 'package:bloodcheck/Pages/afterlogin/homepage/users/patient/HomePagePatient.dart';
@@ -31,7 +32,7 @@ class DrawerCubit extends Cubit<Widget> {
     } else if (userRoleId == EnumUserRole.PATIENT.roleId) {
       return HomePagePatient(
           patientId: SharedPrefUtils.getUserId(),
-          displayNamePatientPage: "My Disease Chart");
+          displayNamePatientPage: tr("My Disease Chart"));
     }
     return const Text("Unknow UserRoleType is login");
   }

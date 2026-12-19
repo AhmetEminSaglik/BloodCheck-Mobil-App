@@ -1,3 +1,4 @@
+import 'package:bloodcheck/core/i18n/tr.dart';
 import 'dart:convert';
 
 import 'package:bloodcheck/Product/CustomButton.dart';
@@ -48,31 +49,31 @@ class _DoctorSignUpPageState extends State<DoctorSignUpPage> {
                 child: Column(
                   children: [
                     FormInputTextField(
-                        hintText: "Username",
+                        hintText: tr("Username"),
                         controller: tfUsername,
                         obscure: false,
                         compulsoryArea: true),
                     FormInputTextField(
-                        hintText: "Password",
+                        hintText: tr("Password"),
                         controller: tfPassword,
                         obscure: true,
                         compulsoryArea: true),
                     FormInputTextField(
-                      hintText: "Name",
+                      hintText: tr("Name"),
                       controller: tfName,
                       obscure: false,
                     ),
                     FormInputTextField(
-                        hintText: "Lastname",
+                        hintText: tr("Lastname"),
                         controller: tfLastname,
                         obscure: false),
                     FormInputTextField(
-                        hintText: "Specialization",
+                        hintText: tr("Specialization"),
                         controller: tfSpecialization,
                         obscure: false,
                         compulsoryArea: false),
                     FormInputTextField(
-                        hintText: "Graduate",
+                        hintText: tr("Graduate"),
                         controller: tfGraduate,
                         obscure: false,
                         compulsoryArea: false),
@@ -123,7 +124,7 @@ class _SignUpButton extends StatelessWidget {
             action: () {
               _signUpProcess(context);
             },
-            text: "Sign Up",
+            text: tr("Sign Up"),
             textColor: ProductColor.white,
             backgroundColor: ProductColor.pink));
   }
@@ -181,8 +182,8 @@ class _SignUpButton extends StatelessWidget {
         builder: (builder) => CustomAlertDialog.getAlertDialogUserSignUp(
             success: false,
             context: context,
-            title: "Sign-Up",
-            subTitle: "Failed :",
+            title: tr("Sign-Up"),
+            subTitle: tr("Failed :"),
             msg: msg,
             roleId: EnumUserRole.DOCTOR.roleId));
   }
@@ -194,8 +195,8 @@ class _SignUpButton extends StatelessWidget {
         builder: (builder) => CustomAlertDialog.getAlertDialogUserSignUp(
             success: true,
             context: context,
-            title: "Sign-Up",
-            subTitle: "Successfull",
+            title: tr("Sign-Up"),
+            subTitle: tr("Successfull"),
             msg: msg,
             roleId: EnumUserRole.DOCTOR.roleId));
   }

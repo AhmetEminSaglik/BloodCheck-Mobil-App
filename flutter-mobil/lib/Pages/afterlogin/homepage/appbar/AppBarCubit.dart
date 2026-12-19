@@ -1,3 +1,4 @@
+import 'package:bloodcheck/core/i18n/tr.dart';
 import 'package:bloodcheck/model/userrole/EnumUserRole.dart';
 import 'package:bloodcheck/util/SharedPrefUtils.dart';
 import 'package:flutter/material.dart';
@@ -20,7 +21,7 @@ class AppBarCubit extends Cubit<Widget> {
   void setTitleRoleName() {
     int roleId = SharedPrefUtils.getRoleId();
     String roleName = EnumUserRole.getRoleName(roleId);
-    appBarTitleWidget = Text("$roleName Page");
+    appBarTitleWidget = Text(tr("{0} Page", [roleName]));
     emit(appBarTitleWidget);
   }
 
@@ -28,7 +29,7 @@ class AppBarCubit extends Cubit<Widget> {
     int roleId = SharedPrefUtils.getRoleId();
     String roleName = EnumUserRole.getRoleName(roleId);
     appBarTitleWidget = Row(
-        children: [Text("$roleName Page"), const Spacer(), Text("$listSize")]);
+        children: [Text(tr("{0} Page", [roleName])), const Spacer(), Text("$listSize")]);
     emit(appBarTitleWidget);
   }
 }

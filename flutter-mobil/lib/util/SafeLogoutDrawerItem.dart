@@ -1,3 +1,4 @@
+import 'package:bloodcheck/core/i18n/tr.dart';
 import 'package:bloodcheck/util/SharedPrefUtils.dart';
 import 'package:flutter/material.dart';
 
@@ -14,7 +15,7 @@ class _SafeLogoutDrawerItemState extends State<SafeLogoutDrawerItem> {
 
   ListTile _buildDrawerListTileSafeLogout({required BuildContext context}) {
     return ListTile(
-      title: const Text("Safe Logout"),
+      title: Text(tr("Safe Logout")),
       onTap: () {
         setState(() {
           SafeLogOut.clearSharedPref();

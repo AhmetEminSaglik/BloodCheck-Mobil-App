@@ -1,3 +1,4 @@
+import 'package:bloodcheck/core/i18n/tr.dart';
 import 'package:bloodcheck/Pages/afterlogin/homepage/users/patient/HomePagePatient.dart';
 import 'package:bloodcheck/core/ResponsiveDesign.dart';
 import 'package:bloodcheck/httprequest/HttpRequestDoctor.dart';
@@ -71,7 +72,7 @@ Widget getBodyForPatientListView(List<Patient> patientList) {
           top: ResponsiveDesign.getScreenWidth() / 15,
           left: ResponsiveDesign.getScreenWidth() / 25),
       child: Text(
-        "No patient yet. Pull down to refresh.",
+        tr("No patient yet. Pull down to refresh."),
         style: TextStyle(
           fontSize: ResponsiveDesign.getScreenWidth() / 20,
         ),

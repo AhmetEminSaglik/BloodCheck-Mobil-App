@@ -1,3 +1,4 @@
+import 'package:bloodcheck/core/i18n/tr.dart';
 import 'package:bloodcheck/Pages/afterlogin/profile/ProfilUpdatedCubit.dart';
 import 'package:bloodcheck/Pages/afterlogin/profile/doctor/DoctorProfile.dart';
 import 'package:bloodcheck/Product/CustomButton.dart';
@@ -51,25 +52,25 @@ class _DoctorUpdateProfilePageState extends State<DoctorUpdateProfilePage> {
                 child: Column(
                   children: [
                     FormInputTextField(
-                      hintText: "Username",
+                      hintText: tr("Username"),
                       controller: tfUsername,
                       obscure: false,
                       compulsoryArea: false,
                     ),
                     FormInputTextField(
-                      hintText: "Password",
+                      hintText: tr("Password"),
                       controller: tfPassword,
                       obscure: true,
                       compulsoryArea: false,
                     ),
                     FormInputTextField(
-                      hintText: "Name",
+                      hintText: tr("Name"),
                       controller: tfName,
                       obscure: false,
                       compulsoryArea: false,
                     ),
                     FormInputTextField(
-                      hintText: "Lastname",
+                      hintText: tr("Lastname"),
                       controller: tfLastname,
                       obscure: false,
                       compulsoryArea: false,
@@ -81,7 +82,7 @@ class _DoctorUpdateProfilePageState extends State<DoctorUpdateProfilePage> {
                       compulsoryArea: false,
                     ),
                     FormInputTextField(
-                      hintText: "Graduate",
+                      hintText: tr("Graduate"),
                       controller: tfGraduate,
                       obscure: false,
                       compulsoryArea: false,
@@ -141,7 +142,7 @@ class _UpdateProfileButton extends StatelessWidget {
       action: () {
         _updateProfileProcess(context);
       },
-      text: "Update",
+      text: tr("Update"),
       textColor: ProductColor.white,
       backgroundColor: ProductColor.pink,
     );
@@ -201,7 +202,7 @@ class _UpdateProfileButton extends StatelessWidget {
                 MaterialPageRoute(
                     builder: (context) =>
                         DoctorProfile(doctorId: (defaultDoctor.id))));
-            String msg = "Updated Successfuly";
+            String msg = tr("Updated Successfuly");
             ScaffoldMessenger.of(context)
                 .showSnackBar(CustomSnackBar.getSnackBar(msg));
           } else {
@@ -210,7 +211,7 @@ class _UpdateProfileButton extends StatelessWidget {
           }
         }
       } else {
-        String msg = "Must be filled at least one area to update profile";
+        String msg = tr("Must be filled at least one area to update profile");
         ScaffoldMessenger.of(context)
             .showSnackBar(CustomSnackBar.getSnackBar(msg));
       }

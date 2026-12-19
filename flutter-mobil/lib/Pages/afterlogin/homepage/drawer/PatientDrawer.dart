@@ -1,3 +1,4 @@
+import 'package:bloodcheck/core/i18n/tr.dart';
 import 'package:bloodcheck/Pages/afterlogin/homepage/drawer/DrawerCubit.dart';
 import 'package:bloodcheck/Pages/afterlogin/homepage/users/patient/HomePagePatient.dart';
 import 'package:bloodcheck/Pages/afterlogin/profile/doctor/DoctorProfile.dart';
@@ -61,11 +62,11 @@ class _PatientDrawerState extends State<PatientDrawer> {
         children: [
           const DrawerHeader(child: Text(""/*"Patient Drawer Header"*/)),
           _buildDrawerListTile(
-              context: context, title: "HomePage", selectedIndex: 0),
+              context: context, title: tr("HomePage"), selectedIndex: 0),
           _buildDrawerListTile(
-              context: context, title: "Profile", selectedIndex: 1),
+              context: context, title: tr("Profile"), selectedIndex: 1),
           _buildDrawerListTile(
-              context: context, title: "My Doctor", selectedIndex: 2),
+              context: context, title: tr("My Doctor"), selectedIndex: 2),
           SafeLogoutDrawerItem(),
         ],
       ),

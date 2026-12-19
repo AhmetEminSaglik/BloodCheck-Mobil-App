@@ -1,3 +1,4 @@
+import 'package:bloodcheck/core/i18n/tr.dart';
 import 'package:bloodcheck/Pages/afterlogin/profile/ProfilUpdatedCubit.dart';
 import 'package:bloodcheck/Product/CustomButton.dart';
 import 'package:bloodcheck/Product/CustomText.dart';
@@ -22,7 +23,7 @@ class AdminProfile extends StatefulWidget {
 class _AdminProfileState extends State<AdminProfile> {
   late Admin admin;
   bool isLoading = true;
-  final String unknowData = "Unknown Data";
+  final String unknowData = tr("Unknown Data");
   final double spaceHeight = ResponsiveDesign.getScreenHeight() / 40;
 
   renderPage() {
@@ -62,7 +63,7 @@ class _AdminProfileState extends State<AdminProfile> {
                 children: [
                   renderPage(),
                   Text(
-                    "My Profile",
+                    tr("My Profile"),
                     style: TextStyle(
                       fontSize: ResponsiveDesign.getScreenHeight() / 30,
                       color: ProductColor.black,
@@ -71,21 +72,21 @@ class _AdminProfileState extends State<AdminProfile> {
                   SizedBox(height: spaceHeight),
                   CustomTextWithSizeBox(
                       space: spaceHeight,
-                      text1: "Username",
+                      text1: tr("Username"),
                       text2: admin.username.isNotEmpty
                           ? admin.username
                           : unknowData),
                   CustomTextWithSizeBox(
                       space: spaceHeight,
-                      text1: "Name",
+                      text1: tr("Name"),
                       text2: admin.name.isNotEmpty ? admin.name : unknowData),
                   CustomTextWithSizeBox(
                       space: spaceHeight,
-                      text1: "Lastname",
+                      text1: tr("Lastname"),
                       text2: admin.lastname.isNotEmpty
                           ? admin.lastname
                           : unknowData),
-                  CustomButton(text: "Update Profile", action: updateProfile),
+                  CustomButton(text: tr("Update Profile"), action: updateProfile),
                 ],
               ),
             ),

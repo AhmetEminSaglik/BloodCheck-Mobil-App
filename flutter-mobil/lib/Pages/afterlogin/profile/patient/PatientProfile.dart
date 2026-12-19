@@ -1,3 +1,4 @@
+import 'package:bloodcheck/core/i18n/tr.dart';
 import 'package:bloodcheck/Pages/afterlogin/profile/ProfilUpdatedCubit.dart';
 import 'package:bloodcheck/Product/CustomButton.dart';
 import 'package:bloodcheck/Product/CustomText.dart';
@@ -25,7 +26,7 @@ class _PatientProfileState extends State<PatientProfile> {
   late Patient patient;
   late Doctor doctor;
   bool isLoading = true;
-  final String unknowData = "Unknown Data";
+  final String unknowData = tr("Unknown Data");
   final double spaceHeight = ResponsiveDesign.getScreenHeight() / 40;
 
   renderPage() {
@@ -72,7 +73,7 @@ class _PatientProfileState extends State<PatientProfile> {
                           bottom: ResponsiveDesign.getScreenHeight() / 25),
                       child: Column(children: [
                         Text(
-                          "My Profile",
+                          tr("My Profile"),
                           style: TextStyle(
                             fontSize: ResponsiveDesign.getScreenHeight() / 30,
                             color: ProductColor.black,
@@ -81,35 +82,35 @@ class _PatientProfileState extends State<PatientProfile> {
                         SizedBox(height: spaceHeight),
                         CustomTextWithSizeBox(
                             space: spaceHeight,
-                            text1: "Username",
+                            text1: tr("Username"),
                             text2: patient.username.isNotEmpty
                                 ? patient.username
                                 : unknowData),
                         CustomTextWithSizeBox(
                             space: spaceHeight,
-                            text1: "Name",
+                            text1: tr("Name"),
                             text2: patient.name.isNotEmpty
                                 ? patient.name
                                 : unknowData),
                         CustomTextWithSizeBox(
                           space: spaceHeight,
-                          text1: "Lastname",
+                          text1: tr("Lastname"),
                           text2: patient.lastname.isNotEmpty
                               ? patient.lastname
                               : unknowData,
                         ),
                         CustomTextWithSizeBox(
                             space: spaceHeight,
-                            text1: "Doctor",
+                            text1: tr("Doctor"),
                             text2: doctor.lastname),
                         CustomTextWithSizeBox(
                             space: spaceHeight,
-                            text1: "Diabetic Type",
+                            text1: tr("Diabetic Type"),
                             text2: EnumDiabeticType.getTypeName(
                                 patient.diabeticTypeId)),
                       ]),
                     ),
-                    CustomButton(text: "Update Profile", action: updateProfile),
+                    CustomButton(text: tr("Update Profile"), action: updateProfile),
                   ],
                 ),
               ),

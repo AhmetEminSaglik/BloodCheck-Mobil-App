@@ -1,3 +1,4 @@
+import 'package:bloodcheck/core/i18n/tr.dart';
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -18,7 +19,7 @@ Future<void> sendContactMail(
   if (!ok && context.mounted) {
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(
       content: Text(
-          'No mail app found. Please write to $kDeveloperEmail'),
+          tr('No mail app found. Please write to {0}', [kDeveloperEmail])),
     ));
   }
 }
@@ -44,25 +45,25 @@ Future<void> showContactDialog(BuildContext context) {
   return showDialog(
     context: context,
     builder: (ctx) => AlertDialog(
-      title: const Text('Contact the developer'),
+      title: Text(tr('Contact the developer')),
       content: Column(mainAxisSize: MainAxisSize.min, children: [
         TextField(
             controller: subjectCtrl,
-            decoration: const InputDecoration(labelText: 'Subject')),
+            decoration: InputDecoration(labelText: tr('Subject'))),
         TextField(
             controller: bodyCtrl,
             maxLines: 5,
-            decoration: const InputDecoration(labelText: 'Message')),
+            decoration: InputDecoration(labelText: tr('Message'))),
       ]),
       actions: [
         TextButton(
-            onPressed: () => Navigator.pop(ctx), child: const Text('Cancel')),
+            onPressed: () => Navigator.pop(ctx), child: Text(tr('Cancel'))),
         FilledButton(
           onPressed: () {
             Navigator.pop(ctx);
             sendContactMail(context, subjectCtrl.text.trim(), bodyCtrl.text);
           },
-          child: const Text('Send'),
+          child: Text(tr('Send')),
         ),
       ],
     ),

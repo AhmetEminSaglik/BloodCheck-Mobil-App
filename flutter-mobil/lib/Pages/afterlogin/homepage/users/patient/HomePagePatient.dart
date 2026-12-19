@@ -1,3 +1,4 @@
+import 'package:bloodcheck/core/i18n/tr.dart';
 import 'dart:convert';
 
 import 'package:flutter/services.dart';
@@ -226,7 +227,7 @@ class _HomePagePatientState extends State<HomePagePatient> {
                                 left: ResponsiveDesign.getScreenHeight() / 50,
                                 right: ResponsiveDesign.getScreenHeight() / 50),
                             child: CustomText(
-                              text1: "Activated QR",
+                              text1: tr("Activated QR"),
                               text2: "$QRCodeData",
                               fontSize: ResponsiveDesign.getScreenWidth() / 22,
                             ),
@@ -280,15 +281,15 @@ class _HomePagePatientState extends State<HomePagePatient> {
                             Column(
                               children: [
                                 getBloodResultRadioButtonTime(
-                                    name: "Daily", itemValue: 1),
+                                    name: tr("Daily"), itemValue: 1),
                                 getBloodResultRadioButtonTime(
-                                    name: "Monthly", itemValue: 3),
+                                    name: tr("Monthly"), itemValue: 3),
                               ],
                             ),
                             Column(
                               children: [
                                 getBloodResultRadioButtonTime(
-                                    name: "Weekly", itemValue: 2),
+                                    name: tr("Weekly"), itemValue: 2),
                                 getBloodResultRadioButtonTime(
                                     name: "6 Month", itemValue: 4),
                               ],
@@ -428,7 +429,7 @@ class _HomePagePatientState extends State<HomePagePatient> {
       child: CheckboxListTile(
           activeColor: itemColor,
           title: Text(
-            bloodResultSubItemCheckbox.name,
+            tr(bloodResultSubItemCheckbox.name),
             style: TextStyle(
                 fontSize: ResponsiveDesign.getScreenWidth() / 22,
                 color: itemColor),
@@ -446,7 +447,7 @@ class _HomePagePatientState extends State<HomePagePatient> {
     if (visiblePatientTimer) {
       return _CustomButton(
           action: showAlertDialogSetUpPatientTimer,
-          text: "Set Patient Timer",
+          text: tr("Set Patient Timer"),
           color: ProductColor.white,
           backgroundColor: ProductColor.black);
     } else {
@@ -470,7 +471,7 @@ class _HomePagePatientState extends State<HomePagePatient> {
     if (isDataFound) {
       return _CustomButton(
         action: goToDetailedPage,
-        text: 'Detail LineChart',
+        text: tr('Detail LineChart'),
         color: ProductColor.white,
         backgroundColor: ProductColor.pink,
       );
@@ -485,7 +486,7 @@ class _HomePagePatientState extends State<HomePagePatient> {
     return Padding(
       padding: EdgeInsets.all(ResponsiveDesign.getScreenWidth() / 25),
       child: Text(
-        "No measurement yet. Pull down to refresh.",
+        tr("No measurement yet. Pull down to refresh."),
         style: TextStyle(fontSize: ResponsiveDesign.getScreenWidth() / 22),
       ),
     );
@@ -517,7 +518,7 @@ class _HomePagePatientState extends State<HomePagePatient> {
       // retrievePatientTimerData();
       setState(() {});
     } else {
-      String msg = "Patient Timer setup is cancelled";
+      String msg = tr("Patient Timer setup is cancelled");
       ScaffoldMessenger.of(context)
           .showSnackBar(CustomSnackBar.getSnackBar(msg));
     }
@@ -529,11 +530,11 @@ class _HomePagePatientState extends State<HomePagePatient> {
     var respEntity = ResponseEntity.fromJson(jsonData);
     String msg;
     if (respEntity.success) {
-      msg = "Timer is updated Successfully.";
+      msg = tr("Timer is updated Successfully.");
       ScaffoldMessenger.of(context)
           .showSnackBar(CustomSnackBar.getSnackBar(msg));
     } else {
-      msg = "FAILED :\n${respEntity.message}";
+      msg = tr("FAILED :\n{0}", [respEntity.message]);
       ScaffoldMessenger.of(context)
           .showSnackBar(CustomSnackBar.getSnackBar(msg));
     }
@@ -595,9 +596,9 @@ class SensorNextMeasurementText extends StatelessWidget {
 
   String _getStringDataToShow() {
     if (dailyBloodResultList.isNotEmpty) {
-      return "Next Time : ${PatientTimerUtils.calculateSensorNextMeasurementTime(lastCreatedAt: dailyBloodResultList[0].createdAt, patientTimer: patientTimer)}";
+      return tr("Next Time : {0}", [PatientTimerUtils.calculateSensorNextMeasurementTime(lastCreatedAt: dailyBloodResultList[0].createdAt, patientTimer: patientTimer)]);
     }
-    return "Not found record Blood Result";
+    return tr("Not found record Blood Result");
   }
 
   @override
@@ -629,7 +630,7 @@ class SensorNextMeasurementText extends StatelessWidget {
 
 Widget getActivatedQRText(String QRCodeData) {
   return QRCodeData.isNotEmpty
-      ? _InfoTextDesign(text: "Activated QR : $QRCodeData")
+      ? _InfoTextDesign(text: tr("Activated QR : {0}", [QRCodeData]))
       : Container();
 }
 
@@ -654,7 +655,7 @@ class SensorTimerText extends StatelessWidget {
         child: Center(
           child: _InfoTextDesign(
               text:
-                  "Sensor Timer : ${PatientTimerUtils.getReadableFormat(patientTimer)}"),
+                  tr("Sensor Timer : {0}", [PatientTimerUtils.getReadableFormat(patientTimer)])),
         ),
       ),
     );
@@ -688,7 +689,7 @@ class LoadingScreenWidget extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Text(
-            "Please Wait",
+            tr("Please Wait"),
               style: TextStyle(
                 fontSize: ResponsiveDesign.getScreenWidth() / 12,
                 color: ProductColor.white),

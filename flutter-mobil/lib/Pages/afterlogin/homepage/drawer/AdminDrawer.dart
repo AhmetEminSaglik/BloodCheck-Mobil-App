@@ -1,3 +1,4 @@
+import 'package:bloodcheck/core/i18n/tr.dart';
 import 'package:bloodcheck/Pages/afterlogin/datamanipulator/DataManipulatorPage.dart';
 import 'package:bloodcheck/Pages/afterlogin/homepage/appbar/AppBarCubit.dart';
 import 'package:bloodcheck/Pages/afterlogin/homepage/drawer/DrawerCubit.dart';
@@ -40,15 +41,15 @@ class _AdminDrawerState extends State<AdminDrawer> {
         children: [
           const DrawerHeader(child: Text(""/*"Admin Drawer Header"*/)),
           _buildDrawerListTile(
-              context: context, title: "HomePage", selectedIndex: 0),
+              context: context, title: tr("HomePage"), selectedIndex: 0),
           _buildDrawerListTile(
-              context: context, title: "Profile", selectedIndex: 1),
+              context: context, title: tr("Profile"), selectedIndex: 1),
           _buildDrawerListTile(
-              context: context, title: "Sign Up Doctor", selectedIndex: 2),
+              context: context, title: tr("Sign Up Doctor"), selectedIndex: 2),
           _buildDrawerListTile(
-              context: context, title: "Sign Up Patient", selectedIndex: 3),
+              context: context, title: tr("Sign Up Patient"), selectedIndex: 3),
           _buildDrawerListTile(
-              context: context, title: "Data Manipulator", selectedIndex: 4),
+              context: context, title: tr("Data Manipulator"), selectedIndex: 4),
           SafeLogoutDrawerItem(),
         ],
       ),
