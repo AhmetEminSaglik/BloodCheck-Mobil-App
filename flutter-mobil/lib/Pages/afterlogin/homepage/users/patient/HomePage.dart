@@ -8,6 +8,7 @@ import 'package:bloodcheck/util/FcmTokenUtils.dart';
 import 'package:bloodcheck/util/ProductColor.dart';
 import 'package:bloodcheck/util/SharedPrefUtils.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_foreground_task/flutter_foreground_task.dart';
 import 'package:logger/logger.dart';
@@ -43,9 +44,27 @@ class _HomePageState extends State<HomePage> {
         MainDrawer(drawerList: [_adminDrawer, _doctorDrawer, _patientDrawer]);
   }
 
+  final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
+
+  /// Geri tusu login ekranina donmez: menu aciksa kapatir, degilse uygulamayi arka plana alir.
+  /// Cikis sadece menudeki "Safe Logout" ile yapilir.
+  void _onBackPressed(bool didPop, Object? result) {
+    if (didPop) return;
+    final scaffold = _scaffoldKey.currentState;
+    if (scaffold != null && scaffold.isDrawerOpen) {
+      scaffold.closeDrawer();
+      return;
+    }
+    SystemNavigator.pop();
+  }
+
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: _onBackPressed,
+      child: Scaffold(
+      key: _scaffoldKey,
       appBar: AppBarUtil.getAppBar(),
       drawer: mainDrawer,
       backgroundColor: ProductColor.bodyBackground,
@@ -60,6 +79,7 @@ class _HomePageState extends State<HomePage> {
           )
         ],
       ),
+    ),
     );
   }
 }

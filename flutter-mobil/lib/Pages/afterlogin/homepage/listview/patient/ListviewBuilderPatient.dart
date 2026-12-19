@@ -27,15 +27,21 @@ class _ListviewBuilderPatientState extends State<ListviewBuilderPatient> {
     retrivePatientList();
   }
 
-  void retrivePatientList() async {
+  Future<void> retrivePatientList() async {
     isLoading = true;
     setState(() {});
-    var resp;
-    if (widget.doctorId == -1) {
-      resp = await HttpRequestPatient.getPatientList();
-    } else {
-      resp = await HttpRequestDoctor.getPatientListOfDoctorId(widget.doctorId);
+    List<Patient> resp;
+    try {
+      if (widget.doctorId == -1) {
+        resp = await HttpRequestPatient.getPatientList();
+      } else {
+        resp = await HttpRequestDoctor.getPatientListOfDoctorId(widget.doctorId);
+      }
+    } catch (e) {
+      // Hata durumunda sonsuz yukleme yerine bos liste mesaji gosterilir
+      resp = [];
     }
+    if (!mounted) return;
     setState(() {
       isLoading = false;
       patientList = resp;
@@ -47,9 +53,7 @@ class _ListviewBuilderPatientState extends State<ListviewBuilderPatient> {
     return Scaffold(
         backgroundColor: ProductColor.bodyBackground,
         body: RefreshIndicator(
-          onRefresh: () async {
-            retrivePatientList();
-          },
+          onRefresh: () => retrivePatientList(),
           child: isLoading
               ? Center(child: CircularProgressIndicator())
               : getBodyForPatientListView(patientList),
@@ -59,18 +63,21 @@ class _ListviewBuilderPatientState extends State<ListviewBuilderPatient> {
 
 Widget getBodyForPatientListView(List<Patient> patientList) {
   if (patientList.isEmpty) {
-    return Padding(
+    // ListView: bos listede de asagi cekip yenileme calissin
+    return ListView(physics: const AlwaysScrollableScrollPhysics(), children: [
+      Padding(
       padding: EdgeInsets.only(
           right: ResponsiveDesign.getScreenWidth() / 25,
           top: ResponsiveDesign.getScreenWidth() / 15,
           left: ResponsiveDesign.getScreenWidth() / 25),
       child: Text(
-        "You dont have any patient yet.",
+        "No patient yet. Pull down to refresh.",
         style: TextStyle(
           fontSize: ResponsiveDesign.getScreenWidth() / 20,
         ),
       ),
-    );
+    ),
+    ]);
   } else {
     return Padding(
       padding: EdgeInsets.only(
@@ -79,6 +86,7 @@ Widget getBodyForPatientListView(List<Patient> patientList) {
         right: ResponsiveDesign.getScreenWidth() / 40,
       ),
       child: ListView.builder(
+          physics: const AlwaysScrollableScrollPhysics(),
           itemCount: patientList.length,
           itemBuilder: (context, index) {
             return InkWell(

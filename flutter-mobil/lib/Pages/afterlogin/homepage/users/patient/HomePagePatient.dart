@@ -138,20 +138,33 @@ class _HomePagePatientState extends State<HomePagePatient> {
     FcmTokenUtils.updatePatientId(widget.patientId);
   }
 
-  void retrievePatientTimerData() async {
-    patientTimer =
-        await HttpRequestPatient.retrievePatientTimer(widget.patientId);
+  Future<void> retrievePatientTimerData() async {
+    try {
+      patientTimer =
+          await HttpRequestPatient.retrievePatientTimer(widget.patientId);
+    } catch (e) {
+      return;
+    }
+    if (mounted) setState(() {});
     // log.i("retrievePatientTimerData() > patientTimer  : $patientTimer ");
     // log.i("2222222222 : $patientTimer ");
   }
 
-  void retrieveBloodResultData() async {
-    dailyBloodResultList =
-        await HttpRequestBloodResult.getDailyBloodResult(widget.patientId);
-    weeklyBloodResultList =
-        await HttpRequestBloodResult.getWeeklyBloodResult(widget.patientId);
-    monthlyBloodResultList =
-        await HttpRequestBloodResult.getMonthlyBloodResult(widget.patientId);
+  Future<void> retrieveBloodResultData() async {
+    try {
+      dailyBloodResultList =
+          await HttpRequestBloodResult.getDailyBloodResult(widget.patientId);
+      weeklyBloodResultList =
+          await HttpRequestBloodResult.getWeeklyBloodResult(widget.patientId);
+      monthlyBloodResultList =
+          await HttpRequestBloodResult.getMonthlyBloodResult(widget.patientId);
+    } catch (e) {
+      // Sunucuya ulasilamazsa sonsuz yukleme yerine "veri yok" gosterilir
+      dailyBloodResultList = [];
+      weeklyBloodResultList = [];
+      monthlyBloodResultList = [];
+    }
+    if (!mounted) return;
 
     _lineChartPreDataDaily =
         LineChartPreDataDaily(bloodResultList: dailyBloodResultList);
@@ -160,11 +173,9 @@ class _HomePagePatientState extends State<HomePagePatient> {
     _lineChartPreDataMonthly =
         LineChartPreDataMonthly(bloodResultList: monthlyBloodResultList);
 
-    if (dailyBloodResultList.isNotEmpty ||
+    isDataFound = dailyBloodResultList.isNotEmpty ||
         weeklyBloodResultList.isNotEmpty ||
-        monthlyBloodResultList.isNotEmpty) {
-      isDataFound = true;
-    }
+        monthlyBloodResultList.isNotEmpty;
     isLoading = false;
     updateActivatedLineChart(radioValue);
   }
@@ -195,7 +206,15 @@ class _HomePagePatientState extends State<HomePagePatient> {
                 retrieveBloodResultData();
                 refreshLineChart = false;
               }
-              return SingleChildScrollView(
+              // Asagi cekince olcumler ve sensor suresi yeniden yuklenir
+              return RefreshIndicator(
+                onRefresh: () async {
+                  await Future.wait([
+                    retrieveBloodResultData(),
+                    retrievePatientTimerData(),
+                  ]);
+                },
+                child: SingleChildScrollView(
                 physics: const AlwaysScrollableScrollPhysics(),
                 child: Column(
                   children: [
@@ -338,11 +357,13 @@ class _HomePagePatientState extends State<HomePagePatient> {
                         _getPatientTimerButton(),
                         _getQRScannerButton(),
                         _getDetailedLineChartButton(),
+                        _getNoDataText(),
                         _getLineChart(),
                       ],
                     ),
                   ],
                 ),
+              ),
               );
             }),
     );
@@ -455,6 +476,19 @@ class _HomePagePatientState extends State<HomePagePatient> {
       );
     }
     return Container();
+  }
+
+  Widget _getNoDataText() {
+    if (isDataFound) {
+      return Container();
+    }
+    return Padding(
+      padding: EdgeInsets.all(ResponsiveDesign.getScreenWidth() / 25),
+      child: Text(
+        "No measurement yet. Pull down to refresh.",
+        style: TextStyle(fontSize: ResponsiveDesign.getScreenWidth() / 22),
+      ),
+    );
   }
 
   Widget _getLineChart() {

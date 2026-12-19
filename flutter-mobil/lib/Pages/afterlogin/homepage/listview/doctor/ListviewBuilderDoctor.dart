@@ -21,10 +21,17 @@ class _ListviewBuilderDoctorState extends State<ListviewBuilderDoctor> {
     retriveDoctorList();
   }
 
-  void retriveDoctorList() async {
+  Future<void> retriveDoctorList() async {
     isLoading = true;
     setState(() {});
-    var resp = await HttpRequestDoctor.getDoctorList();
+    List<Doctor> resp;
+    try {
+      resp = await HttpRequestDoctor.getDoctorList();
+    } catch (e) {
+      // Hata durumunda sonsuz yukleme yerine bos liste mesaji gosterilir
+      resp = [];
+    }
+    if (!mounted) return;
     setState(() {
       isLoading = false;
       doctorList = resp;
@@ -36,9 +43,7 @@ class _ListviewBuilderDoctorState extends State<ListviewBuilderDoctor> {
     return Scaffold(
         backgroundColor: ProductColor.bodyBackground,
         body: RefreshIndicator(
-          onRefresh: () async {
-            retriveDoctorList();
-          },
+          onRefresh: () => retriveDoctorList(),
           child: isLoading
               ? Center(child: CircularProgressIndicator())
               : getBodyDoctorListview(doctorList),
@@ -48,18 +53,21 @@ class _ListviewBuilderDoctorState extends State<ListviewBuilderDoctor> {
 
 Widget getBodyDoctorListview(List<Doctor> doctorList) {
   if (doctorList.isEmpty) {
-    return Padding(
+    // ListView: bos listede de asagi cekip yenileme calissin
+    return ListView(physics: const AlwaysScrollableScrollPhysics(), children: [
+      Padding(
       padding: EdgeInsets.only(
           right: ResponsiveDesign.getScreenWidth() / 25,
           top: ResponsiveDesign.getScreenWidth() / 15,
           left: ResponsiveDesign.getScreenWidth() / 25),
       child: Text(
-        "You dont have any patient yet.",
+        "No doctor found. Pull down to refresh.",
         style: TextStyle(
           fontSize: ResponsiveDesign.getScreenWidth() / 20,
         ),
       ),
-    );
+    ),
+    ]);
   } else {
     return Padding(
       padding: EdgeInsets.only(
@@ -68,6 +76,7 @@ Widget getBodyDoctorListview(List<Doctor> doctorList) {
         right: ResponsiveDesign.getScreenWidth() / 40,
       ),
       child: ListView.builder(
+          physics: const AlwaysScrollableScrollPhysics(),
           itemCount: doctorList.length,
           itemBuilder: (context, index) {
             return InkWell(
