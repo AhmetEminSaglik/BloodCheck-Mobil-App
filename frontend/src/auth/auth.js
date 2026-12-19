@@ -3,6 +3,7 @@ const TOKEN_KEY = 'token';
 const USER_KEY = 'user';
 
 export const ROLE_ADMIN = 1;
+export const ROLE_DOCTOR = 2;
 export const ROLE_PATIENT = 3;
 
 export function saveSession(accessToken, userDto) {

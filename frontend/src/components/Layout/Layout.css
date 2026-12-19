@@ -1,0 +1,235 @@
+.layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: #f5f5f5;
+}
+
+.layout-header {
+  display: flex;
+  flex-wrap: wrap;
+  position: relative;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  background-color: #d32f2f;
+  color: #fff;
+}
+
+.layout-brand {
+  color: #fff;
+  font-size: 1.3em;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.layout-logo {
+  color: #ffcdd2;
+}
+
+.layout-nav {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.layout-menu-toggle {
+  display: none;
+  padding: 4px 10px;
+  border: 1px solid #fff;
+  border-radius: 4px;
+  background: none;
+  color: #fff;
+  font-size: 1.3em;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.layout-nav a {
+  color: #fff;
+  text-decoration: none;
+  opacity: 0.85;
+}
+
+.layout-nav a.active {
+  opacity: 1;
+  font-weight: bold;
+  text-decoration: underline;
+}
+
+.layout-nav .layout-login,
+.layout-logout {
+  white-space: nowrap;
+  padding: 6px 14px;
+  border: 1px solid #fff;
+  border-radius: 4px;
+  background: none;
+  color: #fff;
+  font-size: 1em;
+  cursor: pointer;
+}
+
+.layout-main {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px 16px;
+  box-sizing: border-box;
+}
+
+.layout-footer {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  padding: 16px;
+  color: #666;
+  font-size: 0.9em;
+}
+
+.layout-footer a {
+  color: #1565c0;
+}
+
+/* Dil secici (TR / EN) */
+.layout-lang {
+  display: flex;
+  border: 1px solid #fff;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.layout-lang button {
+  padding: 5px 8px;
+  border: none;
+  background: none;
+  color: #fff;
+  font-size: 0.85em;
+  cursor: pointer;
+}
+
+.layout-lang button.active {
+  background-color: #fff;
+  color: #d32f2f;
+  font-weight: bold;
+}
+
+/* Mobil: menu hamburger ile acilir, linkler alt alta */
+@media (max-width: 760px) {
+  .layout-header {
+    padding: 12px 16px;
+  }
+
+  .layout-menu-toggle {
+    display: block;
+  }
+
+  .layout-nav {
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    width: 100%;
+    padding-top: 8px;
+  }
+
+  .layout-nav.open {
+    display: flex;
+  }
+
+  .layout-nav a,
+  .layout-logout {
+    padding: 10px 4px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+    text-align: left;
+  }
+
+  .layout-nav .layout-login,
+  .layout-logout {
+    border: 1px solid #fff;
+    text-align: center;
+    margin-top: 6px;
+  }
+
+  .layout-lang {
+    align-self: flex-start;
+    margin-top: 8px;
+  }
+
+  .layout-main {
+    padding: 16px 12px;
+  }
+
+  .layout-footer {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .card {
+    padding: 16px;
+  }
+
+}
+
+/* Genis tablolar sayfayi tasirmaz, kendi icinde yatay kayar */
+.table-scroll {
+  overflow-x: auto;
+}
+
+/* Sayfalarda ortak kart */
+.card {
+  padding: 20px;
+  margin-bottom: 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  background-color: #fff;
+}
+
+.card h2,
+.card h3 {
+  margin-top: 0;
+  color: #333;
+}
+
+.btn {
+  display: inline-block;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 4px;
+  background-color: #d32f2f;
+  color: #fff;
+  font-size: 1em;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn.secondary {
+  background-color: #616161;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.message.success {
+  color: green;
+}
+
+.message.error {
+  color: #d32f2f;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.data-table th,
+.data-table td {
+  padding: 8px;
+  border-bottom: 1px solid #eee;
+  text-align: left;
+}

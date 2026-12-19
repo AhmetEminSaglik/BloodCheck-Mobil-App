@@ -1,12 +1,4 @@
 /* AddBloodResult.css */
-body, html {
-    height: 100%; /* Sayfanın tamamını kapsaması için */
-    margin: 0; /* Varsayılan margin'i kaldır */
-    display: flex;
-    align-items: center; /* Dikey ortalama */
-    justify-content: center; /* Yatay ortalama */
-    background-color: #f0f0f0; /* Arka plan rengi */
-  }
   .add-blood-result {
   display: flex;
   flex-direction: column;
@@ -16,7 +8,9 @@ body, html {
   border: 1px solid #ccc;
   border-radius: 5px;
   background-color: #f9f9f9;
-  width: 500px;
+  width: 100%;
+  max-width: 500px;
+  box-sizing: border-box;
   margin: 0 auto; /* Sayfanın ortasında görünmesi için */
 }
 
@@ -32,21 +26,24 @@ body, html {
   margin-bottom: 0.5rem;
 }
 
-input {
+.add-blood-result input,
+.add-blood-result select {
   width: 100%; /* Genişliği tam yap */
+  box-sizing: border-box;
   padding: 10px;
   border: 1px solid #ccc;
   border-radius: 5px;
 }
 
-label {
+.add-blood-result label {
   margin-top: 15px;
   font-weight: bold;
 }
 
-button {
+.add-blood-result button {
   padding: 10px 15px;
   width: 40%;
+  min-width: 120px;
   border: none;
   border-radius: 5px;
   cursor: pointer;
@@ -54,7 +51,7 @@ button {
   color: white;
 }
 
-button:hover {
+.add-blood-result button:hover {
   background-color: #0056b3;
 }
 /* AddBloodResult.css */
@@ -62,4 +59,14 @@ button:hover {
     color: red;
     font-size: 14px;
     margin-top: 5px;
+}
+/* Dar ekranda form kenarlara yapismasin */
+@media (max-width: 600px) {
+  .add-blood-result {
+    padding: 16px;
+  }
+
+  .input-group {
+    width: 100%;
+  }
 }

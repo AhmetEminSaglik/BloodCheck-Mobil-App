@@ -1,16 +1,11 @@
 /* Login.css */
 
-body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background-color: #f0f0f0; /* Arka plan rengi */
-  }
   
   .login-container {
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 100vh; /* Ekranın tamamını kaplar */
+    padding: 24px 0; /* Sayfa artik ust menulu layout icinde */
   }
   
   .login-card {

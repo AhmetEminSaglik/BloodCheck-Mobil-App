@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import './AddBloodResult.css';
 import apiClient from '../../api/apiClient';
 import { getUser, ROLE_ADMIN, ROLE_PATIENT } from '../../auth/auth';
+import { useLanguage } from '../../i18n/LanguageContext';
 
 const AddBloodResult = () => {
     const [patients, setPatients] = useState([]); // Hasta listesini tutacak
@@ -14,6 +15,7 @@ const AddBloodResult = () => {
     const [errors, setErrors] = useState({});
     const [responseData, setResponseData] = useState('');
     const navigate = useNavigate();
+    const { t } = useLanguage();
 
     // Token gecersizse (401) login sayfasina geri don
     const handleRequestError = (error) => {
@@ -22,7 +24,7 @@ const AddBloodResult = () => {
             return;
         }
         const message = error.response && error.response.data && error.response.data.message;
-        setResponseData({ success: false, message: message || 'Request failed.' });
+        setResponseData({ success: false, message: message || t('add.requestFailed') });
     };
 
     // Admin tum hastalari gorur; hasta sadece kendisi icin sonuc ekleyebilir.
@@ -34,7 +36,7 @@ const AddBloodResult = () => {
             return;
         }
         if (!user || user.roleId !== ROLE_ADMIN) {
-            setResponseData({ success: false, message: 'Only patients and admins can add blood results.' });
+            setResponseData({ success: false, message: t('add.onlyPatientAdmin') });
             return;
         }
         const fetchPatients = async () => {
@@ -55,23 +57,23 @@ const AddBloodResult = () => {
         const newErrors = {};
 
         if (!selectedPatientId) {
-            newErrors.patient = 'You should select an patient.';
+            newErrors.patient = t('add.selectPatientError');
         }
 
         if (bloodSugar < 0 || bloodSugar > 200) {
-            newErrors.bloodSugar = 'Blood sugar value must be between 0 and 200';
+            newErrors.bloodSugar = t('add.rangeError', { field: t('add.bloodSugar') });
         }
 
         if (bloodPressure < 0 || bloodPressure > 200) {
-            newErrors.bloodPressure = 'Blood pressure value must be between 0 and 200.';
+            newErrors.bloodPressure = t('add.rangeError', { field: t('add.bloodPressure') });
         }
 
         if (calcium < 0 || calcium > 200) {
-            newErrors.calcium = 'Calcium value must be between 0 and 200.';
+            newErrors.calcium = t('add.rangeError', { field: t('add.calcium') });
         }
 
         if (magnesium < 0 || magnesium > 200) {
-            newErrors.magnesium = 'Magnesium value must be between 0 and 200.';
+            newErrors.magnesium = t('add.rangeError', { field: t('add.magnesium') });
         }
 
         setErrors(newErrors);
@@ -85,7 +87,7 @@ const AddBloodResult = () => {
                     calcium: Number(calcium),
                     magnesium: Number(magnesium),
                 });
-                setResponseData(response.data);
+                setResponseData({ success: response.data.success, message: response.data.success ? t('add.saved') : response.data.message });
             } catch (error) {
                 handleRequestError(error);
             }
@@ -95,17 +97,17 @@ const AddBloodResult = () => {
 
     return (
         <div className="add-blood-result">
-            <h2>Add Blood Result</h2>
+            <h2>{t('add.title')}</h2>
             <div className="input-group">
                 <div className="input-label">
-                    <label >Patient </label>
+                    <label>{t('add.patient')}</label>
                 </div>
                 <select
                     className="input-group-listview"
                     value={selectedPatientId || ''}
                     onChange={(e) => setSelectedPatientId(e.target.value)}
                 >
-                    <option value="">Select Patient</option>
+                    <option value="">{t('add.selectPatient')}</option>
                     {patients.map(patient => (
                         <option key={patient.id} value={patient.id}>
                             {patient.name} {patient.lastname}
@@ -116,7 +118,7 @@ const AddBloodResult = () => {
             </div>
             <div className="input-group">
                 <div className="input-label">
-                    <label >Blood Sugar (0-200) </label>
+                    <label>{t('add.bloodSugar')} (0-200)</label>
                 </div>
                 <input
                     type="number"
@@ -129,7 +131,7 @@ const AddBloodResult = () => {
             </div>
             <div className="input-group">
                 <div className="input-label">
-                    <label >Blood Pressure (0-200) </label>
+                    <label>{t('add.bloodPressure')} (0-200)</label>
                 </div>
                 <input
                     type="number"
@@ -142,7 +144,7 @@ const AddBloodResult = () => {
             </div>
             <div className="input-group">
                 <div className="input-label">
-                    <label >Calcium (0-200) </label>
+                    <label>{t('add.calcium')} (0-200)</label>
                 </div>
                 <input
                     type="number"
@@ -155,7 +157,7 @@ const AddBloodResult = () => {
             </div>
             <div className="input-group">
                 <div className="input-label">
-                    <label >Magnesium (0-200) </label>
+                    <label>{t('add.magnesium')} (0-200)</label>
                 </div>
                 <input
                     type="number"
@@ -166,7 +168,7 @@ const AddBloodResult = () => {
                 />
                 {errors.magnesium && <span className="error">{errors.magnesium}</span>}
             </div>
-            <button onClick={handleSave}>Save</button>
+            <button onClick={handleSave}>{t('add.save')}</button>
             <label style={{ color: responseData && responseData.success === true ? 'green' : 'red' }}>
                 {responseData && <p>{responseData.message}</p>}
             </label>
