@@ -3,6 +3,14 @@ services:
   mysql-local:
     image: mysql:8.4
     container_name: bloodcheck-mysql-local
+    # Lokal diskte yer kaplamasin: binlog kapali (lokalde replikasyon/geri alma gerekmez)
+    command: --skip-log-bin
+    # Container loglari en fazla 3 x 10 MB
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
     environment:
       MYSQL_ROOT_PASSWORD: root_local
       MYSQL_DATABASE: bloodcheck

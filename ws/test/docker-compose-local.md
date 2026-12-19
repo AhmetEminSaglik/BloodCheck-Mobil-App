@@ -21,4 +21,5 @@ Ek env değişkeni gerekmez; değerler `application-local.properties` içinde. (
 
 - Admin: `AES` / `admin_local` (değiştirmek için `ADMIN_PASSWORD` env)
 - Demo: `doctor1`…`doctor5`, `patient1`…`patient20`, şifre `pass`
-- Sahte sensör ölçümleri açık: her hastanın sensör süresi (PatientTimer) dolunca yeni ölçüm üretilir. Kapatmak için `SENSOR_SIMULATOR_ENABLED=false`.
+- Sahte sensör ölçümleri lokalde kapalı (disk dolmasın diye). Açmak için `SENSOR_SIMULATOR_ENABLED=true` env'i ver; prod'da varsayılan açık.
+- MySQL binlog'u kapalı, container logları en fazla 3 x 10 MB.
