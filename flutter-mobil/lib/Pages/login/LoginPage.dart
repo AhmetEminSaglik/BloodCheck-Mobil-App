@@ -8,6 +8,7 @@ import 'package:bloodcheck/Pages/afterlogin/homepage/users/patient/HomePage.dart
 import 'package:bloodcheck/Product/CustomButton.dart';
 import 'package:bloodcheck/business/factory/UserFactory.dart';
 import 'package:bloodcheck/core/ResponsiveDesign.dart';
+import 'package:bloodcheck/core/contact/contact_developer.dart';
 import 'package:bloodcheck/httprequest/HttpRequestLogin.dart';
 import 'package:bloodcheck/httprequest/ResponseEntity.dart';
 import 'package:bloodcheck/model/firebase/FcmData.dart';
@@ -120,6 +121,8 @@ class _LoginPageState extends State<LoginPage> {
                 child: Column(
                   children: [
                     _LoginPageLogo(),
+                    const _DemoAppNote(),
+                    const SizedBox(height: 20),
                     _UsernameInputTextField(controller: tfUsername),
                     _PasswordInputTextField(
                       controller: tfPassword,
@@ -130,7 +133,13 @@ class _LoginPageState extends State<LoginPage> {
                       tfPassword: tfPassword,
                     ),
                     SizedBox(height: 25),
-                    _HelpButton()
+                    _HelpButton(),
+                    const SizedBox(height: 10),
+                    TextButton.icon(
+                      icon: const Icon(Icons.mail_outline),
+                      label: const Text('Contact the developer'),
+                      onPressed: () => showContactDialog(context),
+                    ),
                   ],
                 ),
               )
@@ -151,7 +160,34 @@ class _LoginPageLogo extends StatelessWidget {
       padding: EdgeInsets.only(bottom: ResponsiveDesign.getScreenHeight() / 50),
       child: SizedBox(
         width: ResponsiveDesign.getScreenWidth() / 4,
-        child: Image.asset("assets/blood_icon_logo.png"),
+        child: Image.asset(
+              "assets/blood_icon_logo.png",
+              // Resim yuklenemezse bos alan yerine yedek ikon gosterilir
+              errorBuilder: (context, error, stackTrace) => Icon(
+                Icons.bloodtype,
+                size: ResponsiveDesign.getScreenWidth() / 5,
+                color: ProductColor.pink,
+              ),
+            ),
+      ),
+    );
+  }
+}
+
+/// Acilista uygulamanin demo oldugunu belirten kisa not.
+class _DemoAppNote extends StatelessWidget {
+  const _DemoAppNote();
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(top: 8),
+      child: Text(
+        "Demo app: data is sample data and is reset regularly.",
+        textAlign: TextAlign.center,
+        style: TextStyle(
+            fontSize: ResponsiveDesign.getScreenWidth() / 30,
+            color: Colors.grey.shade700),
       ),
     );
   }
