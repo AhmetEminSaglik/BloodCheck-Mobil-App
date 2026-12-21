@@ -19,7 +19,7 @@ abstract class BaseLineChart extends StatelessWidget {
   String _extraMsg = "";
 
   BaseLineChart(
-      {required BaseLineChartPreData baseLineChartPreData,
+      {super.key, required BaseLineChartPreData baseLineChartPreData,
       required CheckBoxVisibleBloodResultContent
           checkBoxVisibleBloodResultContent,
       double aspectRadio = 1.40}) {

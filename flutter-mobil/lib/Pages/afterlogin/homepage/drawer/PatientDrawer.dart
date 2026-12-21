@@ -15,9 +15,9 @@ import 'package:logger/logger.dart';
 class PatientDrawer extends StatefulWidget {
   @override
   State<PatientDrawer> createState() => _PatientDrawerState();
-  late final int patientId;
+  final int patientId;
 
-  PatientDrawer({required this.patientId});
+  const PatientDrawer({super.key, required this.patientId});
 }
 
 class _PatientDrawerState extends State<PatientDrawer> {
@@ -36,16 +36,16 @@ class _PatientDrawerState extends State<PatientDrawer> {
     prepareAll();
   }
 
-  prepareAll() async {
+  Future<void> prepareAll() async {
     await retrievePatient();
-    await preparePageList();
+    preparePageList();
   }
 
-  retrievePatient() async {
+  Future<void> retrievePatient() async {
     patient = await HttpRequestPatient.findPatientById(widget.patientId);
   }
 
-  preparePageList() {
+  void preparePageList() {
     pageList = [
       HomePagePatient(
           patientId: SharedPrefUtils.getUserId(),

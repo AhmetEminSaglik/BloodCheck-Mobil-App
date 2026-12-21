@@ -12,7 +12,7 @@ class CustomButton extends StatelessWidget {
   double fontSize = ResponsiveDesign.getScreenHeight() / 45;
 
   CustomButton(
-      {required this.action,
+      {super.key, required this.action,
       required this.text,
       backgroundColor,
       fontSize,
@@ -31,7 +31,7 @@ class CustomButton extends StatelessWidget {
         onPressed: action,
         style: ButtonStyle(
           backgroundColor:
-              MaterialStateColor.resolveWith((states) => backgroundColor),
+              WidgetStateColor.resolveWith((states) => backgroundColor),
         ),
         child: Text(
           text,

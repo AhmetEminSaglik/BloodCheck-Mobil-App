@@ -7,10 +7,9 @@ class LineChartMonthly extends BaseLineChart {
   double rangeIndex = 180;
 
   LineChartMonthly(
-      {required super.baseLineChartPreData,
+      {super.key, required super.baseLineChartPreData,
       required super.checkBoxVisibleBloodResultContent,
-      double aspectRadio = 1.40})
-      : super(aspectRadio: aspectRadio);
+      super.aspectRadio});
 
   @override
   LineChartData getLineChartData() {

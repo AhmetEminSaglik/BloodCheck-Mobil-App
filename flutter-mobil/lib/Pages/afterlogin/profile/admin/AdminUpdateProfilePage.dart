@@ -18,7 +18,7 @@ import 'AdminProfile.dart';
 class AdminUpdateProfilePage extends StatefulWidget {
   late Admin admin;
 
-  AdminUpdateProfilePage({required this.admin});
+  AdminUpdateProfilePage({super.key, required this.admin});
 
   @override
   State<AdminUpdateProfilePage> createState() => _AdminUpdateProfilePageState();
@@ -125,7 +125,9 @@ class _UpdateProfileButton extends StatelessWidget {
   }
 
   void resetTextFields(List<TextEditingController> list) {
-    list.forEach((e) => e.text = "");
+    for (var e in list) {
+      e.text = "";
+    }
   }
 
   bool isAnyAreaFilled() {

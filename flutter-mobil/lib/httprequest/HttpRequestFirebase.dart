@@ -15,7 +15,7 @@ class HttpRequestFirebase {
 
   static void saveFcmToken(FcmToken fcmToken) async {
     Uri url = Uri.parse(_baseUrl);
-    log.i("URL : ${url}");
+    log.i("URL : $url");
     // log.i("REQUEST TOKEN :  : ${fcmToken.token}");
 
     Map<String, dynamic> requestData = {
@@ -30,7 +30,7 @@ class HttpRequestFirebase {
 
   static void deleteToken(FcmToken fcmToken) async {
     Uri url = Uri.parse(_baseUrl);
-    log.i("URL : ${url}");
+    log.i("URL : $url");
     // log.i("Delete REQUEST TOKEN :  : ${fcmToken.token}");
 
     Map<String, dynamic> requestData = {

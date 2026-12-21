@@ -16,7 +16,7 @@ import 'package:flutter/material.dart';
 
 
 class DoctorSignUpPage extends StatefulWidget {
-  const DoctorSignUpPage({Key? key}) : super(key: key);
+  const DoctorSignUpPage({super.key});
 
   @override
   State<DoctorSignUpPage> createState() => _DoctorSignUpPageState();
@@ -130,7 +130,9 @@ class _SignUpButton extends StatelessWidget {
   }
 
   void resetTextFields(List<TextEditingController> list) {
-    list.forEach((e) => e.text = "");
+    for (var e in list) {
+      e.text = "";
+    }
   }
 
   void _signUpProcess(BuildContext context) async {

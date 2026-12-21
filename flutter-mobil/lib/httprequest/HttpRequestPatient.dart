@@ -74,7 +74,7 @@ class HttpRequestPatient {
   }
 
   Future<ResponseEntity> update(Patient patient) async {
-    Uri url = Uri.parse("$_baseUrl");
+    Uri url = Uri.parse(_baseUrl);
     log.i("URL : $url");
     Map<String, dynamic> requestData = patient.toJson();
     var resp = await http.put(url,

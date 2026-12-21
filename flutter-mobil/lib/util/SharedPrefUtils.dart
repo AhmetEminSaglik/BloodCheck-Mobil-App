@@ -8,7 +8,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'FcmTokenUtils.dart';
 
 class SharedPrefUtils {
-  static var _sp = null;
+  static var _sp;
 
   // JWT token sifreli olarak secure storage'da tutulur, HTTP header'lari senkron okuyabilsin diye bellekte de saklanir.
   static const FlutterSecureStorage _secureStorage = FlutterSecureStorage();
@@ -47,7 +47,7 @@ class SharedPrefUtils {
     _sp.setString(EnumUserProp.LASTNAME.name, user.lastname);
     // _sp.setString(EnumUserProp.TOKEN.name, user.token);
 
-    if (user.token?.isNotEmpty ?? false) {
+    if (user.token.isNotEmpty) {
       updateToken(user.token);
     }
 
@@ -108,5 +108,5 @@ class SharedPrefUtils {
   //   updateToken("");
   // }
 
-  static get sp => _sp;
+  static dynamic get sp => _sp;
 }

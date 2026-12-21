@@ -5,25 +5,17 @@ class Doctor extends User {
   late String _graduate;
 
   Doctor(
-      {required int id,
-      required int roleId,
-      required String username,
-      String password = "",
-      String token = "",
-      String name = "",
-      String lastname = "",
+      {required super.id,
+      required super.roleId,
+      required super.username,
+      super.password = "",
+      super.token = "",
+      super.name = "",
+      super.lastname = "",
       String specialization = "",
-      String graduate = ""})
-      : super(
-            id: id,
-            roleId: roleId,
-            name: name,
-            lastname: lastname,
-            username: username,
-            password: password,
-            token: token) {
-    this._specialization = specialization;
-    this._graduate = graduate;
+      String graduate = ""}) {
+    _specialization = specialization;
+    _graduate = graduate;
   }
 
   factory Doctor.fromJson(Map<String, dynamic> json) {
@@ -60,12 +52,9 @@ class Doctor extends User {
     };
   }
 
+  @override
   String toString() {
-    return "Doctor{" +
-        "id=$id" +
-        ", roleId=$roleId" +
-        ", name=$name" +
-        ", lastname=$lastname" +
+    return "Doctor{" "id=$id" ", roleId=$roleId" ", name=$name" ", lastname=$lastname" +
         ", username=$username" +
         ", password=$password" +
         ", token=$token" +

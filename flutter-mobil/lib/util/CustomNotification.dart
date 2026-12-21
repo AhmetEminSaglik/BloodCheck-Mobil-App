@@ -5,7 +5,7 @@ import 'package:logger/logger.dart';
 class CustomNotificationUtil {
   static var log = Logger(printer: PrettyPrinter(colors: false));
 
-  static var _flp = FlutterLocalNotificationsPlugin();
+  static final _flp = FlutterLocalNotificationsPlugin();
 
   static Future<void> initialize() async {
     var androidSetup =

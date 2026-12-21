@@ -8,7 +8,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 class DetailLineChartPage extends StatefulWidget {
   late BaseLineChart baseLineChart;
 
-  DetailLineChartPage({required this.baseLineChart});
+  DetailLineChartPage({super.key, required this.baseLineChart});
 
   @override
   State<DetailLineChartPage> createState() => _DetailLineChartPageState();
@@ -28,7 +28,7 @@ class _DetailLineChartPageState extends State<DetailLineChartPage> {
               BlocBuilder<DetailLineChartCubit, BaseLineChart>(
                   builder: (builder, data) {
                 widget.baseLineChart = data;
-                return Container(
+                return SizedBox(
                     /*width: ResponsiveDesign.getScreenWidth() -
                       ResponsiveDesign.getScreenWidth() / 4,
                   height: ResponsiveDesign.getScreenHeight() -
@@ -45,7 +45,7 @@ class _DetailLineChartPageState extends State<DetailLineChartPage> {
     );
   }
 
-  goBackPage() {
+  void goBackPage() {
     Navigator.pop(context);
   }
 }

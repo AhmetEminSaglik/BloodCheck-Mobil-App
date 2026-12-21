@@ -6,10 +6,10 @@ class BloodListSubItemsFlSpot {
   DateTime now = DateTime.now();
 
   List<BloodResult> _bloodResultList = [];
-  List<FlSpot> _bloodSugarList = [];
-  List<FlSpot> _bloodPressureList = [];
-  List<FlSpot> _calciumList = [];
-  List<FlSpot> _magnesiumList = [];
+  final List<FlSpot> _bloodSugarList = [];
+  final List<FlSpot> _bloodPressureList = [];
+  final List<FlSpot> _calciumList = [];
+  final List<FlSpot> _magnesiumList = [];
 
   BloodListSubItemsFlSpot({required List<BloodResult> bloodResultList}) {
     _bloodResultList = bloodResultList;

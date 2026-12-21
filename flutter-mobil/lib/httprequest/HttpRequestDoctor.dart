@@ -42,7 +42,7 @@ class HttpRequestDoctor {
   }
 
   Future<http.Response> signUp(Doctor user) async {
-    Uri url = Uri.parse("$_baseUrl");
+    Uri url = Uri.parse(_baseUrl);
     // log.i("URL : $url");
     Map<String, dynamic> requestData = user.toJson();
     var resp = await http.post(url,
@@ -54,7 +54,7 @@ class HttpRequestDoctor {
   static Future<http.Response> savePatientTimer(
       PatientTimer patientTimer) async {
     Uri url = Uri.parse("${BaseHttpRequestConfig.baseUrl}/timers");
-    log.i("URL : ${url}");
+    log.i("URL : $url");
     Map<String, dynamic> requestData = {
       "hours": patientTimer.hours,
       "minutes": patientTimer.minutes,
@@ -88,7 +88,7 @@ class HttpRequestDoctor {
   }
 
   Future<ResponseEntity> update(Doctor doctor) async {
-    Uri url = Uri.parse("$_baseUrl");
+    Uri url = Uri.parse(_baseUrl);
     // log.i("URL : $url");
     Map<String, dynamic> requestData = doctor.toJson();
     var resp = await http.put(url,

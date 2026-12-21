@@ -8,6 +8,8 @@ import 'package:bloodcheck/util/ProductColor.dart';
 import 'package:flutter/material.dart';
 
 class ListviewBuilderDoctor extends StatefulWidget {
+  const ListviewBuilderDoctor({super.key});
+
   @override
   State<ListviewBuilderDoctor> createState() => _ListviewBuilderDoctorState();
 }
@@ -90,7 +92,7 @@ Widget getBodyDoctorListview(List<Doctor> doctorList) {
                 color: ListViewUtilItemColor.getBackgroundColor(index: index),
                 shape: const RoundedRectangleBorder(
                     borderRadius: BorderRadius.all(Radius.circular(15))),
-                child: Container(
+                child: SizedBox(
                   height: ResponsiveDesign.getScreenHeight() / 11,
                   child: SingleChildScrollView(
                     child: Padding(
@@ -105,7 +107,7 @@ Widget getBodyDoctorListview(List<Doctor> doctorList) {
                           ListViewItemText(
                               isBold: false,
                               text:
-                                  "${"${doctorList[index].name} ${doctorList[index].lastname}"}"),
+                                  "${doctorList[index].name} ${doctorList[index].lastname}"),
                         ],
                       ),
                     ),

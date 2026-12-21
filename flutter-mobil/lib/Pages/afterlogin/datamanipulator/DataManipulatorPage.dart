@@ -34,10 +34,10 @@ class _DataManipulatorState extends State<DataManipulatorPage> {
     );
   }
 
-  _getBtnResetAllData() {
+  Padding _getBtnResetAllData() {
     return Padding(
       padding: const EdgeInsets.all(15.0),
-      child: new CustomButton(
+      child: CustomButton(
           action: () async {
             if (_resetting) return;
             _resetting = true;
@@ -54,10 +54,10 @@ class _DataManipulatorState extends State<DataManipulatorPage> {
           text: tr("Reset All Data")),
     );
   }
-  _getBtnGoWebUrlAddData() {
+  Padding _getBtnGoWebUrlAddData() {
     return Padding(
       padding:const EdgeInsets.all(15.0),
-      child: new CustomButton(
+      child: CustomButton(
           action: _launchURL,
           text: tr("Go To Web Url")),
     );
@@ -71,10 +71,10 @@ class _DataManipulatorState extends State<DataManipulatorPage> {
     }
   }
 
-  _getBtnGoWebDeleteAccountPage() {
+  Padding _getBtnGoWebDeleteAccountPage() {
     return Padding(
       padding:const EdgeInsets.all(15.0),
-      child: new CustomButton(
+      child: CustomButton(
           action: _launchDeleteAccountPage,
           text: tr("Go To Delete Account Page")),
     );

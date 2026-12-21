@@ -36,7 +36,7 @@ abstract class BaseLineChartPreData {
 
   void setBloodListSubItemsFlSpotValue() {
     List<int> yIndexValue = [];
-    bloodListSubItemsFlSpot.bloodResultList.forEach((tmp) {
+    for (var tmp in bloodListSubItemsFlSpot.bloodResultList) {
       bloodListSubItemsFlSpot.bloodSugarList
           .add(getFlSpotOfItem(tmp.bloodSugar, tmp.createdAt));
       bloodListSubItemsFlSpot.bloodPressureList
@@ -50,12 +50,12 @@ abstract class BaseLineChartPreData {
       yIndexValue.add(tmp.bloodPresure);
       yIndexValue.add(tmp.calcium);
       yIndexValue.add(tmp.magnesium);
-    });
+    }
     _minY = yIndexValue.reduce(min);
     _maxY = yIndexValue.reduce(max);
     _lineChartMaxY = _maxY + 10;
     _lineChartMinY = _minY - 25;
-    bloodListSubItemsFlSpot.bloodSugarList.forEach((element) {});
+    for (var element in bloodListSubItemsFlSpot.bloodSugarList) {}
   }
 
   void createBottomSideTitles();

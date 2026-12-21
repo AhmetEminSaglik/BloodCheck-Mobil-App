@@ -30,11 +30,11 @@ class FcmTokenUtils {
 
   static int? _viewPatientIdPage;
 
-  static updatePatientId(int patientId) {
+  static void updatePatientId(int patientId) {
     _viewPatientIdPage = patientId;
   }
 
-  static listenFcm(BuildContext context) {
+  static void listenFcm(BuildContext context) {
     try {
       // log.i("NOTIFICAITON ALINDI");
       FirebaseMessaging.onMessage.listen((RemoteMessage message) {
@@ -102,7 +102,7 @@ class FcmTokenUtils {
     return data;*/
   }
 
-  static listenBackground() {
+  static void listenBackground() {
     FirebaseMessaging.onBackgroundMessage((message) {
       return _backgroundHandler(message);
     });

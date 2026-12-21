@@ -10,7 +10,7 @@ import 'TimerHours.dart';
 import 'TimerMinute.dart';
 
 class PatientTimerWidget extends StatefulWidget {
-  PatientTimerWidget({Key? key}) : super(key: key);
+  PatientTimerWidget({super.key});
 
   @override
   State<PatientTimerWidget> createState() => _PatientTimerWidgetState();
@@ -49,7 +49,7 @@ class _PatientTimerWidgetState extends State<PatientTimerWidget> {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Center(
-              child: Container(
+              child: SizedBox(
                 width: ResponsiveDesign.getScreenWidth() / 5,
                 // color: Colors.redAccent,
                 child: ListWheelScrollView.useDelegate(
@@ -73,7 +73,7 @@ class _PatientTimerWidgetState extends State<PatientTimerWidget> {
               ),
             ),
             Center(
-              child: Container(
+              child: SizedBox(
                 width: ResponsiveDesign.getScreenWidth() / 5,
                 // color: Colors.blueAccent,
                 child: ListWheelScrollView.useDelegate(

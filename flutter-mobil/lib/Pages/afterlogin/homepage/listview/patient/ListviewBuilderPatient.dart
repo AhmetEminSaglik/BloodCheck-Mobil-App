@@ -107,7 +107,7 @@ Widget getBodyForPatientListView(List<Patient> patientList) {
                           topLeft: Radius.circular(15),
                           bottomRight: Radius.circular(15)),*/
                     ),
-                child: Container(
+                child: SizedBox(
                   height: ResponsiveDesign.getScreenHeight() / 11,
                   child: SingleChildScrollView(
                     child: Padding(
@@ -122,7 +122,7 @@ Widget getBodyForPatientListView(List<Patient> patientList) {
                           ListViewItemText(
                               isBold: false,
                               text:
-                                  "${"${patientList[index].name} ${patientList[index].lastname}"}"),
+                                  "${patientList[index].name} ${patientList[index].lastname}"),
                           const Spacer(),
                           SizedBox(
                               width: ResponsiveDesign.getScreenWidth() / 3.5,

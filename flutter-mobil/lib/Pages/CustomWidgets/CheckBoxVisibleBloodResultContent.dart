@@ -2,7 +2,7 @@ import 'package:bloodcheck/model/bloodresult/CheckboxBloodResultSubItem.dart';
 import 'package:bloodcheck/model/enums/bloodresult/EnumBloodResultContent.dart';
 
 class CheckBoxVisibleBloodResultContent {
-  Map<String, CheckboxBloodResultSubItem> subItemMap = Map();
+  Map<String, CheckboxBloodResultSubItem> subItemMap = {};
 
   CheckBoxVisibleBloodResultContent() {
     subItemMap.putIfAbsent(
@@ -28,7 +28,7 @@ class CheckBoxVisibleBloodResultContent {
   String toString() {
     String text = "\n";
     subItemMap.forEach((key, value) {
-      text += "${key} ${value.showContent} \n";
+      text += "$key ${value.showContent} \n";
     });
     return 'CheckBoxVisibleBloodResultContent{subItemMap: $text}';
   }

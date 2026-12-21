@@ -2,7 +2,7 @@ import 'package:bloodcheck/Pages/afterlogin/homepage/listview/doctor/ListviewBui
 import 'package:flutter/material.dart';
 
 class HomePageDoctorList extends StatelessWidget {
-  const HomePageDoctorList({Key? key}) : super(key: key);
+  const HomePageDoctorList({super.key});
 
   @override
   Widget build(BuildContext context) {

@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 class HomePageAdmin extends StatefulWidget {
-  const HomePageAdmin({Key? key}) : super(key: key);
+  const HomePageAdmin({super.key});
 
   @override
   State<HomePageAdmin> createState() => _HomePageAdminState();

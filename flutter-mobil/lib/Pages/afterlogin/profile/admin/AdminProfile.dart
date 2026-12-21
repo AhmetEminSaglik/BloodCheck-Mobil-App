@@ -14,7 +14,7 @@ import 'AdminUpdateProfilePage.dart';
 class AdminProfile extends StatefulWidget {
   int adminId;
 
-  AdminProfile({required this.adminId});
+  AdminProfile({super.key, required this.adminId});
 
   @override
   State<AdminProfile> createState() => _AdminProfileState();
@@ -26,7 +26,7 @@ class _AdminProfileState extends State<AdminProfile> {
   final String unknowData = tr("Unknown Data");
   final double spaceHeight = ResponsiveDesign.getScreenHeight() / 40;
 
-  renderPage() {
+  BlocBuilder<ProfilUpdatedCubit, bool> renderPage() {
     return BlocBuilder<ProfilUpdatedCubit, bool>(
       builder: (builder, isUpdated) {
         if (isUpdated) {
@@ -93,7 +93,7 @@ class _AdminProfileState extends State<AdminProfile> {
     );
   }
 
-  retrieveData() async {
+  Future<void> retrieveData() async {
     if (isLoading) {
       admin = await HttpRequestAdmin.findById(widget.adminId);
       setState(() {
@@ -108,8 +108,8 @@ class CustomTextWithSizeBox extends StatelessWidget {
   final String text2;
   final double space;
 
-  CustomTextWithSizeBox(
-      {required this.text1, required this.text2, required this.space});
+  const CustomTextWithSizeBox(
+      {super.key, required this.text1, required this.text2, required this.space});
 
   @override
   Widget build(BuildContext context) {

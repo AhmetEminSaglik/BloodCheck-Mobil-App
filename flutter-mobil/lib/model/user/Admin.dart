@@ -57,12 +57,9 @@ class Admin extends User {
     };
   }
 
+  @override
   String toString() {
-    return "Admin{" +
-        "id=$id" +
-        ", roleId=$roleId" +
-        ", name='$name'" +
-        ", lastname='$lastname'" +
+    return "Admin{" "id=$id" ", roleId=$roleId" ", name='$name'" ", lastname='$lastname'" +
         ", username='$username'" +
         ", password='$password'" +
         ", token='$token'" +

@@ -6,10 +6,9 @@ class LineChart6Monthly extends BaseLineChart {
   double rangeIndex = 180;
 
   LineChart6Monthly(
-      {required super.baseLineChartPreData,
+      {super.key, required super.baseLineChartPreData,
       required super.checkBoxVisibleBloodResultContent,
-      double aspectRadio = 1.40})
-      : super(aspectRadio: aspectRadio) {
+      super.aspectRadio}) {
     extraMsg = tr("Not Implemented Yet");
   }
 

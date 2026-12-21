@@ -15,7 +15,7 @@ import 'DoctorUpdateProfilePage.dart';
 class DoctorProfile extends StatefulWidget {
   int doctorId;
 
-  DoctorProfile({required this.doctorId});
+  DoctorProfile({super.key, required this.doctorId});
 
   @override
   State<DoctorProfile> createState() => _DoctorProfileState();
@@ -27,7 +27,7 @@ class _DoctorProfileState extends State<DoctorProfile> {
   final String unknowData = tr("Unknown Data");
   final double spaceHeight = ResponsiveDesign.getScreenHeight() / 40;
 
-  renderPage() {
+  BlocBuilder<ProfilUpdatedCubit, bool> renderPage() {
     return BlocBuilder<ProfilUpdatedCubit, bool>(
       builder: (builder, isUpdated) {
         if (isUpdated) {
@@ -137,7 +137,7 @@ class _DoctorProfileState extends State<DoctorProfile> {
     return Container();
   }
 
-  retrieveData() async {
+  Future<void> retrieveData() async {
     if (isLoading) {
       doctor = await HttpRequestDoctor.findById(widget.doctorId);
       setState(() {
@@ -152,7 +152,7 @@ class CustomTextWithSizeBox extends StatelessWidget {
   String text2 = "";
   final double space;
 
-  CustomTextWithSizeBox({text1, text2, required this.space}) {
+  CustomTextWithSizeBox({super.key, text1, text2, required this.space}) {
     text1 != null ? this.text1 = text1 : null;
     text2 != null ? this.text2 = text2 : null;
   }

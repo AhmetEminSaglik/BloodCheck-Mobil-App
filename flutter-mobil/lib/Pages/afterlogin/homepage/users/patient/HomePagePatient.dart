@@ -228,7 +228,7 @@ class _HomePagePatientState extends State<HomePagePatient> {
                                 right: ResponsiveDesign.getScreenHeight() / 50),
                             child: CustomText(
                               text1: tr("Activated QR"),
-                              text2: "$QRCodeData",
+                              text2: QRCodeData,
                               fontSize: ResponsiveDesign.getScreenWidth() / 22,
                             ),
                           )
@@ -567,7 +567,7 @@ class _CustomButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return SizedBox(
       width: ResponsiveDesign.getScreenWidth() -
           ResponsiveDesign.getScreenWidth() / 3,
       child: ElevatedButton(
@@ -609,7 +609,7 @@ class SensorNextMeasurementText extends StatelessWidget {
         right: ResponsiveDesign.getScreenWidth() / 10,
         // top: ResponsiveDesign.getScreenHeight() / 50,
       ),
-      child: Container(
+      child: SizedBox(
         width: ResponsiveDesign.getScreenWidth(),
         height: ResponsiveDesign.getScreenHeight() / 25,
         // color: ProductColor.white,
@@ -649,7 +649,7 @@ class SensorTimerText extends StatelessWidget {
         left: ResponsiveDesign.getScreenWidth() / 10,
         right: ResponsiveDesign.getScreenWidth() / 10,
       ),
-      child: Container(
+      child: SizedBox(
         width: ResponsiveDesign.getScreenWidth(),
         height: ResponsiveDesign.getScreenHeight() / 25,
         child: Center(
@@ -665,7 +665,7 @@ class SensorTimerText extends StatelessWidget {
 class _InfoTextDesign extends StatelessWidget {
   final String text;
 
-  _InfoTextDesign({required this.text});
+  const _InfoTextDesign({required this.text});
 
   @override
   Widget build(BuildContext context) {

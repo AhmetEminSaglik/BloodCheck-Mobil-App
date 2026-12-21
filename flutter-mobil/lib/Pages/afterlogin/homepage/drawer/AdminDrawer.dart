@@ -13,6 +13,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class AdminDrawer extends StatefulWidget {
+  const AdminDrawer({super.key});
+
   @override
   State<AdminDrawer> createState() => _AdminDrawerState();
 }

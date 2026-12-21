@@ -22,7 +22,7 @@ import 'package:bloodcheck/model/user/User.dart';
 class PatientSignUpPage extends StatefulWidget {
   static var log = Logger(printer: PrettyPrinter(colors: false));
 
-  const PatientSignUpPage({Key? key}) : super(key: key);
+  const PatientSignUpPage({super.key});
 
   @override
   State<PatientSignUpPage> createState() => _PatientSignUpPageState();
@@ -143,7 +143,7 @@ class _DoctorDropdownMenuButtonState extends State<_DoctorDropdownMenuButton> {
       setState(() {
         widget.doctorList = resp;
         int index = 0;
-        resp.forEach((element) {
+        for (var element in resp) {
           index++;
           widget.items.add(
             DoctorPicklistItem(
@@ -151,7 +151,7 @@ class _DoctorDropdownMenuButtonState extends State<_DoctorDropdownMenuButton> {
                 id: element.id,
                 name: "${element.name} ${element.lastname}"),
           );
-        });
+        }
       });
     }
   }
@@ -179,7 +179,7 @@ class _DoctorDropdownMenuButtonState extends State<_DoctorDropdownMenuButton> {
                   // style: ButtonStyle(backgroundColor: Colors.red),
                   decoration: InputDecoration(enabledBorder: InputBorder.none),
                   iconSize: ResponsiveDesign.getScreenWidth() / 15,
-                  value: widget.selectedDoctorId,
+                  initialValue: widget.selectedDoctorId,
                   items: widget.items
                       .map((e) => DropdownMenuItem(
                             value: e.index,
@@ -282,7 +282,7 @@ class _DiabeticTypeDropdownMenuButtonState
                 child: DropdownButtonFormField<int>(
                   decoration: InputDecoration(enabledBorder: InputBorder.none),
                   iconSize: ResponsiveDesign.getScreenWidth() / 15,
-                  value: widget.selectedDiabeticTypeValue,
+                  initialValue: widget.selectedDiabeticTypeValue,
                   items: items.map(buildMenuItem).toList(),
                   onChanged: (value) {
                     setState(() {
@@ -369,7 +369,9 @@ class _SignUpButton extends StatelessWidget {
       List<TextEditingController> list,
       _DoctorDropdownMenuButton doctorDropDown,
       _DiabeticTypeDropdownMenuButton diabeticDropDown) {
-    list.forEach((e) => e.text = "");
+    for (var e in list) {
+      e.text = "";
+    }
     page.resetPicklist();
   }
 

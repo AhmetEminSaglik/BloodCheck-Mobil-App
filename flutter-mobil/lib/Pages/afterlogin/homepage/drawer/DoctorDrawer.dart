@@ -11,6 +11,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:logger/logger.dart';
 
 class DoctorDrawer extends StatefulWidget {
+  const DoctorDrawer({super.key});
+
   @override
   State<DoctorDrawer> createState() => _DoctorDrawerState();
 }

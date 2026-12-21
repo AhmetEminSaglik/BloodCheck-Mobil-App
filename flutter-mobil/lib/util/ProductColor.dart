@@ -20,39 +20,39 @@ class ProductColor {
   static const _fLSpotColorCalcium = Color(0xFF0C806E);
   static const _grey = Color(0xFF636363);
 
-  static get darkBlue => _darkBlue;
+  static Color get darkBlue => _darkBlue;
 
-  static get black => _black;
+  static Color get black => _black;
 
-  static get white => _white;
+  static Color get white => _white;
 
-  static get green => _green;
+  static MaterialColor get green => _green;
 
-  static get darkWhite => _darkWhite;
+  static Color get darkWhite => _darkWhite;
 
-  static get redAccent => _redAccent;
+  static MaterialAccentColor get redAccent => _redAccent;
 
-  static get pink => _pink;
+  static MaterialColor get pink => _pink;
 
-  static get grey => _grey;
+  static Color get grey => _grey;
 
-  static get bodyBackground => _bodyBackground;
+  static MaterialColor get bodyBackground => _bodyBackground;
 
-  static get bodyBackgroundDark => _bodyBackgroundDark;
+  static Color get bodyBackgroundDark => _bodyBackgroundDark;
 
-  static get fLSpotColorCalcium => _fLSpotColorCalcium;
+  static Color get fLSpotColorCalcium => _fLSpotColorCalcium;
 
-  static get fLSpotColorMagnesium => _fLSpotColorMagnesium;
+  static Color get fLSpotColorMagnesium => _fLSpotColorMagnesium;
 
-  static get fLSpotColorBloodPressure => _fLSpotColorBloodPressure;
+  static Color get fLSpotColorBloodPressure => _fLSpotColorBloodPressure;
 
-  static get fLSpotColorBloodSugar => _fLSpotColorBloodSugar;
+  static Color get fLSpotColorBloodSugar => _fLSpotColorBloodSugar;
 
-  static get appBarBackgroundColor => _appBarBackgroundColor;
+  static MaterialColor get appBarBackgroundColor => _appBarBackgroundColor;
 
-  static get appBarForegroundColor => _appBarForegroundColor;
+  static Color get appBarForegroundColor => _appBarForegroundColor;
 
-  static get alertBoxBackgroundColor => _alertBoxBackgroundColor;
+  static MaterialColor get alertBoxBackgroundColor => _alertBoxBackgroundColor;
 
-  static get bodyBackgroundLight => _bodyBackgroundLight;
+  static Color get bodyBackgroundLight => _bodyBackgroundLight;
 }

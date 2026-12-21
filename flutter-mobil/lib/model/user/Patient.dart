@@ -5,23 +5,15 @@ class Patient extends User {
   late int _doctorId;
 
   Patient(
-      {required int id,
-      required int roleId,
-      required String name,
-      required String lastname,
-      required String username,
-      String password = "",
-      String token = "",
+      {required super.id,
+      required super.roleId,
+      required super.name,
+      required super.lastname,
+      required super.username,
+      super.password = "",
+      super.token = "",
       required int diabeticTypeId,
-      required int doctorId})
-      : super(
-            id: id,
-            roleId: roleId,
-            name: name,
-            lastname: lastname,
-            username: username,
-            password: password,
-            token: token) {
+      required int doctorId}) {
     _diabeticTypeId = diabeticTypeId;
     _doctorId = doctorId;
   }
@@ -59,12 +51,9 @@ class Patient extends User {
     };
   }
 
+  @override
   String toString() {
-    return "Patient{" +
-        "id=$id" +
-        ", roleId=$roleId" +
-        ", name='$name'" +
-        ", lastname='$lastname'" +
+    return "Patient{" "id=$id" ", roleId=$roleId" ", name='$name'" ", lastname='$lastname'" +
         ", username='$username'" +
         ", password='$password'" +
         ", token='$token'" +

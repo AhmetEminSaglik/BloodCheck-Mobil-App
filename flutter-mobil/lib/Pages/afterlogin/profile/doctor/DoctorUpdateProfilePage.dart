@@ -17,7 +17,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 class DoctorUpdateProfilePage extends StatefulWidget {
   late Doctor doctor;
 
-  DoctorUpdateProfilePage({required this.doctor});
+  DoctorUpdateProfilePage({super.key, required this.doctor});
 
   @override
   State<DoctorUpdateProfilePage> createState() =>
@@ -149,7 +149,9 @@ class _UpdateProfileButton extends StatelessWidget {
   }
 
   void resetTextFields(List<TextEditingController> list) {
-    list.forEach((e) => e.text = "");
+    for (var e in list) {
+      e.text = "";
+    }
   }
 
   bool isAnyAreaFilled() {

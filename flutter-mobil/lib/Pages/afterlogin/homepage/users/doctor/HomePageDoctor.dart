@@ -6,7 +6,7 @@ import 'package:flutter/material.dart';
 class HomePageDoctor extends StatefulWidget {
   final int doctorId;
 
-  const HomePageDoctor({Key? key, required this.doctorId}) : super(key: key);
+  const HomePageDoctor({super.key, required this.doctorId});
 
   @override
   State<HomePageDoctor> createState() => _HomePageDoctorState();

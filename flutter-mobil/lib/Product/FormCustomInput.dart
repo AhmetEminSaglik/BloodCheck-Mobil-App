@@ -71,6 +71,7 @@ class _InputTextFormField extends StatelessWidget {
         if (data.length > _TextFieldInputLength.max) {
           return tr("Please enter {0} or less character", [_TextFieldInputLength.max]);
         }
+        return null;
         // return null;
       },
       decoration: InputDecoration(
@@ -99,7 +100,7 @@ class _InputTextFormField extends StatelessWidget {
 class _InputTextFieldPadding extends StatelessWidget {
   final StatelessWidget widget;
 
-  const _InputTextFieldPadding({super.key, required this.widget});
+  const _InputTextFieldPadding({required this.widget});
 
   @override
   Widget build(BuildContext context) {

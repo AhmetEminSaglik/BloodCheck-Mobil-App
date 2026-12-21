@@ -5,7 +5,7 @@ import 'package:mobile_scanner/mobile_scanner.dart';
 var log = Logger(printer: PrettyPrinter(colors: false));
 
 class QRCodeScanner extends StatefulWidget {
-  const QRCodeScanner({Key? key}) : super(key: key);
+  const QRCodeScanner({super.key});
 
   @override
   State<QRCodeScanner> createState() => _QRCodeScannerState();

@@ -33,7 +33,7 @@ var log = Logger(printer: PrettyPrinter(colors: false));
 class LoginPage extends StatefulWidget {
   final String title;
 
-  LoginPage({super.key, required this.title});
+  const LoginPage({super.key, required this.title});
 
   @override
   State<LoginPage> createState() => _LoginPageState();
@@ -82,7 +82,7 @@ class _LoginPageState extends State<LoginPage> {
       if (fcmData.showNotification) {
         String title = message.notification?.title ?? "";
         String body = message.notification?.body ?? "";
-        if (!title.isEmpty) {
+        if (title.isNotEmpty) {
           CustomNotificationUtil.showNotification(
               message.notification?.title ?? "Notification TITLE is NULL",
               message.notification?.body ?? "Notification BODY is NULL");
@@ -160,7 +160,7 @@ class _LoginPageState extends State<LoginPage> {
 }
 
 class _LoginPageLogo extends StatelessWidget {
-  const _LoginPageLogo({Key? key}) : super(key: key);
+  const _LoginPageLogo();
 
   @override
   Widget build(BuildContext context) {
@@ -204,7 +204,7 @@ class _DemoAppNote extends StatelessWidget {
 class _InputTextFieldPadding extends StatelessWidget {
   final StatelessWidget widget;
 
-  const _InputTextFieldPadding({super.key, required this.widget});
+  const _InputTextFieldPadding({required this.widget});
 
   @override
   Widget build(BuildContext context) {
@@ -221,7 +221,7 @@ class _InputTextFieldPadding extends StatelessWidget {
 class _UsernameInputTextField extends StatelessWidget {
   final TextEditingController controller;
 
-  _UsernameInputTextField({required this.controller});
+  const _UsernameInputTextField({required this.controller});
 
   @override
   Widget build(BuildContext context) {
@@ -238,7 +238,7 @@ class _UsernameInputTextField extends StatelessWidget {
 class _PasswordInputTextField extends StatelessWidget {
   final TextEditingController controller;
 
-  _PasswordInputTextField(
+  const _PasswordInputTextField(
       {required this.controller}); //({Key? key}) : super(key: key);
 
   @override
@@ -278,6 +278,7 @@ class _InputTextFormField extends StatelessWidget {
         if (data.length > _TextFieldInputLength.max) {
           return tr("Please enter {0} or less character", [_TextFieldInputLength.max]);
         }
+        return null;
       },
       decoration: InputDecoration(
           labelText: hint,
