@@ -10,7 +10,6 @@ import com.ahmeteminsaglik.ws.business.abstracts.user.UserService;
 import com.ahmeteminsaglik.ws.model.LoginCredentials;
 import com.ahmeteminsaglik.ws.model.enums.EnumAuthority;
 import com.ahmeteminsaglik.ws.model.firebase.FcmToken;
-import com.ahmeteminsaglik.ws.model.users.Patient;
 import com.ahmeteminsaglik.ws.model.users.User;
 import com.ahmeteminsaglik.ws.utility.exception.ApiRequestException;
 import com.ahmeteminsaglik.ws.utility.exception.response.TooManyLoginAttemptsException;
@@ -62,10 +61,9 @@ public class AccountDeletionManager implements AccountDeletionService {
             bloodResultService.deleteAllByPatientId(userId);
             patientTimerService.deleteByPatientId(userId);
         } else if (user.getRoleId() == EnumAuthority.ROLE_DOCTOR.getId()) {
-            // Doktor silinince hastalari doktorsuz kalir (doctorId = 0)
-            for (Patient patient : patientService.findAllPatientByDoctorId(userId)) {
-                patient.setDoctorId(0);
-                userService.save(patient);
+            // Hastasi olan doktor silinirse hastalari doktorsuz kalir ve acilamaz; bu yuzden silinmez.
+            if (!patientService.findAllPatientByDoctorId(userId).isEmpty()) {
+                throw new ApiRequestException(HttpStatus.CONFLICT, "Doctor has patients and can not be deleted.");
             }
         }
         for (FcmToken token : fcmTokenService.findAllByUserId(userId)) {

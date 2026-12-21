@@ -27,6 +27,7 @@ const DeleteAccount = () => {
     const status = e.response && e.response.status;
     if (status === 429) return t('delete.tooMany');
     if (status === 403) return t('delete.adminNotAllowed');
+    if (status === 409) return t('delete.doctorHasPatients');
     if (status === 400) return t('delete.invalid');
     return t('delete.failed');
   };

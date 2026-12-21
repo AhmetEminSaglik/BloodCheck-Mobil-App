@@ -266,6 +266,16 @@ class SecurityIntegrationTest {
     }
 
     @Test
+    void doctorWithPatientsCanNotBeDeleted() throws Exception {
+        mockMvc.perform(post("/public/account/delete").contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"username\":\"doctor1\",\"password\":\"" + DEMO_PASSWORD + "\"}"))
+                .andExpect(status().isConflict());
+        mockMvc.perform(withToken(delete("/users"), doctor1Token).contentType(MediaType.APPLICATION_JSON).content("{\"username\":\"doctor1\"}"))
+                .andExpect(status().isConflict());
+        login("doctor1", DEMO_PASSWORD);
+    }
+
+    @Test
     void patientStatsAreLimitedByRole() throws Exception {
         mockMvc.perform(withToken(get("/patients/stats"), patient1Token))
                 .andExpect(status().isOk())

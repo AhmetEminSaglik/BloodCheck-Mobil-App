@@ -5,7 +5,7 @@ import com.ahmeteminsaglik.ws.model.users.User;
 
 /**
  * Hesap silme: kullanici ve ona ait veriler (olcumler, sensor zamanlayicisi, bildirim token'lari) birlikte silinir.
- * Admin hesabi silinemez.
+ * Admin hesabi ve hastasi olan doktor silinemez.
  */
 public interface AccountDeletionService {
 
