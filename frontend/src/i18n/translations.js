@@ -83,6 +83,8 @@ const translations = {
     'admin.resetStarted': 'Reset database process was started.',
     'admin.resetForbidden': 'Only admin can reset the database.',
     'admin.resetFailed': 'Database could not be reset.',
+    'admin.resetDone': 'Database was reset. Demo data is ready.',
+    'admin.resetBusy': 'A database reset is already running. Please wait until it finishes.',
 
     'delete.title': 'Delete Account',
     'delete.info': 'Deleting your BloodCheck account removes your profile, your measurements, your sensor timer and notification tokens.',
@@ -216,6 +218,8 @@ const translations = {
     'admin.resetStarted': 'Veritabanı sıfırlama işlemi başlatıldı.',
     'admin.resetForbidden': 'Veritabanını sadece admin sıfırlayabilir.',
     'admin.resetFailed': 'Veritabanı sıfırlanamadı.',
+    'admin.resetDone': 'Veritabanı sıfırlandı, demo verisi hazır.',
+    'admin.resetBusy': 'Zaten bir sıfırlama işlemi sürüyor. Lütfen bitmesini bekleyin.',
 
     'delete.title': 'Hesabı Sil',
     'delete.info': 'BloodCheck hesabınızı silmek profilinizi, ölçümlerinizi, sensör zamanlayıcınızı ve bildirim kayıtlarınızı siler.',

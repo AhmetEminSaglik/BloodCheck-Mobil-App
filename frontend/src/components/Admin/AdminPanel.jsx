@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import apiClient from '../../api/apiClient';
 import PatientTable from '../PatientTable/PatientTable';
@@ -19,6 +19,27 @@ const AdminPanel = () => {
 
   useEffect(loadSummary, []);
 
+  const pollTimer = useRef(null);
+  useEffect(() => () => clearTimeout(pollTimer.current), []);
+
+  // Sifirlama arka planda surer; bitene kadar buton kapali kalir ve durum 2 sn'de bir sorulur.
+  const waitUntilResetFinishes = () => {
+    pollTimer.current = setTimeout(async () => {
+      try {
+        const response = await apiClient.get('public/db-reset-status');
+        if (response.data.data.inProgress) {
+          waitUntilResetFinishes();
+          return;
+        }
+        setMessage({ ok: true, text: t('admin.resetDone') });
+        loadSummary();
+      } catch (e) {
+        setMessage({ ok: false, text: t('admin.resetFailed') });
+      }
+      setResetting(false);
+    }, 2000);
+  };
+
   const handleReset = async () => {
     if (!window.confirm(t('admin.resetConfirm'))) {
       return;
@@ -28,12 +49,13 @@ const AdminPanel = () => {
     try {
       await apiClient.post('db');
       setMessage({ ok: true, text: t('admin.resetStarted') });
-      // Sifirlama arka planda surer; birkac saniye sonra istatistikleri yenile
-      setTimeout(loadSummary, 5000);
+      waitUntilResetFinishes();
     } catch (e) {
       const status = e.response && e.response.status;
-      setMessage({ ok: false, text: status === 403 ? t('admin.resetForbidden') : t('admin.resetFailed') });
-    } finally {
+      let text = t('admin.resetFailed');
+      if (status === 403) text = t('admin.resetForbidden');
+      if (status === 409 || status === 503) text = t('admin.resetBusy');
+      setMessage({ ok: false, text });
       setResetting(false);
     }
   };
