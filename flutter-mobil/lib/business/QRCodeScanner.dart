@@ -58,7 +58,7 @@ class _QRCodeScannerState extends State<QRCodeScanner>
                 }
               }
             },
-            errorBuilder: (context, error, child) {
+            errorBuilder: (context, error) {
               return Center(
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
