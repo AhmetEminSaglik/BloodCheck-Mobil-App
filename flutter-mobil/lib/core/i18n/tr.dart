@@ -43,7 +43,6 @@ Future<void> setAppLanguage(String languageCode) async {
 }
 
 const Map<String, String> _turkish = {
-  'Language: English': 'Dil: Türkçe',
   // Login
   'Login': 'Giriş',
   'Username': 'Kullanıcı adı',
