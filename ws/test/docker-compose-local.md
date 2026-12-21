@@ -19,7 +19,7 @@ IntelliJ Run Configuration → **Active profiles**: `local`
 
 Ek env değişkeni gerekmez; değerler `application-local.properties` içinde. (Daha önce eklediğin `SPRING_DATASOURCE_URL` varsa sil.)
 
-- Admin: `AES` / `admin_local` (değiştirmek için `ADMIN_PASSWORD` env)
+- Admin: `AES` / `pass` (değiştirmek için `ADMIN_PASSWORD` env)
 - Demo: `doctor1`…`doctor5`, `patient1`…`patient20`, şifre `pass`
 - Sahte sensör ölçümleri lokalde kapalı (disk dolmasın diye). Açmak için `SENSOR_SIMULATOR_ENABLED=true` env'i ver; prod'da varsayılan açık.
 - MySQL binlog'u kapalı, container logları en fazla 3 x 10 MB.
