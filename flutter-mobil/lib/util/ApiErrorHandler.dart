@@ -15,6 +15,7 @@ class ApiErrorHandler {
   static String get forbiddenMessage => tr("You are not allowed to do this.");
   static String get tooManyRequestsMessage => tr("Too many requests. Please try again later.");
   static String get serverErrorMessage => tr("Server error. Please try again later.");
+  static String get databaseResettingMessage => tr("Database is being reset. Please try again in a moment.");
 
   static void check(http.Response resp) {
     final int code = resp.statusCode;
@@ -33,6 +34,7 @@ class ApiErrorHandler {
     if (code == 401) return sessionExpiredMessage;
     if (code == 403) return forbiddenMessage;
     if (code == 429) return tooManyRequestsMessage;
+    if (code == 503) return databaseResettingMessage;
     if (code >= 500) return serverErrorMessage;
     return null;
   }

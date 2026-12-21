@@ -70,6 +70,7 @@ const Map<String, String> _turkish = {
   'You are not allowed to do this.': 'Bu işlem için yetkiniz yok.',
   'Too many requests. Please try again later.': 'Çok fazla istek. Lütfen daha sonra tekrar deneyin.',
   'Server error. Please try again later.': 'Sunucu hatası. Lütfen daha sonra tekrar deneyin.',
+  'Database is being reset. Please try again in a moment.': 'Veritabanı sıfırlanıyor. Lütfen biraz sonra tekrar deneyin.',
   // Roller ve menu
   'Admin': 'Admin',
   'Doctor': 'Doktor',

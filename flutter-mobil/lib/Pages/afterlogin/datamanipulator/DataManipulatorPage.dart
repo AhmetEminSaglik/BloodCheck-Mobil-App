@@ -3,6 +3,7 @@ import 'package:bloodcheck/Product/CustomButton.dart';
 import 'package:bloodcheck/httprequest/BaseHttpRequest.dart';
 import 'package:bloodcheck/httprequest/HttpRequestDataManipulator.dart';
 import 'package:bloodcheck/httprequest/ResponseEntity.dart';
+import 'package:bloodcheck/util/ApiErrorHandler.dart';
 import 'package:bloodcheck/util/CustomNotification.dart';
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -15,6 +16,9 @@ class DataManipulatorPage extends StatefulWidget {
 }
 
 class _DataManipulatorState extends State<DataManipulatorPage> {
+  /// Istek surerken butona tekrar basilirsa yeni istek gonderilmez.
+  bool _resetting = false;
+
   @override
   Widget build(BuildContext context) {
     return Padding(
@@ -35,9 +39,17 @@ class _DataManipulatorState extends State<DataManipulatorPage> {
       padding: const EdgeInsets.all(15.0),
       child: new CustomButton(
           action: () async {
-            ResponseEntity response = await HttpRequestDataManipulator.resetAllData();
-            CustomNotificationUtil.showNotification(
-                tr("Reset All Data : {0}", [response.success]), response.message);
+            if (_resetting) return;
+            _resetting = true;
+            try {
+              ResponseEntity response = await HttpRequestDataManipulator.resetAllData();
+              CustomNotificationUtil.showNotification(
+                  tr("Reset All Data : {0}", [response.success]), response.message);
+            } on ApiException {
+              // Mesaj ApiErrorHandler tarafindan zaten gosterildi.
+            } finally {
+              _resetting = false;
+            }
           },
           text: tr("Reset All Data")),
     );
