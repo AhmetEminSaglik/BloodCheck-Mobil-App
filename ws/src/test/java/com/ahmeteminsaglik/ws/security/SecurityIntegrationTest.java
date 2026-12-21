@@ -41,6 +41,8 @@ class SecurityIntegrationTest {
     // Sadece Firebase'e giden gonderim taklit edilir; mesaj olusturma gercek kodla calisir.
     @MockBean
     private FcmNotificationManager fcmNotificationManager;
+    @Autowired
+    private com.ahmeteminsaglik.ws.business.concretes.database.DatabaseResetState resetState;
 
     private String adminToken;
     private String doctor1Token;
@@ -283,6 +285,21 @@ class SecurityIntegrationTest {
     }
 
     // ---------- yardimcilar ----------
+
+    @Test
+    void requestsAreRejectedImmediatelyWhileDatabaseResets() throws Exception {
+        resetState.tryStart();
+        try {
+            mockMvc.perform(loginRequest("doctor1", DEMO_PASSWORD)).andExpect(status().isServiceUnavailable());
+            mockMvc.perform(withToken(post("/db"), adminToken)).andExpect(status().isServiceUnavailable());
+            mockMvc.perform(get("/public/db-reset-status"))
+                    .andExpect(status().isOk())
+                    .andExpect(jsonPath("$.data.inProgress").value(true));
+        } finally {
+            resetState.finish();
+        }
+        mockMvc.perform(get("/public/db-reset-status")).andExpect(jsonPath("$.data.inProgress").value(false));
+    }
 
     private JsonNode login(String username, String password) throws Exception {
         String body = mockMvc.perform(loginRequest(username, password))

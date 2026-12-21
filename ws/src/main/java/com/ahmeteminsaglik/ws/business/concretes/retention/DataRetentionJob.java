@@ -1,5 +1,6 @@
 package com.ahmeteminsaglik.ws.business.concretes.retention;
 
+import com.ahmeteminsaglik.ws.business.concretes.database.DatabaseResetState;
 import com.ahmeteminsaglik.ws.business.abstracts.bloodresult.BloodResultService;
 import com.ahmeteminsaglik.ws.utility.CustomUTCTime;
 import org.slf4j.Logger;
@@ -22,15 +23,22 @@ public class DataRetentionJob {
 
     private final BloodResultService bloodResultService;
     private final int retentionMonths;
+    private final DatabaseResetState resetState;
 
     public DataRetentionJob(BloodResultService bloodResultService,
-                            @Value("${app.data-retention.months:3}") int retentionMonths) {
+                            @Value("${app.data-retention.months:3}") int retentionMonths,
+                            DatabaseResetState resetState) {
         this.bloodResultService = bloodResultService;
+        this.resetState = resetState;
         this.retentionMonths = retentionMonths;
     }
 
     @Scheduled(cron = "${app.data-retention.cron:0 0 0 * * *}", zone = "${app.data-retention.zone:Europe/Istanbul}")
     public void deleteOldMeasurements() {
+        if (resetState.isInProgress()) {
+            log.info("Data retention skipped: database reset is in progress.");
+            return;
+        }
         LocalDateTime threshold = threshold();
         int deleted = bloodResultService.deleteAllCreatedBefore(threshold);
         log.info("Data retention: {} measurement(s) older than {} (UTC) deleted.", deleted, threshold);

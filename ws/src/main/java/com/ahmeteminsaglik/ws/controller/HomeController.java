@@ -25,6 +25,7 @@ public class HomeController {
         endpoints.put(baseUrl + "/login", List.of("Anyone(Post Request)"));
         endpoints.put(baseUrl + "/public/summary", List.of("Anyone"));
         endpoints.put(baseUrl + "/public/account/delete", List.of("Anyone(Post Request, username + password)"));
+        endpoints.put(baseUrl + "/public/db-reset-status", List.of("Anyone"));
         endpoints.put(baseUrl + "/db", List.of("Admin (resets demo data)"));
 
         endpoints.put(baseUrl + "/patients", List.of("Admin"));

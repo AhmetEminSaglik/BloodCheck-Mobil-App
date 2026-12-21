@@ -71,7 +71,7 @@ public class SecurityConfig {
                         .requestMatchers("/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs/**").permitAll()
                         .requestMatchers(HttpMethod.POST, "/login").permitAll()
                         // Web ana sayfasi ozeti ve giris yapmadan hesap silme
-                        .requestMatchers(HttpMethod.GET, "/public/summary").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/public/summary", "/public/db-reset-status").permitAll()
                         .requestMatchers(HttpMethod.POST, "/public/account/delete").permitAll()
                         .requestMatchers("/db", "/db/**").hasRole(admin)
                         // Tum listeyi donen endpoint'ler sadece admin'e acik

@@ -1,5 +1,6 @@
 package com.ahmeteminsaglik.ws.controller.publicapi;
 
+import com.ahmeteminsaglik.ws.business.concretes.database.DatabaseResetState;
 import com.ahmeteminsaglik.ws.business.abstracts.account.AccountDeletionService;
 import com.ahmeteminsaglik.ws.business.abstracts.bloodresult.BloodResultService;
 import com.ahmeteminsaglik.ws.business.abstracts.user.UserService;
@@ -27,8 +28,9 @@ public class PublicController {
     private final AccountDeletionService accountDeletionService;
     private final boolean sensorSimulatorEnabled;
     private final int retentionMonths;
+    private final DatabaseResetState resetState;
 
-    public PublicController(UserService userService, BloodResultService bloodResultService, AccountDeletionService accountDeletionService,
+    public PublicController(UserService userService, BloodResultService bloodResultService, AccountDeletionService accountDeletionService, DatabaseResetState resetState,
                             @Value("${app.sensor-simulator.enabled:false}") boolean sensorSimulatorEnabled,
                             @Value("${app.data-retention.months:3}") int retentionMonths) {
         this.userService = userService;
@@ -36,6 +38,13 @@ public class PublicController {
         this.accountDeletionService = accountDeletionService;
         this.sensorSimulatorEnabled = sensorSimulatorEnabled;
         this.retentionMonths = retentionMonths;
+        this.resetState = resetState;
+    }
+
+    /** Web admin paneli sifirlamanin bitip bitmedigini bununla takip eder. Sifirlama surerken de calisir. */
+    @GetMapping("/db-reset-status")
+    public DataResult<Map<String, Object>> databaseResetStatus() {
+        return new SuccessDataResult<>(Map.of("inProgress", resetState.isInProgress()), "Database reset status");
     }
 
     /** Demo istatistikleri (kisisel veri icermez). */

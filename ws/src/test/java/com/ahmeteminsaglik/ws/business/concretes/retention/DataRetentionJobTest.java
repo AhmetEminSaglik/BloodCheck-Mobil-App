@@ -1,5 +1,6 @@
 package com.ahmeteminsaglik.ws.business.concretes.retention;
 
+import com.ahmeteminsaglik.ws.business.concretes.database.DatabaseResetState;
 import com.ahmeteminsaglik.ws.business.abstracts.bloodresult.BloodResultService;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
@@ -15,7 +16,7 @@ class DataRetentionJobTest {
     @Test
     void deletesMeasurementsOlderThanConfiguredMonths() {
         BloodResultService service = mock(BloodResultService.class);
-        DataRetentionJob job = new DataRetentionJob(service, 3);
+        DataRetentionJob job = new DataRetentionJob(service, 3, new DatabaseResetState());
 
         LocalDateTime before = LocalDateTime.now().minusMonths(3).minusDays(1);
         LocalDateTime after = LocalDateTime.now().minusMonths(3).plusDays(1);

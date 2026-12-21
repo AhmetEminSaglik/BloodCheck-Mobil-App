@@ -1,5 +1,6 @@
 package com.ahmeteminsaglik.ws.business.concretes.sensor;
 
+import com.ahmeteminsaglik.ws.business.concretes.database.DatabaseResetState;
 import com.ahmeteminsaglik.ws.business.abstracts.bloodresult.BloodResultService;
 import com.ahmeteminsaglik.ws.business.abstracts.timer.PatientTimerService;
 import com.ahmeteminsaglik.ws.model.bloodresult.BloodResult;
@@ -18,7 +19,7 @@ import static org.mockito.Mockito.*;
 class SensorSimulatorTest {
     private final PatientTimerService timerService = mock(PatientTimerService.class);
     private final BloodResultService bloodResultService = mock(BloodResultService.class);
-    private final SensorSimulator simulator = new SensorSimulator(timerService, bloodResultService, new Random(42));
+    private final SensorSimulator simulator = new SensorSimulator(timerService, bloodResultService, new Random(42), new DatabaseResetState());
 
     @Test
     void createsMeasurementWhenNoResultInSensorInterval() {

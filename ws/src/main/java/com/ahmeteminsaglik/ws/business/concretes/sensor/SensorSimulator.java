@@ -1,5 +1,6 @@
 package com.ahmeteminsaglik.ws.business.concretes.sensor;
 
+import com.ahmeteminsaglik.ws.business.concretes.database.DatabaseResetState;
 import com.ahmeteminsaglik.ws.business.abstracts.bloodresult.BloodResultService;
 import com.ahmeteminsaglik.ws.business.abstracts.timer.PatientTimerService;
 import com.ahmeteminsaglik.ws.model.bloodresult.BloodResult;
@@ -30,13 +31,15 @@ public class SensorSimulator {
     private final PatientTimerService timerService;
     private final BloodResultService bloodResultService;
     private final Random random;
+    private final DatabaseResetState resetState;
 
     @Autowired
-    public SensorSimulator(PatientTimerService timerService, BloodResultService bloodResultService) {
-        this(timerService, bloodResultService, new Random());
+    public SensorSimulator(PatientTimerService timerService, BloodResultService bloodResultService, DatabaseResetState resetState) {
+        this(timerService, bloodResultService, new Random(), resetState);
     }
 
-    SensorSimulator(PatientTimerService timerService, BloodResultService bloodResultService, Random random) {
+    SensorSimulator(PatientTimerService timerService, BloodResultService bloodResultService, Random random, DatabaseResetState resetState) {
+        this.resetState = resetState;
         this.timerService = timerService;
         this.bloodResultService = bloodResultService;
         this.random = random;
@@ -45,6 +48,10 @@ public class SensorSimulator {
     @Scheduled(fixedDelayString = "${app.sensor-simulator.check-interval-ms:60000}",
             initialDelayString = "${app.sensor-simulator.initial-delay-ms:60000}")
     public void generateDueMeasurements() {
+        // Veritabani sifirlanirken olcum uretilmez; tablolar o an bos/yarim olabilir.
+        if (resetState.isInProgress()) {
+            return;
+        }
         int created = 0;
         for (PatientTimer timer : timerService.findAll()) {
             try {
