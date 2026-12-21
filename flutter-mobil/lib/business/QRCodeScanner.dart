@@ -93,53 +93,66 @@ class _QRCodeScannerState extends State<QRCodeScanner>
             child: Container(
               color: Colors.black54,
               padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 8),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                children: [
-                  // Flash
-                  ValueListenableBuilder(
-                    valueListenable: controller,
-                    builder: (context, value, child) {
-                      final bool flashOn =
-                          value.torchState == TorchState.on;
-                      return ElevatedButton.icon(
-                        onPressed: () => controller.toggleTorch(),
-                        icon: Icon(
-                          flashOn ? Icons.flash_on : Icons.flash_off,
-                        ),
-                        label: Text(flashOn ? 'Flash: Açık' : 'Flash: Kapalı'),
-                      );
-                    },
-                  ),
+              child: SafeArea(
+                top: false,
+                // Butonlar dar ekrana sigmazsa satir tasmak yerine orantili kuculur.
+                child: LayoutBuilder(
+                  builder: (context, constraints) => FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: ConstrainedBox(
+                      constraints: BoxConstraints(minWidth: constraints.maxWidth),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                        spacing: 8,
+                        children: [
+                          // Flash
+                          ValueListenableBuilder(
+                            valueListenable: controller,
+                            builder: (context, value, child) {
+                              final bool flashOn =
+                                  value.torchState == TorchState.on;
+                              return ElevatedButton.icon(
+                                onPressed: () => controller.toggleTorch(),
+                                icon: Icon(
+                                  flashOn ? Icons.flash_on : Icons.flash_off,
+                                ),
+                                label: Text(flashOn ? 'Flash: Açık' : 'Flash: Kapalı'),
+                              );
+                            },
+                          ),
 
-                  // Kamera çevir
-                  ElevatedButton.icon(
-                    onPressed: () => controller.switchCamera(),
-                    icon: const Icon(Icons.flip_camera_android),
-                    label: const Text('Kamera Çevir'),
-                  ),
+                          // Kamera çevir
+                          ElevatedButton.icon(
+                            onPressed: () => controller.switchCamera(),
+                            icon: const Icon(Icons.flip_camera_android),
+                            label: const Text('Kamera Çevir'),
+                          ),
 
-                  // Pause / Resume
-                  ValueListenableBuilder(
-                    valueListenable: controller,
-                    builder: (context, value, child) {
-                      final bool isRunning = value.isRunning;
-                      return ElevatedButton.icon(
-                        onPressed: () {
-                          if (isRunning) {
-                            controller.stop();
-                          } else {
-                            controller.start();
-                          }
-                        },
-                        icon: Icon(
-                          isRunning ? Icons.pause : Icons.play_arrow,
-                        ),
-                        label: Text(isRunning ? 'Duraklat' : 'Devam'),
-                      );
-                    },
+                          // Pause / Resume
+                          ValueListenableBuilder(
+                            valueListenable: controller,
+                            builder: (context, value, child) {
+                              final bool isRunning = value.isRunning;
+                              return ElevatedButton.icon(
+                                onPressed: () {
+                                  if (isRunning) {
+                                    controller.stop();
+                                  } else {
+                                    controller.start();
+                                  }
+                                },
+                                icon: Icon(
+                                  isRunning ? Icons.pause : Icons.play_arrow,
+                                ),
+                                label: Text(isRunning ? 'Duraklat' : 'Devam'),
+                              );
+                            },
+                          ),
+                        ],
+                      ),
+                    ),
                   ),
-                ],
+                ),
               ),
             ),
           ),
